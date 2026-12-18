@@ -7,6 +7,7 @@ import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { MarkdownContent } from './components/MarkdownContent';
 import { McqSection } from './components/McqSection';
 import { SamplePaperSection } from './components/SamplePaperSection';
+import { ScrollFilm } from './components/ScrollFilm';
 import { SubjectStage3D } from './components/SubjectStage3D';
 import { TheorySection } from './components/TheorySection';
 import { SUBJECTS, SUBJECT_DATA } from './data';
@@ -399,6 +400,12 @@ export function App() {
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
+                <ScrollFilm
+                  nextExamLabel={nextExam?.subject.shortName}
+                  onOpenNextExam={
+                    nextExam ? () => openSubject(nextExam.subject.id) : undefined
+                  }
+                />
                 <SubjectStage3D
                   subjectDataMap={subjectDataMap}
                   revisedIds={revisedIds}
