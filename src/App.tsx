@@ -1,6 +1,6 @@
-import { ChevronLeft, Menu, Moon, RefreshCw, Search, Sun, X } from 'lucide-react';
+import { ArrowUp, ChevronLeft, Menu, Moon, RefreshCw, Search, Sun, X } from 'lucide-react';
 import { useLenis } from 'lenis/react';
-import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { AptitudeSection } from './components/AptitudeSection';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
@@ -85,8 +85,12 @@ export function App() {
     }
   });
   const lenis = useLenis();
-  const { scrollYProgress: pageScroll } = useScroll();
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const { scrollY, scrollYProgress: pageScroll } = useScroll();
   const pageScaleX = useSpring(pageScroll, { stiffness: 200, damping: 32, restDelta: 0.001 });
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setShowBackToTop((prev) => (prev === latest > 420 ? prev : latest > 420));
+  });
 
   const [revisedIds, setRevisedIds] = useState<Record<string, boolean>>(() => {
     try {
@@ -539,6 +543,28 @@ export function App() {
             )}
           </AnimatePresence>
         </main>
+
+        <AnimatePresence>
+          {showBackToTop && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: 16, scale: 0.85 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.85 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              onClick={() => {
+                if (lenis) lenis.scrollTo(0, { duration: 0.8 });
+                else window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              aria-label="Scroll back to top"
+              className="fixed bottom-6 right-6 z-40 h-11 w-11 rounded-full border border-stone-300 dark:border-white/20 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl text-stone-900 dark:text-white shadow-xl flex items-center justify-center hover:border-orange-500 hover:text-orange-500 transition-colors"
+            >
+              <ArrowUp className="w-4 h-4" />
+            </motion.button>
+          )}
+        </AnimatePresence>
 
         <AnimatePresence>
           {searchOpen && (

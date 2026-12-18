@@ -2,10 +2,13 @@ import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Search } from 'luci
 import { useLenis } from 'lenis/react';
 import {
   motion,
+  useMotionTemplate,
+  useMotionValue,
   useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
+  useVelocity,
   type MotionValue,
 } from 'motion/react';
 import { useRef, useState } from 'react';
@@ -69,11 +72,21 @@ function CarouselCard({
   const x = useTransform(rel, (v) => v * spacing);
   const y = useTransform(rel, [-2, -1, 0, 1, 2], [24, 8, -6, 8, 24]);
   const z = useTransform(rel, [-2, -1, 0, 1, 2], [-170, -70, 60, -70, -170]);
-  const rotateY = useTransform(rel, [-2, -1, 0, 1, 2], [20, 12, 0, -12, -20]);
-  const scale = useTransform(rel, [-2.5, -1, 0, 1, 2.5], [0.76, 0.88, 1.03, 0.88, 0.76]);
+  const baseRotateY = useTransform(rel, [-2, -1, 0, 1, 2], [20, 12, 0, -12, -20]);
+  const scale = useTransform(rel, [-2.5, -1, 0, 1, 2.5], [0.76, 0.88, 1.04, 0.88, 0.76]);
   const opacity = useTransform(rel, [-2.7, -1.8, -1, 0, 1, 1.8, 2.7], [0, 0.5, 0.92, 1, 0.92, 0.5, 0]);
   const glowOpacity = useTransform(rel, [-0.62, 0, 0.62], [0, 1, 0]);
   const zIndex = useTransform(rel, (v) => Math.round(50 - Math.abs(v) * 12));
+
+  // Pointer-driven micro 3D tilt + spotlight (GPU-only motion values)
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const spotX = useMotionValue(150);
+  const spotY = useMotionValue(180);
+  const tiltX = useSpring(useTransform(pointerY, [-0.5, 0.5], [7, -7]), { stiffness: 220, damping: 24 });
+  const tiltY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-8, 8]), { stiffness: 220, damping: 24 });
+  const rotateY = useTransform([baseRotateY, tiltY], ([b, t]) => Number(b) + (isActive ? Number(t) : 0));
+  const spotlight = useMotionTemplate`radial-gradient(260px circle at ${spotX}px ${spotY}px, rgba(255,255,255,0.18), transparent 70%)`;
 
   const totalQs = getQuestionTotal(data);
   const pills = getSubjectPills(data);
@@ -85,10 +98,25 @@ function CarouselCard({
         y,
         z,
         rotateY,
+        rotateX: isActive ? tiltX : 0,
         scale,
         opacity,
         zIndex,
         transformStyle: 'preserve-3d',
+      }}
+      onPointerMove={(e) => {
+        if (!isActive) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+        spotX.set(lx);
+        spotY.set(ly);
+        pointerX.set(lx / Math.max(rect.width, 1) - 0.5);
+        pointerY.set(ly / Math.max(rect.height, 1) - 0.5);
+      }}
+      onPointerLeave={() => {
+        pointerX.set(0);
+        pointerY.set(0);
       }}
       whileTap={{ scale: 0.985 }}
       onClick={onClick}
@@ -100,8 +128,16 @@ function CarouselCard({
           onClick();
         }
       }}
-      className="absolute w-[285px] sm:w-[305px] h-[390px] sm:h-[420px] cursor-pointer select-none overflow-hidden rounded-[26px] border border-stone-300/80 dark:border-white/10 bg-white/95 dark:bg-[#111114]/95 text-stone-900 dark:text-zinc-100 shadow-2xl transition-colors"
+      className="group absolute w-[285px] sm:w-[305px] h-[390px] sm:h-[420px] cursor-pointer select-none overflow-hidden rounded-[26px] border border-stone-300/80 dark:border-white/10 bg-white/95 dark:bg-[#111114]/95 text-stone-900 dark:text-zinc-100 shadow-2xl transition-colors"
     >
+      {/* Pointer spotlight sheen */}
+      {isActive && (
+        <motion.div
+          aria-hidden="true"
+          style={{ background: spotlight }}
+          className="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        />
+      )}
       {/* Active focal terracotta editorial layer — crossfades smoothly on scroll */}
       <motion.div
         aria-hidden="true"
@@ -261,13 +297,22 @@ function PathCard({
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.45 });
 
-  // Continuous scroll-scrubbed alternating entrance (desktop) + subtle glide
-  const x = useTransform(smooth, [0, 1], [fromRight ? 88 : -88, 0]);
-  const rotate = useTransform(smooth, [0, 1], [fromRight ? 2.5 : -2.5, 0]);
-  const opacity = useTransform(smooth, [0, 0.55, 1], [0.12, 0.78, 1]);
-  const scale = useTransform(smooth, [0, 1], [0.94, 1]);
-  const dotScale = useTransform(smooth, [0.15, 0.65], [0.7, 1.15]);
+  // Continuous scroll-scrubbed 3D alternating entrance + connector arm growth
+  const x = useTransform(smooth, [0, 1], [fromRight ? 104 : -104, 0]);
+  const rotate = useTransform(smooth, [0, 1], [fromRight ? 3 : -3, 0]);
+  const rotateY = useTransform(smooth, [0, 1], [fromRight ? -14 : 14, 0]);
+  const rotateX = useTransform(smooth, [0, 1], [8, 0]);
+  const opacity = useTransform(smooth, [0, 0.5, 1], [0.1, 0.78, 1]);
+  const scale = useTransform(smooth, [0, 1], [0.92, 1]);
+  const innerY = useTransform(smooth, [0, 1], [20, 0]);
+  const dotScale = useTransform(smooth, [0.15, 0.65], [0.68, 1.18]);
   const dotGlow = useTransform(smooth, [0.15, 0.65], [0, 1]);
+  const connectorScale = useTransform(smooth, [0.2, 0.78], [0, 1]);
+
+  // Cursor spotlight sheen (GPU-only)
+  const spotX = useMotionValue(220);
+  const spotY = useMotionValue(120);
+  const cardSpotlight = useMotionTemplate`radial-gradient(300px circle at ${spotX}px ${spotY}px, rgba(249,115,22,0.14), transparent 70%)`;
 
   const theoryTotal = data.threeMarks.length + data.sixMarks.length;
   const theoryRevised =
@@ -316,9 +361,23 @@ function PathCard({
         </motion.span>
       </div>
 
+      {/* Animated Horizontal Connector Arm (Desktop) */}
+      <motion.span
+        aria-hidden="true"
+        style={{
+          scaleX: connectorScale,
+          transformOrigin: fromRight ? 'left center' : 'right center',
+        }}
+        className={`hidden md:block absolute top-1/2 -translate-y-1/2 h-[2px] w-14 lg:w-16 bg-gradient-to-r from-orange-500/80 to-amber-400/50 z-10 ${
+          fromRight ? 'left-1/2' : 'right-1/2'
+        }`}
+      />
+
       {/* Alternating Card Placement: Right on even indices (0,2,4), Left on odd indices (1,3,5) */}
       <motion.div
-        style={{ x, rotate, opacity, scale }}
+        style={{ x, rotate, rotateY, rotateX, opacity, scale, transformPerspective: 1300 }}
+        whileHover={{ y: -6, scale: 1.015 }}
+        transition={{ type: 'spring', stiffness: 280, damping: 24 }}
         className={`pl-12 md:pl-0 ${
           fromRight ? 'md:col-start-2 md:pl-14 lg:pl-16' : 'md:col-start-1 md:pr-14 lg:pr-16'
         }`}
@@ -326,14 +385,24 @@ function PathCard({
         <button
           type="button"
           onClick={onOpen}
+          onPointerMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            spotX.set(e.clientX - rect.left);
+            spotY.set(e.clientY - rect.top);
+          }}
           className={`group relative w-full text-left rounded-[26px] border overflow-hidden transition-colors duration-300 backdrop-blur-xl ${
             isNext
               ? 'border-orange-500/50 bg-gradient-to-br from-[#C84418] via-[#7A240A] to-[#160A07] text-white shadow-[0_24px_70px_-20px_rgba(234,88,12,0.45)]'
-              : 'border-stone-300/80 dark:border-white/12 bg-white/95 dark:bg-[#0F0F12]/95 text-stone-900 dark:text-white hover:border-orange-500/50'
+              : 'border-stone-300/80 dark:border-white/12 bg-white/95 dark:bg-[#0F0F12]/95 text-stone-900 dark:text-white hover:border-orange-500/55 shadow-xl'
           }`}
         >
-          {/* Subtle connector hairline pointing toward center node (desktop only) */}
-          <div className="p-6 sm:p-8 space-y-6">
+          {/* Hover Spotlight Glow */}
+          <motion.div
+            aria-hidden="true"
+            style={{ background: cardSpotlight }}
+            className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          />
+          <motion.div style={{ y: innerY }} className="relative z-10 p-6 sm:p-8 space-y-6">
             {/* Top Row: Paper Code & Countdown */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em]">
@@ -439,7 +508,7 @@ function PathCard({
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
 
           {/* Bottom Progress Hairline */}
           {theoryTotal > 0 && (
@@ -474,6 +543,7 @@ function ExamIndexPath({
   onOpenSubject,
 }: ExamIndexPathProps) {
   const pathRef = useRef<HTMLDivElement>(null);
+  const [pathPct, setPathPct] = useState(0);
   const { scrollYProgress } = useScroll({
     target: pathRef,
     offset: ['start 72%', 'end 68%'],
@@ -483,29 +553,54 @@ function ExamIndexPath({
     damping: 26,
     restDelta: 0.001,
   });
+  const runnerTop = useTransform(smoothPath, [0, 1], ['0%', '100%']);
+  const runnerOpacity = useTransform(smoothPath, [0, 0.04, 0.96, 1], [0, 1, 1, 0.25]);
+  const watermarkX = useTransform(smoothPath, [0, 1], ['6%', '-10%']);
+
+  useMotionValueEvent(smoothPath, 'change', (v) => {
+    const rounded = Math.round(Math.max(0, Math.min(1, v)) * 100);
+    setPathPct((prev) => (prev === rounded ? prev : rounded));
+  });
 
   const windingPath =
     'M 60 0 C 110 95, 110 125, 60 200 C 10 275, 10 325, 60 400 C 110 475, 110 525, 60 600 C 10 675, 10 725, 60 800 C 110 875, 110 925, 60 1000 C 10 1075, 10 1125, 60 1200';
 
   return (
-    <section className="pb-24 space-y-12 sm:space-y-16 overflow-x-clip">
+    <section className="relative pb-24 space-y-12 sm:space-y-16 overflow-x-clip">
+      {/* Subtle drifting editorial watermark */}
+      <motion.div
+        aria-hidden="true"
+        style={{ x: watermarkX }}
+        className="pointer-events-none absolute top-40 -left-10 whitespace-nowrap font-display text-[130px] sm:text-[210px] leading-none text-stone-900/[0.025] dark:text-white/[0.022] select-none"
+      >
+        SCHEDULE · EXAM INDEX · TIMETABLE
+      </motion.div>
+
       {/* Monumental Header */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="border-b border-stone-200 dark:border-white/10 pb-8 text-left md:text-center"
+        className="relative z-10 border-b border-stone-200 dark:border-white/10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 text-left"
       >
-        <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.26em] text-orange-600 dark:text-orange-400">
-          End-Sem Journey · 29 Dec 2026 — 05 Jan 2027
-        </p>
-        <h2 className="mt-3 font-display text-5xl sm:text-7xl lg:text-[90px] font-normal leading-[0.94] tracking-[-0.03em] text-stone-900 dark:text-white">
-          The Exam Index
-        </h2>
-        <p className="mt-3 max-w-lg md:mx-auto text-sm sm:text-base text-stone-500 dark:text-zinc-400">
-          Follow the path down through all 6 papers with exact dates, 3M, 6M, MCQs, and sample papers.
-        </p>
+        <div>
+          <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.26em] text-orange-600 dark:text-orange-400">
+            End-Sem Journey · 29 Dec 2026 — 05 Jan 2027
+          </p>
+          <h2 className="mt-3 font-display text-5xl sm:text-7xl lg:text-[90px] font-normal leading-[0.94] tracking-[-0.03em] text-stone-900 dark:text-white">
+            The Exam Index
+          </h2>
+          <p className="mt-3 max-w-lg text-sm sm:text-base text-stone-500 dark:text-zinc-400">
+            Follow the path down through all 6 papers with exact dates, 3M, 6M, MCQs, and sample papers.
+          </p>
+        </div>
+        <div className="font-mono text-xs uppercase tracking-[0.2em] text-stone-500 dark:text-zinc-400 tabular-nums shrink-0">
+          Progress{' '}
+          <span className="text-orange-600 dark:text-orange-400 font-semibold">
+            {String(pathPct).padStart(2, '0')}%
+          </span>
+        </div>
       </motion.div>
 
       {/* Scroll-Drawn Path + Alternating Right / Left Cards */}
@@ -551,6 +646,15 @@ function ExamIndexPath({
             className="w-full h-full bg-gradient-to-b from-orange-600 via-orange-500 to-amber-400"
           />
         </div>
+
+        {/* Travelling Glowing Beacon Dot following the path tip */}
+        <motion.div
+          aria-hidden="true"
+          style={{ top: runnerTop, opacity: runnerOpacity }}
+          className="pointer-events-none absolute left-4 md:left-1/2 -translate-x-1/2 -translate-y-1/2 z-30"
+        >
+          <span className="block h-3.5 w-3.5 rounded-full bg-orange-400 shadow-[0_0_20px_6px_rgba(249,115,22,0.75)]" />
+        </motion.div>
 
         {/* 6 Alternating Subject Cards */}
         <div className="relative z-10 space-y-10 sm:space-y-14 md:space-y-16">
@@ -601,6 +705,11 @@ export function SubjectStage3D({
   const activePos = useTransform(smoothProgress, [0, 1], [0, SUBJECTS.length - 1]);
   const progressScaleX = useTransform(smoothProgress, [0, 1], [0.06, 1]);
   const tickerX = useTransform(smoothProgress, [0, 1], ['0%', '-18%']);
+  const scrollVelocity = useVelocity(smoothProgress);
+  const deckSkew = useSpring(useTransform(scrollVelocity, [-1.2, 0, 1.2], [-3.2, 0, 3.2]), {
+    stiffness: 180,
+    damping: 26,
+  });
 
   useMotionValueEvent(activePos, 'change', (latest) => {
     const rounded = Math.max(0, Math.min(SUBJECTS.length - 1, Math.round(latest)));
@@ -710,7 +819,10 @@ export function SubjectStage3D({
               DLD · DMS · NEXT.JS · DSA · APTITUDE · REACT NATIVE ·
             </motion.div>
 
-            <div className="relative w-full h-[430px] flex items-center justify-center [transform-style:preserve-3d]">
+            <motion.div
+              style={{ skewX: deckSkew, transformStyle: 'preserve-3d' }}
+              className="relative w-full h-[430px] flex items-center justify-center"
+            >
               {SUBJECTS.map((s, idx) => (
                 <CarouselCard
                   key={s.id}
@@ -728,7 +840,7 @@ export function SubjectStage3D({
                   }}
                 />
               ))}
-            </div>
+            </motion.div>
           </div>
 
           {/* Bottom Scroll Progress Hairline & Controls */}
