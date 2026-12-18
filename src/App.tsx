@@ -1,13 +1,12 @@
 import { ChevronLeft, Menu, Moon, RefreshCw, Search, Sun, X } from 'lucide-react';
 import { useLenis } from 'lenis/react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { AptitudeSection } from './components/AptitudeSection';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { MarkdownContent } from './components/MarkdownContent';
 import { McqSection } from './components/McqSection';
 import { SamplePaperSection } from './components/SamplePaperSection';
-import { Scene3D } from './components/Scene3D';
 import { SubjectStage3D } from './components/SubjectStage3D';
 import { TheorySection } from './components/TheorySection';
 import { SUBJECTS, SUBJECT_DATA } from './data';
@@ -86,6 +85,8 @@ export function App() {
     }
   });
   const lenis = useLenis();
+  const { scrollYProgress: pageScroll } = useScroll();
+  const pageScaleX = useSpring(pageScroll, { stiffness: 200, damping: 32, restDelta: 0.001 });
 
   const [revisedIds, setRevisedIds] = useState<Record<string, boolean>>(() => {
     try {
@@ -209,11 +210,13 @@ export function App() {
           className="pointer-events-none fixed -top-40 -right-24 z-0 h-[520px] w-[520px] rounded-full bg-orange-500/10 blur-[130px] dark:bg-orange-500/14"
         />
 
-        {/* Real-time Scroll & Pointer Three.js 3D Backdrop */}
-        <Scene3D darkMode={darkMode} isHome={selectedSubject === 'home'} />
-
         {/* Clean Single Floating Navbar matching Reference Studio */}
         <header className="sticky top-0 z-30 border-b border-stone-200/70 dark:border-white/10 bg-[#FAF8F4]/80 dark:bg-[#09090B]/75 backdrop-blur-xl">
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: pageScaleX, transformOrigin: 'left center' }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-orange-500/85"
+          />
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <button
               type="button"
@@ -378,7 +381,11 @@ export function App() {
         </header>
 
         {/* Main Content */}
-        <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <main
+          className={`relative z-10 max-w-6xl mx-auto px-4 sm:px-6 ${
+            selectedSubject === 'home' ? 'pt-0 pb-12' : 'py-8 sm:py-12'
+          }`}
+        >
           <AnimatePresence mode="wait">
             {selectedSubject === 'home' ? (
               <motion.div
