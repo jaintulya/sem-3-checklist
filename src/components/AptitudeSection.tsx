@@ -83,7 +83,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
         </div>
       </div>
 
-      <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3.5 sm:px-5">
+      <div className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl px-4 py-3.5 sm:px-5">
         <h3 className="text-sm sm:text-base font-semibold text-stone-900 dark:text-zinc-100">
           {currentSet.title}
         </h3>
@@ -95,7 +95,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
       {currentSet.sections.map((sec) => (
         <div
           key={sec.id}
-          className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
+          className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl overflow-hidden"
         >
           <div className="px-4 py-3 sm:px-5 border-b border-stone-100 dark:border-zinc-800 bg-[#FAF8F4] dark:bg-zinc-950/40">
             <h4 className="text-sm font-semibold text-stone-900 dark:text-zinc-100">

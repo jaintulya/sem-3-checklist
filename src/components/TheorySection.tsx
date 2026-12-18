@@ -107,14 +107,14 @@ export function TheorySection({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={`Search ${marksLabel} questions & answers...`}
-            className="w-full rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-9 pr-3 py-2 text-sm text-stone-900 dark:text-zinc-100 placeholder:text-stone-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500"
+            className="w-full rounded-xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-md pl-9 pr-3 py-2 text-sm text-stone-900 dark:text-zinc-100 placeholder:text-stone-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-orange-500"
           />
         </div>
         {topics.length > 2 && (
           <select
             value={selectedTopic}
             onChange={(e) => setSelectedTopic(e.target.value)}
-            className="rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2 text-sm text-stone-700 dark:text-zinc-200 focus:outline-none focus:border-blue-600"
+            className="rounded-xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 px-3 py-2 text-sm text-stone-700 dark:text-zinc-200 focus:outline-none focus:border-orange-500"
           >
             {topics.map((t) => (
               <option key={t} value={t}>
@@ -126,7 +126,7 @@ export function TheorySection({
       </div>
 
       {/* Clean Accordion List */}
-      <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+      <div className="divide-y divide-stone-200 dark:divide-white/10 rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl overflow-hidden">
         {filtered.map((q) => {
           const isOpen = !!expanded[q.id];
           const isRevised = !!revisedIds[q.id];
@@ -167,7 +167,7 @@ export function TheorySection({
                       {q.marks}M
                     </span>
                   </div>
-                  <div className="font-medium text-stone-900 dark:text-zinc-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
+                  <div className="font-medium text-stone-900 dark:text-zinc-100 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
                     <MarkdownContent content={q.question} />
                   </div>
                 </button>

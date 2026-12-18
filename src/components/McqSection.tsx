@@ -117,14 +117,14 @@ export function McqSection({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter MCQs..."
-            className="w-full rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-9 pr-3 py-2 text-sm text-stone-900 dark:text-zinc-100 placeholder:text-stone-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-blue-700 dark:focus:border-blue-500"
+            className="w-full rounded-xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 pl-9 pr-3 py-2 text-sm text-stone-900 dark:text-zinc-100 placeholder:text-stone-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-orange-500"
           />
         </div>
         {topics.length > 2 && (
           <select
             value={selectedTopic}
             onChange={(e) => setSelectedTopic(e.target.value)}
-            className="rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2 text-sm text-stone-700 dark:text-zinc-200 focus:outline-none focus:border-blue-700"
+            className="rounded-xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 px-3 py-2 text-sm text-stone-700 dark:text-zinc-200 focus:outline-none focus:border-orange-500"
           >
             {topics.map((t) => (
               <option key={t} value={t}>
@@ -135,7 +135,7 @@ export function McqSection({
         )}
       </div>
 
-      <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+      <div className="divide-y divide-stone-200 dark:divide-white/10 rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl">
         {filtered.map((m) => (
           <McqCard
             key={m.id}

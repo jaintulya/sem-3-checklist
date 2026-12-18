@@ -122,7 +122,7 @@ export function GlobalSearchModal({ dataMap, onClose, onSelect }: GlobalSearchMo
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: -8 }}
         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-xl rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden"
+        className="w-full max-w-xl rounded-2xl border border-stone-200 dark:border-white/15 bg-white dark:bg-[#111114] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 border-b border-stone-200 dark:border-zinc-800 px-4 py-3">
@@ -144,7 +144,10 @@ export function GlobalSearchModal({ dataMap, onClose, onSelect }: GlobalSearchMo
           </button>
         </div>
 
-        <div className="max-h-96 overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800">
+        <div
+          data-lenis-prevent
+          className="max-h-96 overflow-y-auto divide-y divide-stone-100 dark:divide-white/10"
+        >
           {query.trim().length < 2 ? (
             <p className="p-6 text-center text-xs sm:text-sm text-stone-500 dark:text-zinc-400">
               Type at least 2 characters to search across MCQs, 3-Mark, and 6-Mark questions.
@@ -166,7 +169,7 @@ export function GlobalSearchModal({ dataMap, onClose, onSelect }: GlobalSearchMo
                 className="w-full text-left px-4 py-3 hover:bg-[#FAF8F4] dark:hover:bg-zinc-800/60 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-[11px] font-semibold text-blue-700 dark:text-blue-400">
+                  <span className="font-mono text-[11px] font-semibold text-orange-600 dark:text-orange-400">
                     {r.subjectShort}
                   </span>
                   <span className="text-[11px] text-stone-400 dark:text-zinc-500">

@@ -59,7 +59,7 @@ export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
         </div>
       </div>
 
-      <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5">
+      <div className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-stone-100 dark:border-zinc-800">
           <div>
             <h3 className="text-base sm:text-lg font-semibold tracking-tight text-stone-900 dark:text-zinc-100">
@@ -88,7 +88,7 @@ export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
       {paper.sections.map((sec, sIdx) => (
         <div
           key={sIdx}
-          className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
+          className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl overflow-hidden"
         >
           <div className="px-4 py-3 sm:px-5 border-b border-stone-100 dark:border-zinc-800 bg-[#FAF8F4] dark:bg-zinc-950/40">
             <h4 className="text-sm font-semibold text-stone-900 dark:text-zinc-100">
