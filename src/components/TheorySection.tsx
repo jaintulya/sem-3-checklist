@@ -1,8 +1,57 @@
-import { Check, ChevronDown, ChevronRight, ChevronsDownUp, Search } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, ChevronsDownUp, Lightbulb, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import type { TheoryQuestion } from '../types/exam';
 import { MarkdownContent } from './MarkdownContent';
+
+const PAGE_TIPS = {
+  '3-Mark': {
+    target: '1 – 1.5 Pages',
+    steps: [
+      'Start with a 3–4 line crisp definition and underline the core keyword.',
+      'Add a compact labeled diagram, syntax box, or formula (~⅓ page) wherever relevant.',
+      'Write 4–5 spaced bullet points (avoid dense paragraphs) with short bold headings.',
+      'End with 1 clear real-life example or 1-line summary box.',
+    ],
+    note: 'If the question asks for a short program/command, keep the code clean and minimal — surround it with Input/Output and a 3-line explanation instead of stretching the code.',
+  },
+  '6-Mark': {
+    target: '2.5 – 3 Pages',
+    steps: [
+      'Page 1: Title heading → Introduction & Definition → Clean labeled Block Diagram or Flowchart (~½ page).',
+      'Page 2: Detailed step-by-step Working / Sub-headings / Algorithm / Clean Code → Worked Example or Dry Run Table.',
+      'Page 3 (½–1 page): Comparison Table or Advantages & Disadvantages (3–4 each) → Applications → 2-line Conclusion.',
+    ],
+    note: 'Leave one blank line between sections, draw boxes around final formulas/outputs, and explain every diagram arrow in bullets to naturally score full marks across 2.5–3 sheets.',
+  },
+} as const;
+
+function getQuestionBlueprint(q: TheoryQuestion): string {
+  const isSix = q.marks === 6;
+  const target = isSix ? '2.5–3 pages' : '1–1.5 pages';
+  const hasCode = /```(?!text\b)/.test(q.answer);
+  const isDiff = /differentiate|difference|compare|versus|\bvs\.?\b/i.test(q.question);
+  const hasDiagram = /!\[|┌|└|──►|-->/.test(q.answer);
+
+  if (hasCode) {
+    return isSix
+      ? `Exam fill (${target}): Concept/Logic → Clean Code (keep minimal) → Sample Input & Output box → Dry Run / Trace table → Key points & Complexity.`
+      : `Exam fill (${target}): Short concept → Minimal working Code → Sample Output box → 2–3 line explanation.`;
+  }
+  if (isDiff) {
+    return isSix
+      ? `Exam fill (${target}): Short intro of both → 6–8 row Comparison Table → One example/syntax of each → Diagram or "When to use" bullets → Conclusion.`
+      : `Exam fill (${target}): 1-line intro → 4–5 row Comparison Table → One example each.`;
+  }
+  if (hasDiagram) {
+    return isSix
+      ? `Exam fill (${target}): Definition → Redraw diagram big & labeled (~½ page) → Explain each block in numbered steps → Worked example → Advantages/Uses.`
+      : `Exam fill (${target}): Definition → Neat small diagram → 3–4 labeled bullet points → 1 example.`;
+  }
+  return isSix
+    ? `Exam fill (${target}): Intro & Definition → Rough Block Diagram/Flowchart → Numbered sub-headings → Example/Table → Advantages & Conclusion.`
+    : `Exam fill (${target}): Definition (3–4 lines) → 4–5 spaced bullet points → Small example or formula.`;
+}
 
 interface TheorySectionProps {
   questions: TheoryQuestion[];
@@ -22,9 +71,11 @@ export function TheorySection({
   const [search, setSearch] = useState('');
   const [selectedTopic, setSelectedTopic] = useState('All');
   const [onlyUnrevised, setOnlyUnrevised] = useState(false);
+  const [showTips, setShowTips] = useState(false);
   const [expanded, setExpanded] = useState<Record<string, boolean>>(() =>
     focusQuestionId ? { [focusQuestionId]: true } : {}
   );
+  const tipGuide = PAGE_TIPS[marksLabel];
 
   const topics = useMemo(() => {
     const set = new Set<string>();
@@ -78,6 +129,18 @@ export function TheorySection({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowTips((v) => !v)}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
+              showTips
+                ? 'bg-orange-600 text-white border-orange-600'
+                : 'bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border-stone-200 dark:border-zinc-800 hover:bg-stone-50 dark:hover:bg-zinc-800'
+            }`}
+          >
+            <Lightbulb className="w-3.5 h-3.5" />
+            Page Tips ({marksLabel === '3-Mark' ? '1–1.5p' : '2.5–3p'})
+          </button>
+          <button
+            type="button"
             onClick={() => setOnlyUnrevised((v) => !v)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
               onlyUnrevised
@@ -97,6 +160,40 @@ export function TheorySection({
           </button>
         </div>
       </div>
+
+      {/* Collapsible Exam Sheet Writing Tips */}
+      <AnimatePresence initial={false}>
+        {showTips && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="rounded-2xl border border-orange-500/30 bg-orange-50/70 dark:bg-orange-950/20 p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-700 dark:text-orange-400 font-mono">
+                  <Lightbulb className="w-3.5 h-3.5" />
+                  <span>{marksLabel} Exam Sheet Blueprint</span>
+                </div>
+                <span className="font-mono text-xs font-semibold text-stone-900 dark:text-zinc-100">
+                  Target: {tipGuide.target}
+                </span>
+              </div>
+              <ul className="space-y-1.5 text-xs sm:text-[13.5px] leading-relaxed text-stone-700 dark:text-zinc-300 list-disc pl-5">
+                {tipGuide.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ul>
+              <p className="text-xs text-stone-600 dark:text-zinc-400 border-t border-orange-500/20 pt-2.5">
+                <span className="font-semibold text-stone-800 dark:text-zinc-200">Tip:</span>{' '}
+                {tipGuide.note}
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Search & Topic */}
       <div className="flex flex-col sm:flex-row gap-2.5">
@@ -197,8 +294,12 @@ export function TheorySection({
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden border-t border-stone-100 dark:border-zinc-800/80 bg-[#FAF8F4] dark:bg-zinc-950/50"
                   >
-                    <div className="px-4 py-4 sm:px-6 sm:pl-12">
+                    <div className="px-4 py-4 sm:px-6 sm:pl-12 space-y-4">
                       <MarkdownContent content={q.answer} />
+                      <div className="flex items-start gap-2 rounded-xl border border-orange-500/20 bg-orange-50/60 dark:bg-orange-950/20 px-3.5 py-2.5 text-xs leading-relaxed text-stone-600 dark:text-zinc-300">
+                        <Lightbulb className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
+                        <span>{getQuestionBlueprint(q)}</span>
+                      </div>
                     </div>
                   </motion.div>
                 )}
