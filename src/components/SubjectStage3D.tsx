@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 import {
   motion,
@@ -233,6 +233,175 @@ function CarouselCard({
   );
 }
 
+interface SubjectBandProps {
+  subject: (typeof SUBJECTS)[number];
+  idx: number;
+  data: SubjectData;
+  days: number;
+  revisedIds: Record<string, boolean>;
+  isNext: boolean;
+  onOpen: () => void;
+}
+
+function SubjectBand({
+  subject,
+  idx,
+  data,
+  days,
+  revisedIds,
+  isNext,
+  onOpen,
+}: SubjectBandProps) {
+  const bandRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: bandRef,
+    offset: ['start 96%', 'center 58%'],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 150, damping: 26, mass: 0.5 });
+  const y = useTransform(smooth, [0, 1], [68, 0]);
+  const opacity = useTransform(smooth, [0, 0.7, 1], [0.14, 0.85, 1]);
+  const scale = useTransform(smooth, [0, 1], [0.94, 1]);
+  const rotateX = useTransform(smooth, [0, 1], [11, 0]);
+
+  const theoryTotal = data.threeMarks.length + data.sixMarks.length;
+  const theoryRevised =
+    data.threeMarks.filter((q) => revisedIds[q.id]).length +
+    data.sixMarks.filter((q) => revisedIds[q.id]).length;
+  const progressPct =
+    theoryTotal > 0 ? Math.round((theoryRevised / theoryTotal) * 100) : 0;
+
+  const stats: { label: string; value: number }[] = [];
+  if (data.threeMarks.length > 0) stats.push({ label: '3-Mark', value: data.threeMarks.length });
+  if (data.sixMarks.length > 0) stats.push({ label: '6-Mark', value: data.sixMarks.length });
+  if (data.mcqs.length > 0) stats.push({ label: 'MCQs', value: data.mcqs.length });
+  if (data.samplePapers.length > 0) {
+    stats.push({
+      label: data.samplePapers.length === 1 ? 'Sample Paper' : 'Sample Papers',
+      value: data.samplePapers.length,
+    });
+  }
+  if (data.aptitudeSets?.length) {
+    stats.push({ label: 'Practice Sets', value: data.aptitudeSets.length });
+  }
+
+  return (
+    <div ref={bandRef} className="[perspective:1400px]">
+      <motion.button
+        type="button"
+        onClick={onOpen}
+        style={{ y, opacity, scale, rotateX, transformStyle: 'preserve-3d' }}
+        className={`group relative w-full text-left rounded-[28px] border overflow-hidden transition-colors duration-300 backdrop-blur-xl ${
+          isNext
+            ? 'border-orange-500/45 bg-gradient-to-br from-[#23100A]/95 via-[#131011]/95 to-[#0D0D10]/95 hover:border-orange-400/75'
+            : 'border-stone-300/80 dark:border-white/10 bg-white/90 dark:bg-[#0E0E11]/92 hover:border-stone-400 dark:hover:border-white/30'
+        }`}
+      >
+        {/* Subtle hover wash */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-orange-500/[0.07] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        />
+
+        <div className="relative z-10 p-6 sm:p-10 lg:p-12 space-y-8 sm:space-y-10">
+          {/* Top Row: Index, Code & Exam Date */}
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
+            <div className="flex items-start gap-4 sm:gap-7 min-w-0">
+              <span
+                className={`font-mono text-2xl sm:text-4xl lg:text-5xl font-light leading-none tabular-nums pt-1 transition-colors ${
+                  isNext
+                    ? 'text-orange-500'
+                    : 'text-stone-300 dark:text-white/20 group-hover:text-orange-500'
+                }`}
+              >
+                0{idx + 1}
+              </span>
+
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.22em] text-stone-500 dark:text-zinc-400">
+                  <span>{subject.paperCode}</span>
+                  <span>·</span>
+                  <span className={isNext ? 'text-orange-500 font-semibold' : ''}>
+                    {isNext
+                      ? 'Next Exam'
+                      : days > 0
+                        ? `In ${days} Days`
+                        : days === 0
+                          ? 'Today'
+                          : 'Done'}
+                  </span>
+                </div>
+
+                <h3 className="mt-2 font-display text-5xl sm:text-7xl lg:text-[86px] font-normal leading-[0.92] tracking-[-0.03em] text-stone-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                  {subject.shortName}
+                </h3>
+
+                <p className="mt-3 text-base sm:text-xl font-medium tracking-tight text-stone-700 dark:text-zinc-300">
+                  {subject.name}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex sm:flex-col items-baseline sm:items-end justify-between gap-2 shrink-0 pl-11 sm:pl-0 sm:text-right">
+              <div className="font-display text-3xl sm:text-5xl leading-none tracking-tight text-stone-900 dark:text-white tabular-nums">
+                {subject.examDateDisplay}
+              </div>
+              <div className="font-mono text-xs sm:text-sm text-stone-500 dark:text-zinc-400 tabular-nums">
+                {subject.examTime}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Row: Oversized Stat Ledger + Diagonal Trigger */}
+          <div className="pt-6 sm:pt-8 border-t border-stone-200 dark:border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-end gap-x-8 lg:gap-x-12 gap-y-5">
+              {stats.map((st) => (
+                <div key={st.label}>
+                  <div className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-none tracking-tight text-stone-900 dark:text-white tabular-nums">
+                    {st.value}
+                  </div>
+                  <div className="mt-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-stone-500 dark:text-zinc-400">
+                    {st.label}
+                  </div>
+                </div>
+              ))}
+
+              {theoryTotal > 0 && (
+                <div>
+                  <div className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-none tracking-tight text-orange-600 dark:text-orange-400 tabular-nums">
+                    {progressPct}%
+                  </div>
+                  <div className="mt-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-stone-500 dark:text-zinc-400">
+                    Revised
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-stone-500 dark:text-zinc-400 group-hover:text-stone-900 dark:group-hover:text-white transition-colors">
+                Open Subject
+              </span>
+              <span className="inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-stone-300 dark:border-white/20 text-stone-900 dark:text-white group-hover:bg-orange-600 group-hover:border-orange-600 group-hover:text-white transition-all duration-300 group-hover:rotate-12">
+                <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Revision Progress Hairline */}
+        {theoryTotal > 0 && (
+          <div className="h-[2px] w-full bg-stone-200/70 dark:bg-white/[0.06]">
+            <div
+              className="h-full bg-orange-500 transition-all duration-500"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        )}
+      </motion.button>
+    </div>
+  );
+}
+
 export function SubjectStage3D({
   subjectDataMap,
   revisedIds,
@@ -269,14 +438,14 @@ export function SubjectStage3D({
     setActiveIdx((prev) => (prev === rounded ? prev : rounded));
   });
 
-  // Scroll-linked parallax for the timetable section below
+  // Scroll-linked reveal for the editorial index heading
   const { scrollYProgress: roadmapScroll } = useScroll({
     target: roadmapRef,
-    offset: ['start end', 'end start'],
+    offset: ['start end', 'start 40%'],
   });
   const smoothRoadmap = useSpring(roadmapScroll, { stiffness: 130, damping: 24 });
-  const roadmapHeaderY = useTransform(smoothRoadmap, [0, 0.5], [28, 0]);
-  const roadmapGridY = useTransform(smoothRoadmap, [0, 1], [24, -18]);
+  const roadmapHeaderY = useTransform(smoothRoadmap, [0, 1], [44, 0]);
+  const roadmapHeaderOpacity = useTransform(smoothRoadmap, [0, 1], [0.25, 1]);
 
   const scrollToCard = (idx: number) => {
     const el = trackRef.current;
@@ -437,116 +606,37 @@ export function SubjectStage3D({
         </div>
       </section>
 
-      {/* Section 2: Scroll-Choreographed Exam Timetable & Modules Grid */}
-      <section ref={roadmapRef} className="space-y-6 pb-8">
+      {/* Section 2: Monumental One-by-One Scroll-Revealed Subject Bands */}
+      <section ref={roadmapRef} className="space-y-12 sm:space-y-16 pb-16">
         <motion.div
-          style={{ y: roadmapHeaderY }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 dark:border-white/10 pb-5"
+          style={{ y: roadmapHeaderY, opacity: roadmapHeaderOpacity }}
+          className="border-b border-stone-200 dark:border-white/10 pb-8 sm:pb-10"
         >
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400">
-              End-Sem Schedule · All 6 Subjects
-            </p>
-            <h2 className="mt-1 font-display text-3xl sm:text-4xl font-normal tracking-tight text-stone-900 dark:text-zinc-100">
-              Exam Timetable & Modules
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-stone-500 dark:text-zinc-400">
-            Click any subject card to study 3-Mark, 6-Mark, MCQs & Papers.
+          <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.26em] text-orange-600 dark:text-orange-400">
+            End-Sem Schedule · 29 Dec 2026 — 05 Jan 2027
+          </p>
+          <h2 className="mt-3 font-display text-5xl sm:text-7xl lg:text-[92px] font-normal leading-[0.94] tracking-[-0.03em] text-stone-900 dark:text-white">
+            The Exam Index
+          </h2>
+          <p className="mt-4 max-w-xl text-sm sm:text-base text-stone-500 dark:text-zinc-400 leading-relaxed">
+            Every paper in timetable order with exact counts for 3-Mark, 6-Mark, MCQs, and sample papers.
           </p>
         </motion.div>
 
-        <motion.div
-          style={{ y: roadmapGridY, transformPerspective: 1200 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-        >
-          {SUBJECTS.map((s, idx) => {
-            const data = subjectDataMap[s.id];
-            const days = getDaysLeft(s.examDate);
-            const theoryTotal = data.threeMarks.length + data.sixMarks.length;
-            const theoryRevised =
-              data.threeMarks.filter((q) => revisedIds[q.id]).length +
-              data.sixMarks.filter((q) => revisedIds[q.id]).length;
-            const progressPct =
-              theoryTotal > 0 ? Math.round((theoryRevised / theoryTotal) * 100) : 0;
-            const pills = getSubjectPills(data);
-            const isNext = nextExam?.subject.id === s.id;
-
-            return (
-              <motion.button
-                key={s.id}
-                type="button"
-                initial={{ opacity: 0, y: 28, rotateX: 9 }}
-                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                viewport={{ once: true, amount: 0.16 }}
-                transition={{
-                  duration: 0.38,
-                  delay: (idx % 3) * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                whileHover={{ y: -4, scale: 1.01 }}
-                onClick={() => onOpenSubject(s.id)}
-                className={`relative overflow-hidden group text-left rounded-2xl border p-5 flex flex-col justify-between transition-colors backdrop-blur-xl ${
-                  isNext
-                    ? 'border-orange-500/40 bg-white dark:bg-[#151211]/95 hover:border-orange-500/70'
-                    : 'border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 hover:border-stone-400 dark:hover:border-white/25'
-                }`}
-              >
-                {theoryTotal > 0 && progressPct > 0 && (
-                  <span
-                    className="absolute top-0 left-0 h-0.5 bg-orange-500 transition-all duration-300"
-                    style={{ width: `${progressPct}%` }}
-                  />
-                )}
-
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-stone-200 dark:border-white/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-stone-500 dark:text-zinc-400">
-                      {s.paperCode}
-                    </span>
-                    <span
-                      className={`font-mono text-xs tabular-nums ${
-                        isNext
-                          ? 'text-orange-600 dark:text-orange-400 font-semibold'
-                          : 'text-stone-500 dark:text-zinc-400'
-                      }`}
-                    >
-                      {days > 0 ? `${days}d left` : days === 0 ? 'Today' : 'Done'}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 text-lg font-semibold tracking-tight text-stone-900 dark:text-zinc-100 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                    {s.shortName} · {s.name}
-                  </h3>
-
-                  <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-stone-500 dark:text-zinc-400 line-clamp-2">
-                    {s.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-3.5 border-t border-stone-100 dark:border-white/10">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <div className="font-mono text-xs font-semibold text-stone-900 dark:text-zinc-100">
-                        {s.examDateDisplay}
-                      </div>
-                      <div className="font-mono text-[11px] text-stone-500 dark:text-zinc-400 mt-0.5">
-                        {s.examTime}
-                      </div>
-                    </div>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 dark:border-white/10 text-stone-500 dark:text-zinc-300 group-hover:bg-stone-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-zinc-950 transition-colors shrink-0">
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-
-                  <div className="mt-2.5 text-[11px] font-mono text-stone-400 dark:text-zinc-500 tabular-nums">
-                    {pills.join(' · ')}
-                  </div>
-                </div>
-              </motion.button>
-            );
-          })}
-        </motion.div>
+        <div className="space-y-6 sm:space-y-8">
+          {SUBJECTS.map((s, idx) => (
+            <SubjectBand
+              key={s.id}
+              subject={s}
+              idx={idx}
+              data={subjectDataMap[s.id]}
+              days={getDaysLeft(s.examDate)}
+              revisedIds={revisedIds}
+              isNext={nextExam?.subject.id === s.id}
+              onOpen={() => onOpenSubject(s.id)}
+            />
+          ))}
+        </div>
       </section>
     </div>
   );
