@@ -233,36 +233,48 @@ function CarouselCard({
   );
 }
 
-interface SubjectBandProps {
+function smoothstep(t: number): number {
+  const c = Math.max(0, Math.min(1, t));
+  return c * c * (3 - 2 * c);
+}
+
+function getSpinState(p: number) {
+  if (p <= 0.14) return { angle: 0, frontIdx: 0, backIdx: 1, activeIdx: 0 };
+  const raw = Math.min(5, Math.max(0, ((p - 0.14) / 0.86) * 5));
+  const k = Math.min(4, Math.floor(raw));
+  const local = raw - k;
+  const e = smoothstep((local - 0.14) / 0.72);
+  const isEvenSeg = k % 2 === 0;
+  const angle = isEvenSeg ? e * 180 : 180 - e * 180;
+  const frontIdx = isEvenSeg ? k : k + 1;
+  const backIdx = isEvenSeg ? k + 1 : k;
+  const activeIdx = angle < 90 ? frontIdx : backIdx;
+  return { angle, frontIdx, backIdx, activeIdx };
+}
+
+interface IndexCardFaceProps {
   subject: (typeof SUBJECTS)[number];
   idx: number;
   data: SubjectData;
   days: number;
   revisedIds: Record<string, boolean>;
   isNext: boolean;
+  isBack?: boolean;
+  isInteractive: boolean;
   onOpen: () => void;
 }
 
-function SubjectBand({
+function IndexCardFace({
   subject,
   idx,
   data,
   days,
   revisedIds,
   isNext,
+  isBack = false,
+  isInteractive,
   onOpen,
-}: SubjectBandProps) {
-  const bandRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: bandRef,
-    offset: ['start 96%', 'center 58%'],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 150, damping: 26, mass: 0.5 });
-  const y = useTransform(smooth, [0, 1], [68, 0]);
-  const opacity = useTransform(smooth, [0, 0.7, 1], [0.14, 0.85, 1]);
-  const scale = useTransform(smooth, [0, 1], [0.94, 1]);
-  const rotateX = useTransform(smooth, [0, 1], [11, 0]);
-
+}: IndexCardFaceProps) {
   const theoryTotal = data.threeMarks.length + data.sixMarks.length;
   const theoryRevised =
     data.threeMarks.filter((q) => revisedIds[q.id]).length +
@@ -285,120 +297,352 @@ function SubjectBand({
   }
 
   return (
-    <div ref={bandRef} className="[perspective:1400px]">
-      <motion.button
-        type="button"
-        onClick={onOpen}
-        style={{ y, opacity, scale, rotateX, transformStyle: 'preserve-3d' }}
-        className={`group relative w-full text-left rounded-[28px] border overflow-hidden transition-colors duration-300 backdrop-blur-xl ${
-          isNext
-            ? 'border-orange-500/45 bg-gradient-to-br from-[#23100A]/95 via-[#131011]/95 to-[#0D0D10]/95 hover:border-orange-400/75'
-            : 'border-stone-300/80 dark:border-white/10 bg-white/90 dark:bg-[#0E0E11]/92 hover:border-stone-400 dark:hover:border-white/30'
+    <button
+      type="button"
+      onClick={onOpen}
+      tabIndex={isInteractive ? 0 : -1}
+      style={{
+        transform: isBack ? 'rotateY(180deg)' : 'rotateY(0deg)',
+        backfaceVisibility: 'hidden',
+        WebkitBackfaceVisibility: 'hidden',
+        pointerEvents: isInteractive ? 'auto' : 'none',
+      }}
+      className={`group absolute inset-0 w-full h-full text-left rounded-[30px] border overflow-hidden transition-colors shadow-[0_38px_100px_-28px_rgba(0,0,0,0.65)] flex flex-col justify-between ${
+        isNext
+          ? 'border-orange-400/50 bg-gradient-to-br from-[#C84418] via-[#7A240A] to-[#160A07] text-white'
+          : 'border-stone-300/80 dark:border-white/15 bg-white dark:bg-[#0F0F12] text-stone-900 dark:text-white'
+      }`}
+    >
+      {/* Subtle watermark index number */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute -right-4 -top-8 font-display text-[170px] sm:text-[250px] leading-none select-none ${
+          isNext ? 'text-white/[0.08]' : 'text-stone-900/[0.04] dark:text-white/[0.04]'
         }`}
       >
-        {/* Subtle hover wash */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-orange-500/[0.07] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        />
+        0{idx + 1}
+      </span>
 
-        <div className="relative z-10 p-6 sm:p-10 lg:p-12 space-y-8 sm:space-y-10">
-          {/* Top Row: Index, Code & Exam Date */}
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
-            <div className="flex items-start gap-4 sm:gap-7 min-w-0">
+      <div className="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col justify-between flex-1 gap-6">
+        {/* Top Row: Paper Code, Countdown & Date */}
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em]">
               <span
-                className={`font-mono text-2xl sm:text-4xl lg:text-5xl font-light leading-none tabular-nums pt-1 transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 border ${
                   isNext
-                    ? 'text-orange-500'
-                    : 'text-stone-300 dark:text-white/20 group-hover:text-orange-500'
+                    ? 'border-white/25 bg-white/15 text-white'
+                    : 'border-stone-300 dark:border-white/15 text-stone-600 dark:text-zinc-300'
                 }`}
               >
-                0{idx + 1}
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isNext ? 'bg-white animate-pulse' : 'bg-orange-500'
+                  }`}
+                />
+                {isNext ? 'Next Exam' : `Paper 0${idx + 1}`}
               </span>
-
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.22em] text-stone-500 dark:text-zinc-400">
-                  <span>{subject.paperCode}</span>
-                  <span>·</span>
-                  <span className={isNext ? 'text-orange-500 font-semibold' : ''}>
-                    {isNext
-                      ? 'Next Exam'
-                      : days > 0
-                        ? `In ${days} Days`
-                        : days === 0
-                          ? 'Today'
-                          : 'Done'}
-                  </span>
-                </div>
-
-                <h3 className="mt-2 font-display text-5xl sm:text-7xl lg:text-[86px] font-normal leading-[0.92] tracking-[-0.03em] text-stone-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                  {subject.shortName}
-                </h3>
-
-                <p className="mt-3 text-base sm:text-xl font-medium tracking-tight text-stone-700 dark:text-zinc-300">
-                  {subject.name}
-                </p>
-              </div>
+              <span className={isNext ? 'text-orange-100/90' : 'text-stone-500 dark:text-zinc-400'}>
+                {subject.paperCode}
+              </span>
             </div>
 
-            <div className="flex sm:flex-col items-baseline sm:items-end justify-between gap-2 shrink-0 pl-11 sm:pl-0 sm:text-right">
-              <div className="font-display text-3xl sm:text-5xl leading-none tracking-tight text-stone-900 dark:text-white tabular-nums">
-                {subject.examDateDisplay}
-              </div>
-              <div className="font-mono text-xs sm:text-sm text-stone-500 dark:text-zinc-400 tabular-nums">
-                {subject.examTime}
-              </div>
-            </div>
+            <h3 className="font-display text-5xl sm:text-7xl lg:text-[84px] font-normal leading-[0.92] tracking-[-0.03em]">
+              {subject.shortName}
+            </h3>
+            <p
+              className={`text-base sm:text-xl font-medium tracking-tight ${
+                isNext ? 'text-orange-50/95' : 'text-stone-700 dark:text-zinc-300'
+              }`}
+            >
+              {subject.name}
+            </p>
           </div>
 
-          {/* Bottom Row: Oversized Stat Ledger + Diagonal Trigger */}
-          <div className="pt-6 sm:pt-8 border-t border-stone-200 dark:border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-end gap-x-8 lg:gap-x-12 gap-y-5">
-              {stats.map((st) => (
-                <div key={st.label}>
-                  <div className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-none tracking-tight text-stone-900 dark:text-white tabular-nums">
-                    {st.value}
-                  </div>
-                  <div className="mt-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-stone-500 dark:text-zinc-400">
-                    {st.label}
-                  </div>
-                </div>
-              ))}
-
-              {theoryTotal > 0 && (
-                <div>
-                  <div className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-none tracking-tight text-orange-600 dark:text-orange-400 tabular-nums">
-                    {progressPct}%
-                  </div>
-                  <div className="mt-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-stone-500 dark:text-zinc-400">
-                    Revised
-                  </div>
-                </div>
-              )}
+          <div className="sm:text-right shrink-0">
+            <div className="font-display text-3xl sm:text-5xl leading-none tracking-tight tabular-nums">
+              {subject.examDateDisplay}
             </div>
-
-            <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-stone-500 dark:text-zinc-400 group-hover:text-stone-900 dark:group-hover:text-white transition-colors">
-                Open Subject
-              </span>
-              <span className="inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-stone-300 dark:border-white/20 text-stone-900 dark:text-white group-hover:bg-orange-600 group-hover:border-orange-600 group-hover:text-white transition-all duration-300 group-hover:rotate-12">
-                <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />
-              </span>
+            <div
+              className={`mt-1.5 font-mono text-xs sm:text-sm tabular-nums ${
+                isNext ? 'text-orange-100/85' : 'text-stone-500 dark:text-zinc-400'
+              }`}
+            >
+              {subject.examTime} · {days > 0 ? `in ${days}d` : days === 0 ? 'Today' : 'Done'}
             </div>
           </div>
         </div>
 
-        {/* Bottom Revision Progress Hairline */}
-        {theoryTotal > 0 && (
-          <div className="h-[2px] w-full bg-stone-200/70 dark:bg-white/[0.06]">
-            <div
-              className="h-full bg-orange-500 transition-all duration-500"
-              style={{ width: `${progressPct}%` }}
+        {/* Bottom Row: Giant Stat Ledger + Open Action */}
+        <div
+          className={`pt-6 border-t flex flex-col md:flex-row md:items-end justify-between gap-6 ${
+            isNext ? 'border-white/20' : 'border-stone-200 dark:border-white/10'
+          }`}
+        >
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-end gap-x-8 lg:gap-x-11 gap-y-4">
+            {stats.map((st) => (
+              <div key={st.label}>
+                <div className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-none tabular-nums">
+                  {st.value}
+                </div>
+                <div
+                  className={`mt-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] ${
+                    isNext ? 'text-orange-100/80' : 'text-stone-500 dark:text-zinc-400'
+                  }`}
+                >
+                  {st.label}
+                </div>
+              </div>
+            ))}
+            {theoryTotal > 0 && (
+              <div>
+                <div
+                  className={`font-display text-4xl sm:text-5xl lg:text-[54px] leading-none tabular-nums ${
+                    isNext ? 'text-white' : 'text-orange-600 dark:text-orange-400'
+                  }`}
+                >
+                  {progressPct}%
+                </div>
+                <div
+                  className={`mt-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] ${
+                    isNext ? 'text-orange-100/80' : 'text-stone-500 dark:text-zinc-400'
+                  }`}
+                >
+                  Revised
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
+            <span
+              className={`font-mono text-xs uppercase tracking-[0.2em] ${
+                isNext ? 'text-white/90' : 'text-stone-500 dark:text-zinc-400'
+              }`}
+            >
+              Open Subject
+            </span>
+            <span
+              className={`inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full transition-all duration-300 group-hover:rotate-12 ${
+                isNext
+                  ? 'bg-white text-zinc-950'
+                  : 'bg-stone-900 text-white dark:bg-white dark:text-zinc-950 group-hover:bg-orange-600 dark:group-hover:bg-orange-500 dark:group-hover:text-white'
+              }`}
+            >
+              <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Revision Progress Hairline */}
+      {theoryTotal > 0 && (
+        <div className="relative z-10 h-[3px] w-full bg-black/10 dark:bg-white/10">
+          <div
+            className={`h-full transition-all duration-500 ${isNext ? 'bg-white' : 'bg-orange-500'}`}
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+      )}
+    </button>
+  );
+}
+
+interface ExamIndexSpinnerProps {
+  subjectDataMap: Record<SubjectId, SubjectData>;
+  revisedIds: Record<string, boolean>;
+  nextExam: { subject: (typeof SUBJECTS)[number]; days: number } | null;
+  getDaysLeft: (dateStr: string) => number;
+  onOpenSubject: (id: SubjectId) => void;
+}
+
+function ExamIndexSpinner({
+  subjectDataMap,
+  revisedIds,
+  nextExam,
+  getDaysLeft,
+  onOpenSubject,
+}: ExamIndexSpinnerProps) {
+  const lenis = useLenis();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const swipeStartX = useRef<number | null>(null);
+  const [faces, setFaces] = useState({ frontIdx: 0, backIdx: 1, activeIdx: 0 });
+
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start 64px', 'end end'],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 165,
+    damping: 26,
+    mass: 0.42,
+  });
+
+  // 1. Card glides in from the left side at start of The Exam Index
+  const entryX = useTransform(smooth, [0, 0.14], ['-95%', '0%']);
+  const entryOpacity = useTransform(smooth, [0, 0.09], [0.1, 1]);
+  const entryScale = useTransform(smooth, [0, 0.14], [0.9, 1]);
+
+  // 2. That same card spins back-and-forth around its Y-axis across all 6 subjects
+  const spinRotateY = useTransform(smooth, (p) => getSpinState(p).angle);
+  const spinProgress = useTransform(smooth, [0.14, 1], [0.05, 1]);
+
+  useMotionValueEvent(smooth, 'change', (p) => {
+    const next = getSpinState(p);
+    setFaces((prev) =>
+      prev.frontIdx === next.frontIdx &&
+      prev.backIdx === next.backIdx &&
+      prev.activeIdx === next.activeIdx
+        ? prev
+        : { frontIdx: next.frontIdx, backIdx: next.backIdx, activeIdx: next.activeIdx }
+    );
+  });
+
+  const scrollToSubject = (idx: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(SUBJECTS.length - 1, idx));
+    const targetP = clamped === 0 ? 0.14 : 0.14 + (clamped / (SUBJECTS.length - 1)) * 0.86;
+    const trackTop = el.getBoundingClientRect().top + window.scrollY;
+    const scrollable = Math.max(el.offsetHeight - (window.innerHeight - 64), 1);
+    const targetY = trackTop - 64 + targetP * scrollable;
+    if (lenis) lenis.scrollTo(targetY, { duration: 0.65 });
+    else window.scrollTo({ top: targetY, behavior: 'smooth' });
+  };
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    swipeStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (swipeStartX.current === null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? swipeStartX.current) - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(dx) > 48) {
+      scrollToSubject(dx < 0 ? faces.activeIdx + 1 : faces.activeIdx - 1);
+    }
+  };
+
+  const frontSub = SUBJECTS[faces.frontIdx] ?? SUBJECTS[0];
+  const backSub = SUBJECTS[faces.backIdx] ?? SUBJECTS[1];
+
+  return (
+    <section ref={trackRef} className="relative h-[440vh] sm:h-[480vh]">
+      <div
+        className="sticky top-16 h-[calc(100svh-4rem)] min-h-[600px] flex flex-col justify-between py-6 sm:py-8"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        {/* Monumental Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 dark:border-white/10 pb-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-orange-600 dark:text-orange-400">
+              End-Sem Schedule · 29 Dec 2026 — 05 Jan 2027
+            </p>
+            <h2 className="mt-1 font-display text-4xl sm:text-6xl font-normal leading-none tracking-[-0.03em] text-stone-900 dark:text-white">
+              The Exam Index
+            </h2>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollToSubject(faces.activeIdx - 1)}
+              disabled={faces.activeIdx === 0}
+              className="h-8 w-8 rounded-full border border-stone-300 dark:border-white/15 flex items-center justify-center text-stone-700 dark:text-zinc-200 disabled:opacity-30 hover:border-orange-500 transition-colors"
+              aria-label="Previous paper"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="font-mono text-xs text-stone-500 dark:text-zinc-400 tabular-nums px-1">
+              0{faces.activeIdx + 1} / 0{SUBJECTS.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => scrollToSubject(faces.activeIdx + 1)}
+              disabled={faces.activeIdx === SUBJECTS.length - 1}
+              className="h-8 w-8 rounded-full border border-stone-300 dark:border-white/15 flex items-center justify-center text-stone-700 dark:text-zinc-200 disabled:opacity-30 hover:border-orange-500 transition-colors"
+              aria-label="Next paper"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Single Side-Entering, Scroll-Spinning Double-Faced 3D Card */}
+        <div className="relative flex-1 flex items-center justify-center my-4 [perspective:1800px] overflow-x-clip">
+          <motion.div
+            style={{
+              x: entryX,
+              opacity: entryOpacity,
+              scale: entryScale,
+            }}
+            className="w-full max-w-[920px] h-[410px] sm:h-[430px]"
+          >
+            <motion.div
+              style={{
+                rotateY: spinRotateY,
+                transformStyle: 'preserve-3d',
+              }}
+              className="relative w-full h-full"
+            >
+              <IndexCardFace
+                subject={frontSub}
+                idx={faces.frontIdx}
+                data={subjectDataMap[frontSub.id]}
+                days={getDaysLeft(frontSub.examDate)}
+                revisedIds={revisedIds}
+                isNext={nextExam?.subject.id === frontSub.id}
+                isInteractive={faces.activeIdx === faces.frontIdx}
+                onOpen={() => onOpenSubject(frontSub.id)}
+              />
+              <IndexCardFace
+                subject={backSub}
+                idx={faces.backIdx}
+                data={subjectDataMap[backSub.id]}
+                days={getDaysLeft(backSub.examDate)}
+                revisedIds={revisedIds}
+                isNext={nextExam?.subject.id === backSub.id}
+                isBack
+                isInteractive={faces.activeIdx === faces.backIdx}
+                onOpen={() => onOpenSubject(backSub.id)}
+              />
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Bottom Subject Jump Tabs + Scroll Hairline */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5 overflow-x-auto">
+              {SUBJECTS.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => scrollToSubject(idx)}
+                  className={`rounded-full px-3 py-1 font-mono text-[11px] transition-all shrink-0 ${
+                    idx === faces.activeIdx
+                      ? 'bg-orange-600 text-white font-semibold'
+                      : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                  }`}
+                >
+                  0{idx + 1} <span className="hidden sm:inline">{s.shortName}</span>
+                </button>
+              ))}
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-zinc-400">
+              <span className="sm:hidden">Swipe or scroll to spin</span>
+              <span className="hidden sm:inline">Scroll down/up to spin</span>
+            </span>
+          </div>
+
+          <div className="h-[2px] w-full rounded-full bg-stone-200 dark:bg-white/10 overflow-hidden">
+            <motion.div
+              style={{ scaleX: spinProgress, transformOrigin: 'left center' }}
+              className="h-full w-full bg-gradient-to-r from-orange-600 to-amber-400"
             />
           </div>
-        )}
-      </motion.button>
-    </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -414,7 +658,6 @@ export function SubjectStage3D({
 }: SubjectStage3DProps) {
   const lenis = useLenis();
   const trackRef = useRef<HTMLDivElement>(null);
-  const roadmapRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
   // Scroll-scrubbed progress driving the pinned horizontal carousel
@@ -437,15 +680,6 @@ export function SubjectStage3D({
     const rounded = Math.max(0, Math.min(SUBJECTS.length - 1, Math.round(latest)));
     setActiveIdx((prev) => (prev === rounded ? prev : rounded));
   });
-
-  // Scroll-linked reveal for the editorial index heading
-  const { scrollYProgress: roadmapScroll } = useScroll({
-    target: roadmapRef,
-    offset: ['start end', 'start 40%'],
-  });
-  const smoothRoadmap = useSpring(roadmapScroll, { stiffness: 130, damping: 24 });
-  const roadmapHeaderY = useTransform(smoothRoadmap, [0, 1], [44, 0]);
-  const roadmapHeaderOpacity = useTransform(smoothRoadmap, [0, 1], [0.25, 1]);
 
   const scrollToCard = (idx: number) => {
     const el = trackRef.current;
@@ -606,38 +840,14 @@ export function SubjectStage3D({
         </div>
       </section>
 
-      {/* Section 2: Monumental One-by-One Scroll-Revealed Subject Bands */}
-      <section ref={roadmapRef} className="space-y-12 sm:space-y-16 pb-16">
-        <motion.div
-          style={{ y: roadmapHeaderY, opacity: roadmapHeaderOpacity }}
-          className="border-b border-stone-200 dark:border-white/10 pb-8 sm:pb-10"
-        >
-          <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.26em] text-orange-600 dark:text-orange-400">
-            End-Sem Schedule · 29 Dec 2026 — 05 Jan 2027
-          </p>
-          <h2 className="mt-3 font-display text-5xl sm:text-7xl lg:text-[92px] font-normal leading-[0.94] tracking-[-0.03em] text-stone-900 dark:text-white">
-            The Exam Index
-          </h2>
-          <p className="mt-4 max-w-xl text-sm sm:text-base text-stone-500 dark:text-zinc-400 leading-relaxed">
-            Every paper in timetable order with exact counts for 3-Mark, 6-Mark, MCQs, and sample papers.
-          </p>
-        </motion.div>
-
-        <div className="space-y-6 sm:space-y-8">
-          {SUBJECTS.map((s, idx) => (
-            <SubjectBand
-              key={s.id}
-              subject={s}
-              idx={idx}
-              data={subjectDataMap[s.id]}
-              days={getDaysLeft(s.examDate)}
-              revisedIds={revisedIds}
-              isNext={nextExam?.subject.id === s.id}
-              onOpen={() => onOpenSubject(s.id)}
-            />
-          ))}
-        </div>
-      </section>
+      {/* Section 2: Side-Entering, Scroll-Spinning Exam Index Card */}
+      <ExamIndexSpinner
+        subjectDataMap={subjectDataMap}
+        revisedIds={revisedIds}
+        nextExam={nextExam}
+        getDaysLeft={getDaysLeft}
+        onOpenSubject={onOpenSubject}
+      />
     </div>
   );
 }
