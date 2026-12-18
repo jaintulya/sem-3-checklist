@@ -293,21 +293,29 @@ function PathCard({
 
   const { scrollYProgress } = useScroll({
     target: rowRef,
-    offset: ['start 96%', 'center 62%'],
+    offset: ['start 98%', 'center 54%', 'end 2%'],
   });
-  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.45 });
+  const smooth = useSpring(scrollYProgress, { stiffness: 145, damping: 24, mass: 0.42 });
 
-  // Continuous scroll-scrubbed 3D alternating entrance + connector arm growth
-  const x = useTransform(smooth, [0, 1], [fromRight ? 104 : -104, 0]);
-  const rotate = useTransform(smooth, [0, 1], [fromRight ? 3 : -3, 0]);
-  const rotateY = useTransform(smooth, [0, 1], [fromRight ? -14 : 14, 0]);
-  const rotateX = useTransform(smooth, [0, 1], [8, 0]);
-  const opacity = useTransform(smooth, [0, 0.5, 1], [0.1, 0.78, 1]);
-  const scale = useTransform(smooth, [0, 1], [0.92, 1]);
-  const innerY = useTransform(smooth, [0, 1], [20, 0]);
-  const dotScale = useTransform(smooth, [0.15, 0.65], [0.68, 1.18]);
-  const dotGlow = useTransform(smooth, [0.15, 0.65], [0, 1]);
-  const connectorScale = useTransform(smooth, [0.2, 0.78], [0, 1]);
+  // Continuous scroll-scrubbed 3D alternating entrance + depth-of-field recede on exit
+  const x = useTransform(smooth, [0, 0.45, 0.78, 1], [fromRight ? 108 : -108, 0, 0, fromRight ? 18 : -18]);
+  const y = useTransform(smooth, [0, 0.45, 0.78, 1], [18, 0, 0, -16]);
+  const rotate = useTransform(smooth, [0, 0.45, 1], [fromRight ? 3.2 : -3.2, 0, fromRight ? -0.6 : 0.6]);
+  const rotateY = useTransform(smooth, [0, 0.45, 0.8, 1], [fromRight ? -16 : 16, 0, 0, fromRight ? 5 : -5]);
+  const rotateX = useTransform(smooth, [0, 0.45, 1], [9, 0, -3]);
+  const opacity = useTransform(smooth, [0, 0.28, 0.46, 0.76, 1], [0.1, 0.82, 1, 1, 0.56]);
+  const scale = useTransform(smooth, [0, 0.46, 0.76, 1], [0.91, 1, 1, 0.96]);
+  const clipPath = useTransform(smooth, [0, 0.4], [
+    fromRight
+      ? 'inset(0% 0% 0% 18% round 26px)'
+      : 'inset(0% 18% 0% 0% round 26px)',
+    'inset(0% 0% 0% 0% round 26px)',
+  ]);
+  const shimmerX = useTransform(smooth, [0.22, 0.68], ['-120%', '165%']);
+  const innerY = useTransform(smooth, [0, 0.46, 1], [22, 0, -8]);
+  const dotScale = useTransform(smooth, [0.08, 0.36, 0.78, 1], [0.68, 1.2, 1.08, 0.88]);
+  const dotGlow = useTransform(smooth, [0.08, 0.36, 0.8, 1], [0, 1, 0.85, 0.3]);
+  const connectorScale = useTransform(smooth, [0.14, 0.42], [0, 1]);
 
   // Cursor spotlight sheen (GPU-only)
   const spotX = useMotionValue(220);
@@ -375,7 +383,7 @@ function PathCard({
 
       {/* Alternating Card Placement: Right on even indices (0,2,4), Left on odd indices (1,3,5) */}
       <motion.div
-        style={{ x, rotate, rotateY, rotateX, opacity, scale, transformPerspective: 1300 }}
+        style={{ x, y, rotate, rotateY, rotateX, opacity, scale, clipPath, transformPerspective: 1300 }}
         whileHover={{ y: -6, scale: 1.015 }}
         transition={{ type: 'spring', stiffness: 280, damping: 24 }}
         className={`pl-12 md:pl-0 ${
@@ -396,6 +404,12 @@ function PathCard({
               : 'border-stone-300/80 dark:border-white/12 bg-white/95 dark:bg-[#0F0F12]/95 text-stone-900 dark:text-white hover:border-orange-500/55 shadow-xl'
           }`}
         >
+          {/* Scroll-driven diagonal glass sheen sweep */}
+          <motion.div
+            aria-hidden="true"
+            style={{ x: shimmerX }}
+            className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent"
+          />
           {/* Hover Spotlight Glow */}
           <motion.div
             aria-hidden="true"
@@ -554,8 +568,10 @@ function ExamIndexPath({
     restDelta: 0.001,
   });
   const runnerTop = useTransform(smoothPath, [0, 1], ['0%', '100%']);
-  const runnerOpacity = useTransform(smoothPath, [0, 0.04, 0.96, 1], [0, 1, 1, 0.25]);
-  const watermarkX = useTransform(smoothPath, [0, 1], ['6%', '-10%']);
+  const runnerX = useTransform(smoothPath, (p) => Math.sin(p * Math.PI * 6) * 34);
+  const runnerOpacity = useTransform(smoothPath, [0, 0.04, 0.96, 1], [0, 1, 1, 0.3]);
+  const compassRotate = useTransform(smoothPath, [0, 1], [0, 360]);
+  const watermarkX = useTransform(smoothPath, [0, 1], ['6%', '-12%']);
 
   useMotionValueEvent(smoothPath, 'change', (v) => {
     const rounded = Math.round(Math.max(0, Math.min(1, v)) * 100);
@@ -588,16 +604,41 @@ function ExamIndexPath({
           <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.26em] text-orange-600 dark:text-orange-400">
             End-Sem Journey · 29 Dec 2026 — 05 Jan 2027
           </p>
-          <h2 className="mt-3 font-display text-5xl sm:text-7xl lg:text-[90px] font-normal leading-[0.94] tracking-[-0.03em] text-stone-900 dark:text-white">
-            The Exam Index
+          <h2 className="mt-3 font-display text-5xl sm:text-7xl lg:text-[90px] font-normal leading-[0.94] tracking-[-0.03em] text-stone-900 dark:text-white overflow-hidden">
+            <motion.span
+              initial={{ y: '105%' }}
+              whileInView={{ y: '0%' }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="block"
+            >
+              The Exam Index
+            </motion.span>
           </h2>
           <p className="mt-3 max-w-lg text-sm sm:text-base text-stone-500 dark:text-zinc-400">
             Follow the path down through all 6 papers with exact dates, 3M, 6M, MCQs, and sample papers.
           </p>
         </div>
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-stone-500 dark:text-zinc-400 tabular-nums shrink-0">
-          Progress{' '}
-          <span className="text-orange-600 dark:text-orange-400 font-semibold">
+        {/* Rotating Scroll Compass Telemetry Badge */}
+        <div className="relative h-16 w-16 shrink-0 flex items-center justify-center">
+          <motion.svg
+            viewBox="0 0 64 64"
+            style={{ rotate: compassRotate }}
+            className="absolute inset-0 w-full h-full text-orange-500/75"
+            aria-hidden="true"
+          >
+            <circle
+              cx="32"
+              cy="32"
+              r="28"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeDasharray="6 6"
+            />
+            <circle cx="32" cy="4" r="2.5" fill="currentColor" />
+          </motion.svg>
+          <span className="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400 tabular-nums">
             {String(pathPct).padStart(2, '0')}%
           </span>
         </div>
@@ -618,6 +659,16 @@ function ExamIndexPath({
             stroke="currentColor"
             strokeWidth="2"
             className="text-stone-300/60 dark:text-white/10"
+          />
+          {/* Ambient glow aura layer under active path */}
+          <motion.path
+            d={windingPath}
+            fill="none"
+            stroke="#f97316"
+            strokeWidth="12"
+            strokeLinecap="round"
+            opacity={0.18}
+            style={{ pathLength: smoothPath }}
           />
           <motion.path
             d={windingPath}
@@ -647,13 +698,17 @@ function ExamIndexPath({
           />
         </div>
 
-        {/* Travelling Glowing Beacon Dot following the path tip */}
+        {/* Travelling Glowing Beacon Dot following the winding S-curve tip */}
         <motion.div
           aria-hidden="true"
           style={{ top: runnerTop, opacity: runnerOpacity }}
           className="pointer-events-none absolute left-4 md:left-1/2 -translate-x-1/2 -translate-y-1/2 z-30"
         >
-          <span className="block h-3.5 w-3.5 rounded-full bg-orange-400 shadow-[0_0_20px_6px_rgba(249,115,22,0.75)]" />
+          <motion.span
+            style={{ x: runnerX }}
+            className="hidden md:block h-3.5 w-3.5 rounded-full bg-orange-400 shadow-[0_0_24px_8px_rgba(249,115,22,0.8)]"
+          />
+          <span className="md:hidden block h-3.5 w-3.5 rounded-full bg-orange-400 shadow-[0_0_20px_6px_rgba(249,115,22,0.75)]" />
         </motion.div>
 
         {/* 6 Alternating Subject Cards */}
@@ -705,6 +760,8 @@ export function SubjectStage3D({
   const activePos = useTransform(smoothProgress, [0, 1], [0, SUBJECTS.length - 1]);
   const progressScaleX = useTransform(smoothProgress, [0, 1], [0.06, 1]);
   const tickerX = useTransform(smoothProgress, [0, 1], ['0%', '-18%']);
+  const tickerXRev = useTransform(smoothProgress, [0, 1], ['-14%', '6%']);
+  const haloScale = useTransform(smoothProgress, [0, 0.5, 1], [0.85, 1.15, 0.9]);
   const scrollVelocity = useVelocity(smoothProgress);
   const deckSkew = useSpring(useTransform(scrollVelocity, [-1.2, 0, 1.2], [-3.2, 0, 3.2]), {
     stiffness: 180,
@@ -810,13 +867,26 @@ export function SubjectStage3D({
 
           {/* Centered Scroll-Scrubbed Horizontal 3D Carousel Stage */}
           <div className="relative flex-1 flex items-center justify-center [perspective:1400px] overflow-x-clip">
-            {/* Subtle scroll-drifting typographic rail behind cards */}
+            {/* Ambient expandable spotlight halo behind centered card */}
+            <motion.div
+              aria-hidden="true"
+              style={{ scale: haloScale }}
+              className="pointer-events-none absolute h-[340px] w-[340px] sm:h-[440px] sm:w-[440px] rounded-full bg-orange-500/12 blur-[90px]"
+            />
+            {/* Counter-drifting typographic rails behind cards */}
             <motion.div
               aria-hidden="true"
               style={{ x: tickerX }}
-              className="pointer-events-none absolute whitespace-nowrap font-display text-[110px] sm:text-[180px] leading-none tracking-tight text-stone-900/[0.035] dark:text-white/[0.03] select-none"
+              className="pointer-events-none absolute -translate-y-24 whitespace-nowrap font-display text-[105px] sm:text-[170px] leading-none tracking-tight text-stone-900/[0.035] dark:text-white/[0.03] select-none"
             >
               DLD · DMS · NEXT.JS · DSA · APTITUDE · REACT NATIVE ·
+            </motion.div>
+            <motion.div
+              aria-hidden="true"
+              style={{ x: tickerXRev }}
+              className="pointer-events-none absolute translate-y-28 whitespace-nowrap font-display text-[95px] sm:text-[155px] leading-none tracking-tight text-orange-600/[0.04] dark:text-orange-400/[0.035] select-none"
+            >
+              BECE0301 · BECE0302 · BECE0303 · BECE0304 · BECE0305 · BECE0306 ·
             </motion.div>
 
             <motion.div

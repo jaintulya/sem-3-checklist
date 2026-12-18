@@ -559,9 +559,34 @@ export function App() {
                 else window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               aria-label="Scroll back to top"
-              className="fixed bottom-6 right-6 z-40 h-11 w-11 rounded-full border border-stone-300 dark:border-white/20 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl text-stone-900 dark:text-white shadow-xl flex items-center justify-center hover:border-orange-500 hover:text-orange-500 transition-colors"
+              className="fixed bottom-6 right-6 z-40 h-12 w-12 rounded-full bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl text-stone-900 dark:text-white shadow-xl flex items-center justify-center hover:text-orange-500 transition-colors"
             >
-              <ArrowUp className="w-4 h-4" />
+              <svg
+                viewBox="0 0 48 48"
+                className="pointer-events-none absolute inset-0 w-full h-full -rotate-90"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="21"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.16"
+                  strokeWidth="2"
+                />
+                <motion.circle
+                  cx="24"
+                  cy="24"
+                  r="21"
+                  fill="none"
+                  stroke="#f97316"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  style={{ pathLength: pageScaleX }}
+                />
+              </svg>
+              <ArrowUp className="relative z-10 w-4 h-4" />
             </motion.button>
           )}
         </AnimatePresence>
