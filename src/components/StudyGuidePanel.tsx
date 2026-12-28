@@ -1,5 +1,7 @@
 import { BookOpen, Brain, Check, Columns2, Copy, HelpCircle, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useId, useState } from 'react';
+import { EASE_EDITORIAL, fadeUpItem, SPRING_SNAPPY, staggerContainer } from '../lib/motion';
 import type { StudyGuide } from '../types/exam';
 import { MarkdownContent } from './MarkdownContent';
 
@@ -12,42 +14,86 @@ interface AnswerWithStudyGuideProps {
   defaultMode?: AnswerViewMode;
 }
 
+const VIEW_MODES: {
+  id: AnswerViewMode;
+  label: string;
+  icon: typeof BookOpen;
+  activeBg: string;
+  activeText: string;
+}[] = [
+  {
+    id: 'answer',
+    label: 'Exam Answer',
+    icon: BookOpen,
+    activeBg: 'var(--accent)',
+    activeText: 'var(--accent-fg)',
+  },
+  {
+    id: 'guide',
+    label: 'Concept & Tricks',
+    icon: Brain,
+    activeBg: 'var(--concept-accent)',
+    activeText: '#FFFFFF',
+  },
+  {
+    id: 'both',
+    label: 'Both',
+    icon: Columns2,
+    activeBg: 'var(--fg)',
+    activeText: 'var(--bg)',
+  },
+];
+
 export function StudyGuideBox({ studyGuide }: { studyGuide: StudyGuide }) {
   return (
-    <div className="space-y-3">
-      {/* Concept Simplified */}
-      <div className="rounded-2xl border border-[var(--concept-border)] bg-[var(--concept-bg)] p-4 sm:p-4.5">
+    <motion.div
+      variants={staggerContainer}
+      initial="hidden"
+      animate="visible"
+      className="space-y-3"
+    >
+      {/* 1. Concept Simplified */}
+      <motion.div
+        variants={fadeUpItem}
+        className="rounded-2xl border border-[var(--concept-border)] bg-[var(--concept-bg)] p-4 sm:p-4.5"
+      >
         <div className="flex items-center gap-2 mb-2">
           <span className="h-6 w-6 rounded-lg bg-[var(--concept-accent)]/15 text-[var(--concept-accent)] flex items-center justify-center shrink-0">
             <Brain className="w-3.5 h-3.5" />
           </span>
           <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--concept-accent)]">
-            Concept Simplified
+            Concept Simplified · Understand Why
           </span>
         </div>
         <div className="text-[13.5px] sm:text-[14px] leading-relaxed text-[var(--fg-secondary)]">
           <MarkdownContent content={studyGuide.concept} />
         </div>
-      </div>
+      </motion.div>
 
-      {/* Memory Trick */}
-      <div className="rounded-2xl border border-[var(--trick-border)] bg-[var(--trick-bg)] p-4 sm:p-4.5">
+      {/* 2. Memory Trick */}
+      <motion.div
+        variants={fadeUpItem}
+        className="rounded-2xl border border-[var(--trick-border)] bg-[var(--trick-bg)] p-4 sm:p-4.5"
+      >
         <div className="flex items-center gap-2 mb-2">
           <span className="h-6 w-6 rounded-lg bg-[var(--trick-accent)]/15 text-[var(--trick-accent)] flex items-center justify-center shrink-0">
             <Sparkles className="w-3.5 h-3.5" />
           </span>
           <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--trick-accent)]">
-            Memory Trick / Quick Recall
+            Memory Trick · 5-Sec Recall
           </span>
         </div>
         <div className="text-[13.5px] sm:text-[14px] leading-relaxed text-[var(--fg)] font-medium">
           <MarkdownContent content={studyGuide.memoryTrick} />
         </div>
-      </div>
+      </motion.div>
 
-      {/* Related Exam Twists */}
+      {/* 3. Related Exam Twists */}
       {studyGuide.relatedQuestions.length > 0 && (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-4.5">
+        <motion.div
+          variants={fadeUpItem}
+          className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-4.5"
+        >
           <div className="flex items-center gap-2 mb-2.5">
             <span className="h-6 w-6 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
               <HelpCircle className="w-3.5 h-3.5" />
@@ -68,9 +114,9 @@ export function StudyGuideBox({ studyGuide }: { studyGuide: StudyGuide }) {
               </li>
             ))}
           </ul>
-        </div>
+        </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 }
 
@@ -80,6 +126,7 @@ export function AnswerWithStudyGuide({
   studyGuide,
   defaultMode = 'answer',
 }: AnswerWithStudyGuideProps) {
+  const pillId = useId();
   const [override, setOverride] = useState<{
     base: AnswerViewMode;
     mode: AnswerViewMode;
@@ -104,7 +151,7 @@ export function AnswerWithStudyGuide({
 
   return (
     <div className="space-y-4">
-      {/* Clean Segmented Bar: Pure Exam Answer vs Separate Concept & Memory Aid */}
+      {/* Spring Segmented Bar: Pure Exam Answer vs Separate Concept & Memory Aid */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         {studyGuide ? (
           <div
@@ -112,50 +159,34 @@ export function AnswerWithStudyGuide({
             aria-label="Answer view mode"
             className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5 shadow-xs"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'answer'}
-              onClick={() => selectMode('answer')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                mode === 'answer'
-                  ? 'bg-[var(--accent)] text-[var(--accent-fg)] shadow-xs'
-                  : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Exam Answer</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'guide'}
-              onClick={() => selectMode('guide')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                mode === 'guide'
-                  ? 'bg-[var(--concept-accent)] text-white shadow-xs'
-                  : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
-              }`}
-            >
-              <Brain className="w-3.5 h-3.5" />
-              <span>Concept &amp; Tricks</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'both'}
-              onClick={() => selectMode('both')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                mode === 'both'
-                  ? 'bg-[var(--fg)] text-[var(--bg)] shadow-xs'
-                  : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
-              }`}
-            >
-              <Columns2 className="w-3.5 h-3.5" />
-              <span>Both</span>
-            </button>
+            {VIEW_MODES.map((item) => {
+              const Icon = item.icon;
+              const active = mode === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => selectMode(item.id)}
+                  className={`relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    active ? '' : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+                  }`}
+                  style={active ? { color: item.activeText } : undefined}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId={`view-pill-${pillId}`}
+                      transition={SPRING_SNAPPY}
+                      className="absolute inset-0 rounded-lg shadow-xs"
+                      style={{ backgroundColor: item.activeBg }}
+                    />
+                  )}
+                  <Icon className="relative z-10 w-3.5 h-3.5" />
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              );
+            })}
           </div>
         ) : (
           <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[var(--fg-muted)]">
@@ -165,14 +196,15 @@ export function AnswerWithStudyGuide({
         )}
 
         <div className="flex items-center gap-2">
-          <span className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1 font-mono text-[11px] text-[var(--fg-muted)]">
+          <span className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)]">
             {marks}M · {pageTarget}
           </span>
           {(mode === 'answer' || mode === 'both') && (
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.94 }}
               onClick={handleCopyAnswer}
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1 text-[11px] font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
               title="Copy pure exam answer"
             >
               {copied ? (
@@ -181,34 +213,46 @@ export function AnswerWithStudyGuide({
                 <Copy className="w-3 h-3" />
               )}
               <span>{copied ? 'Copied' : 'Copy'}</span>
-            </button>
+            </motion.button>
           )}
         </div>
       </div>
 
-      {/* Pure Exam-Paper Answer Sheet */}
-      {(mode === 'answer' || mode === 'both') && (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
-          {mode === 'both' && (
-            <div className="mb-3 pb-2 border-b border-[var(--border)] flex items-center justify-between text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
-              <span>Pure Exam Answer (Write in Paper)</span>
+      {/* Smooth Crossfade Content */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={mode}
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+          className="space-y-4"
+        >
+          {/* Pure Exam-Paper Answer Sheet */}
+          {(mode === 'answer' || mode === 'both') && (
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5">
+              {mode === 'both' && (
+                <div className="mb-3 pb-2 border-b border-[var(--border)] text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  Pure Exam Answer (Write in Paper)
+                </div>
+              )}
+              <MarkdownContent content={answer} />
             </div>
           )}
-          <MarkdownContent content={answer} />
-        </div>
-      )}
 
-      {/* Separate Concept, Memory Trick & Related Exam Questions */}
-      {studyGuide && (mode === 'guide' || mode === 'both') && (
-        <div className={mode === 'both' ? 'space-y-2.5' : ''}>
-          {mode === 'both' && (
-            <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--concept-accent)] px-1">
-              Separate Study Companion (Concept &amp; Recall Only)
+          {/* Separate Concept, Memory Trick & Related Exam Questions */}
+          {studyGuide && (mode === 'guide' || mode === 'both') && (
+            <div className={mode === 'both' ? 'space-y-2.5' : ''}>
+              {mode === 'both' && (
+                <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--concept-accent)] px-1">
+                  Separate Study Companion (Concept &amp; Recall Only)
+                </div>
+              )}
+              <StudyGuideBox studyGuide={studyGuide} />
             </div>
           )}
-          <StudyGuideBox studyGuide={studyGuide} />
-        </div>
-      )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

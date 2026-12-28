@@ -1,8 +1,11 @@
 import { RotateCcw } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
+import { EASE_EDITORIAL } from '../lib/motion';
 import type { AptitudeSet } from '../types/exam';
 import { MarkdownContent } from './MarkdownContent';
 import { McqCard } from './McqCard';
+import { ZoomableImage } from './ZoomableImage';
 
 export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
   const [activeSetId, setActiveSetId] = useState(sets[2]?.id ?? sets[0]?.id ?? '');
@@ -87,9 +90,12 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
       {!studyMode && answered > 0 && (
         <div className="surface-card rounded-xl px-4 py-2.5 flex items-center gap-3">
           <div className="flex-1 h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[var(--success)] transition-all duration-300"
-              style={{ width: `${accuracyPct}%` }}
+            <motion.div
+              initial={false}
+              animate={{ scaleX: Math.max(accuracyPct / 100, 0) }}
+              transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
+              style={{ transformOrigin: 'left center' }}
+              className="h-full w-full rounded-full bg-[var(--success)]"
             />
           </div>
           <span className="font-mono text-xs font-semibold text-[var(--fg)] tabular-nums shrink-0">
@@ -116,13 +122,11 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
           {(sec.image || sec.tableMarkdown) && (
             <div className="p-4 sm:p-5 border-b border-[var(--border)] space-y-3 bg-[var(--bg-inset)]">
               {sec.image && (
-                <div className="rounded-xl border border-[var(--border)] bg-white p-2.5 inline-block max-w-full shadow-xs">
-                  <img
-                    src={sec.image}
-                    alt={sec.imageCaption || sec.title}
-                    className="max-h-80 w-auto max-w-full object-contain"
-                  />
-                </div>
+                <ZoomableImage
+                  src={sec.image}
+                  alt={sec.imageCaption || sec.title}
+                  className="max-h-80 w-auto max-w-full object-contain rounded-xl border border-[var(--border)] bg-white p-2.5 shadow-xs"
+                />
               )}
               {sec.tableMarkdown && (
                 <div className="max-w-xl">

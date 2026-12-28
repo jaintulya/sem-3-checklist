@@ -20,7 +20,7 @@ export const SUBJECTS: SubjectMeta[] = [
   },
   {
     id: 'dbms',
-    shortName: 'DMS',
+    shortName: 'DBMS',
     name: 'Database Management Systems',
     paperCode: 'BECE0302',
     examDate: '2026-12-30',
@@ -31,7 +31,7 @@ export const SUBJECTS: SubjectMeta[] = [
   },
   {
     id: 'nextjs',
-    shortName: 'FSD',
+    shortName: 'Next.js',
     name: 'Full Stack Dev (Next.js 16)',
     paperCode: 'BECE0303',
     examDate: '2026-12-31',
@@ -53,7 +53,7 @@ export const SUBJECTS: SubjectMeta[] = [
   },
   {
     id: 'aptitude',
-    shortName: 'QANR',
+    shortName: 'Aptitude',
     name: 'Quantitative Aptitude & Reasoning',
     paperCode: 'BECE0305',
     examDate: '2027-01-04',
@@ -64,7 +64,7 @@ export const SUBJECTS: SubjectMeta[] = [
   },
   {
     id: 'react-native',
-    shortName: 'MAD',
+    shortName: 'React Native',
     name: 'Mobile App Dev (React Native)',
     paperCode: 'BECE0306',
     examDate: '2027-01-05',

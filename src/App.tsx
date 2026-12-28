@@ -1,4 +1,6 @@
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUp,
   ChevronLeft,
   Menu,
@@ -6,11 +8,11 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { AptitudeSection } from './components/AptitudeSection';
 import { GlobalSearchModal, type SearchTargetTab } from './components/GlobalSearchModal';
-import { HomeDashboard } from './components/HomeDashboard';
+import { HomeDashboard, type HomeLaunchTab } from './components/HomeDashboard';
 import { MarkdownContent } from './components/MarkdownContent';
 import { McqSection } from './components/McqSection';
 import { SamplePaperSection } from './components/SamplePaperSection';
@@ -18,6 +20,7 @@ import { ThemeSwitcher } from './components/ThemeSwitcher';
 import { TheorySection } from './components/TheorySection';
 import { SUBJECTS, SUBJECT_DATA } from './data';
 import { loadCachedSync, syncWithGitHub, type SyncStatus } from './lib/githubSync';
+import { EASE_EDITORIAL, PAGE_TRANSITION, SPRING_SNAPPY } from './lib/motion';
 import {
   applyFontScale,
   applyTheme,
@@ -66,7 +69,7 @@ function ProgressRing({ pct }: { pct: number }) {
           stroke="var(--border)"
           strokeWidth="3.5"
         />
-        <circle
+        <motion.circle
           cx="24"
           cy="24"
           r={radius}
@@ -75,8 +78,9 @@ function ProgressRing({ pct }: { pct: number }) {
           strokeWidth="3.5"
           strokeLinecap="round"
           strokeDasharray={circumference}
-          strokeDashoffset={dashOffset}
-          className="transition-all duration-500"
+          initial={false}
+          animate={{ strokeDashoffset: dashOffset }}
+          transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
         />
       </svg>
       <span className="absolute font-mono text-[11px] font-semibold text-[var(--fg)] tabular-nums">
@@ -96,6 +100,14 @@ export function App() {
 
   const [theme, setTheme] = useState<ThemeId>(() => getInitialTheme());
   const [fontScale, setFontScale] = useState<FontScaleId>(() => getInitialFontScale());
+
+  // GPU-only reading progress hairline along sticky header when studying a subject
+  const { scrollYProgress } = useScroll();
+  const smoothScrollX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const [subjectDataMap, setSubjectDataMap] = useState<Record<SubjectId, SubjectData>>(
     () => loadCachedSync()?.data ?? SUBJECT_DATA
@@ -180,7 +192,11 @@ export function App() {
     setRevisedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const openSubject = (id: SubjectId, tab?: SubjectTab | SearchTargetTab, qId?: string) => {
+  const openSubject = (
+    id: SubjectId,
+    tab?: SubjectTab | SearchTargetTab | HomeLaunchTab,
+    qId?: string
+  ) => {
     setSelectedSubject(id);
     setActiveTab(tab ?? getDefaultTab(id));
     setFocusQuestionId(qId ?? null);
@@ -209,10 +225,15 @@ export function App() {
     return { totalTheory, totalRevised };
   }, [revisedIds, subjectDataMap]);
 
-  const currentMeta =
-    selectedSubject === 'home'
-      ? null
-      : SUBJECTS.find((s) => s.id === selectedSubject) ?? null;
+  const currentIndex =
+    selectedSubject === 'home' ? -1 : SUBJECTS.findIndex((s) => s.id === selectedSubject);
+  const currentMeta = currentIndex >= 0 ? SUBJECTS[currentIndex] : null;
+  const prevSubject = currentIndex > 0 ? SUBJECTS[currentIndex - 1] : null;
+  const nextSubject =
+    currentIndex >= 0 && currentIndex < SUBJECTS.length - 1
+      ? SUBJECTS[currentIndex + 1]
+      : null;
+
   const currentData =
     selectedSubject === 'home' ? null : subjectDataMap[selectedSubject];
 
@@ -272,6 +293,14 @@ export function App() {
 
         {/* Single Clean Sticky Header */}
         <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-xl">
+          {selectedSubject !== 'home' && (
+            <motion.div
+              aria-hidden="true"
+              style={{ scaleX: smoothScrollX, transformOrigin: 'left center' }}
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--accent)]"
+            />
+          )}
+
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -306,7 +335,7 @@ export function App() {
               <button
                 type="button"
                 onClick={goHome}
-                className={`relative rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                className={`relative rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   selectedSubject === 'home'
                     ? 'text-[var(--accent)]'
                     : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -315,7 +344,7 @@ export function App() {
                 {selectedSubject === 'home' && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                    transition={SPRING_SNAPPY}
                     className="absolute inset-0 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)]"
                   />
                 )}
@@ -329,7 +358,7 @@ export function App() {
                     key={s.id}
                     type="button"
                     onClick={() => openSubject(s.id)}
-                    className={`relative rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                    className={`relative rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                       isActive
                         ? 'text-[var(--accent)]'
                         : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -338,7 +367,7 @@ export function App() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
-                        transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                        transition={SPRING_SNAPPY}
                         className="absolute inset-0 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)]"
                       />
                     )}
@@ -375,8 +404,9 @@ export function App() {
                 </span>
               </button>
 
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.96 }}
                 onClick={() => setSearchOpen(true)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] text-[var(--bg)] px-3 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
                 aria-label="Search questions"
@@ -384,7 +414,7 @@ export function App() {
                 <Search className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Search</span>
                 <kbd className="hidden lg:inline font-mono text-[10px] opacity-65">⌘K</kbd>
-              </button>
+              </motion.button>
 
               <ThemeSwitcher
                 theme={theme}
@@ -413,7 +443,7 @@ export function App() {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.16 }}
+                transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
                 className="md:hidden overflow-hidden border-t border-[var(--border)] bg-[var(--bg-elevated)]"
               >
                 <div className="px-4 py-3.5 space-y-3.5">
@@ -465,159 +495,237 @@ export function App() {
           </AnimatePresence>
         </header>
 
-        {/* Main Content */}
+        {/* Main Content with Smooth Page & Tab Transitions */}
         <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-9">
-          {selectedSubject === 'home' ? (
-            <HomeDashboard
-              subjectDataMap={subjectDataMap}
-              revisedIds={revisedIds}
-              overallRevised={overallStats.totalRevised}
-              overallTotal={overallStats.totalTheory}
-              nextExam={nextExam}
-              getDaysLeft={getDaysLeft}
-              onOpenSubject={(id) => openSubject(id)}
-              onOpenSearch={() => setSearchOpen(true)}
-            />
-          ) : (
-            currentMeta &&
-            currentData && (
+          <AnimatePresence mode="wait">
+            {selectedSubject === 'home' ? (
               <motion.div
-                key={currentMeta.id}
+                key="home"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="max-w-4xl mx-auto space-y-5 sm:space-y-6"
+                exit={{ opacity: 0, y: -4 }}
+                transition={PAGE_TRANSITION}
               >
-                {/* Elevated Subject Header with Progress Ring */}
-                <div className="surface-card rounded-3xl p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <button
-                      type="button"
-                      onClick={goHome}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-3 py-1 text-xs font-medium text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                      Overview
-                    </button>
+                <HomeDashboard
+                  subjectDataMap={subjectDataMap}
+                  revisedIds={revisedIds}
+                  overallRevised={overallStats.totalRevised}
+                  overallTotal={overallStats.totalTheory}
+                  nextExam={nextExam}
+                  getDaysLeft={getDaysLeft}
+                  onOpenSubject={(id, tab) => openSubject(id, tab)}
+                  onOpenSearch={() => setSearchOpen(true)}
+                />
+              </motion.div>
+            ) : (
+              currentMeta &&
+              currentData && (
+                <motion.div
+                  key={currentMeta.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={PAGE_TRANSITION}
+                  className="max-w-4xl mx-auto space-y-5 sm:space-y-6"
+                >
+                  {/* Elevated Subject Header with Animated Progress Ring */}
+                  <div className="surface-card rounded-3xl p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <button
+                        type="button"
+                        onClick={goHome}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-3 py-1 text-xs font-medium text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                        Overview
+                      </button>
 
-                    <span className="font-mono text-[11px] rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-2.5 py-1 text-[var(--fg-muted)]">
-                      {currentMeta.paperCode}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="min-w-0">
-                      <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-tight text-[var(--fg)] leading-[1.06]">
-                        {currentMeta.name}
-                      </h1>
-                      <p className="mt-1.5 text-xs sm:text-sm text-[var(--fg-muted)] max-w-2xl">
-                        {currentMeta.description}
-                      </p>
+                      <span className="font-mono text-[11px] rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-2.5 py-1 text-[var(--fg-muted)]">
+                        {currentMeta.paperCode} · {currentMeta.shortName}
+                      </span>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)] shrink-0">
-                      <div className="font-mono text-xs text-[var(--fg-muted)] sm:text-right">
-                        <div className="text-[var(--fg)] font-semibold">
-                          {currentMeta.examDateDisplay}
-                        </div>
-                        <div>{currentMeta.examTime}</div>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="min-w-0">
+                        <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-tight text-[var(--fg)] leading-[1.06]">
+                          {currentMeta.name}
+                        </h1>
+                        <p className="mt-1.5 text-xs sm:text-sm text-[var(--fg-muted)] max-w-2xl">
+                          {currentMeta.description}
+                        </p>
                       </div>
-                      {currentSubjectProgress && (
-                        <div
-                          className="flex items-center gap-2 pl-3 border-l border-[var(--border)]"
-                          title={`${currentSubjectProgress.done} of ${currentSubjectProgress.total} theory questions revised`}
-                        >
-                          <ProgressRing pct={currentSubjectProgress.pct} />
+
+                      <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)] shrink-0">
+                        <div className="font-mono text-xs text-[var(--fg-muted)] sm:text-right">
+                          <div className="text-[var(--fg)] font-semibold">
+                            {currentMeta.examDateDisplay}
+                          </div>
+                          <div>{currentMeta.examTime}</div>
+                        </div>
+                        {currentSubjectProgress && (
+                          <div
+                            className="flex items-center gap-2 pl-3 border-l border-[var(--border)]"
+                            title={`${currentSubjectProgress.done} of ${currentSubjectProgress.total} theory questions revised`}
+                          >
+                            <ProgressRing pct={currentSubjectProgress.pct} />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Animated Underline Tabs */}
+                    <div className="mt-5 flex items-center gap-4 sm:gap-6 border-b border-[var(--border)] overflow-x-auto no-scrollbar">
+                      {subjectTabs.map((tab) => {
+                        const isActive = activeTab === tab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => {
+                              setActiveTab(tab.id);
+                              setFocusQuestionId(null);
+                            }}
+                            className={`relative pb-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors shrink-0 ${
+                              isActive
+                                ? 'text-[var(--fg)] font-semibold'
+                                : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+                            }`}
+                          >
+                            {tab.label}
+                            {isActive && (
+                              <motion.span
+                                layoutId="subject-tab-underline"
+                                transition={SPRING_SNAPPY}
+                                className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[var(--accent)]"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Active Tab View with Smooth Crossfade */}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`${selectedSubject}-${activeTab}`}
+                      initial={{ opacity: 0, y: 5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+                    >
+                      {activeTab === '3m' && (
+                        <TheorySection
+                          key={`${selectedSubject}-3m-${focusQuestionId ?? ''}`}
+                          questions={currentData.threeMarks}
+                          marksLabel="3-Mark"
+                          revisedIds={revisedIds}
+                          onToggleRevised={toggleRevised}
+                          focusQuestionId={focusQuestionId}
+                        />
+                      )}
+
+                      {activeTab === '6m' && (
+                        <TheorySection
+                          key={`${selectedSubject}-6m-${focusQuestionId ?? ''}`}
+                          questions={currentData.sixMarks}
+                          marksLabel="6-Mark"
+                          revisedIds={revisedIds}
+                          onToggleRevised={toggleRevised}
+                          focusQuestionId={focusQuestionId}
+                        />
+                      )}
+
+                      {activeTab === 'mcqs' && (
+                        <McqSection
+                          key={`${selectedSubject}-mcqs-${focusQuestionId ?? ''}`}
+                          mcqs={currentData.mcqs}
+                          focusQuestionId={focusQuestionId}
+                        />
+                      )}
+
+                      {activeTab === 'papers' && (
+                        <SamplePaperSection
+                          key={`${selectedSubject}-papers-${focusQuestionId ?? ''}`}
+                          papers={currentData.samplePapers}
+                          focusQuestionId={focusQuestionId}
+                        />
+                      )}
+
+                      {activeTab === 'sets' && currentData.aptitudeSets && (
+                        <AptitudeSection sets={currentData.aptitudeSets} />
+                      )}
+
+                      {activeTab === 'syllabus' && currentData.syllabusMarkdown && (
+                        <div className="surface-card rounded-2xl p-5 sm:p-6">
+                          <MarkdownContent content={currentData.syllabusMarkdown} />
                         </div>
                       )}
-                    </div>
-                  </div>
+                    </motion.div>
+                  </AnimatePresence>
 
-                  {/* Animated Underline Tabs */}
-                  <div className="mt-5 flex items-center gap-4 sm:gap-6 border-b border-[var(--border)] overflow-x-auto no-scrollbar">
-                    {subjectTabs.map((tab) => {
-                      const isActive = activeTab === tab.id;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => {
-                            setActiveTab(tab.id);
-                            setFocusQuestionId(null);
-                          }}
-                          className={`relative pb-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors shrink-0 ${
-                            isActive
-                              ? 'text-[var(--fg)] font-semibold'
-                              : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
-                          }`}
-                        >
-                          {tab.label}
-                          {isActive && (
-                            <motion.span
-                              layoutId="subject-tab-underline"
-                              transition={{ type: 'spring', stiffness: 480, damping: 36 }}
-                              className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[var(--accent)]"
-                            />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                  {/* Clean Prev / Overview / Next Subject Switcher Footer */}
+                  <nav
+                    aria-label="Switch subject"
+                    className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2"
+                  >
+                    {prevSubject ? (
+                      <motion.button
+                        type="button"
+                        whileHover={{ x: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => openSubject(prevSubject.id)}
+                        className="surface-card-interactive rounded-2xl px-4 py-3 text-left flex items-center gap-2.5"
+                      >
+                        <ArrowLeft className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                        <div className="min-w-0">
+                          <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)]">
+                            Previous
+                          </div>
+                          <div className="text-xs sm:text-sm font-semibold text-[var(--fg)] truncate">
+                            {prevSubject.shortName}
+                          </div>
+                        </div>
+                      </motion.button>
+                    ) : (
+                      <div className="hidden sm:block" />
+                    )}
 
-                {/* Active Tab View */}
-                <div>
-                  {activeTab === '3m' && (
-                    <TheorySection
-                      key={`${selectedSubject}-3m-${focusQuestionId ?? ''}`}
-                      questions={currentData.threeMarks}
-                      marksLabel="3-Mark"
-                      revisedIds={revisedIds}
-                      onToggleRevised={toggleRevised}
-                      focusQuestionId={focusQuestionId}
-                    />
-                  )}
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.98 }}
+                      onClick={goHome}
+                      className="hidden sm:flex items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)] px-4 py-3 text-xs font-medium text-[var(--fg-secondary)] hover:text-[var(--fg)] transition-colors"
+                    >
+                      All 6 Subjects
+                    </motion.button>
 
-                  {activeTab === '6m' && (
-                    <TheorySection
-                      key={`${selectedSubject}-6m-${focusQuestionId ?? ''}`}
-                      questions={currentData.sixMarks}
-                      marksLabel="6-Mark"
-                      revisedIds={revisedIds}
-                      onToggleRevised={toggleRevised}
-                      focusQuestionId={focusQuestionId}
-                    />
-                  )}
-
-                  {activeTab === 'mcqs' && (
-                    <McqSection
-                      key={`${selectedSubject}-mcqs-${focusQuestionId ?? ''}`}
-                      mcqs={currentData.mcqs}
-                      focusQuestionId={focusQuestionId}
-                    />
-                  )}
-
-                  {activeTab === 'papers' && (
-                    <SamplePaperSection
-                      key={`${selectedSubject}-papers-${focusQuestionId ?? ''}`}
-                      papers={currentData.samplePapers}
-                      focusQuestionId={focusQuestionId}
-                    />
-                  )}
-
-                  {activeTab === 'sets' && currentData.aptitudeSets && (
-                    <AptitudeSection sets={currentData.aptitudeSets} />
-                  )}
-
-                  {activeTab === 'syllabus' && currentData.syllabusMarkdown && (
-                    <div className="surface-card rounded-2xl p-5 sm:p-6">
-                      <MarkdownContent content={currentData.syllabusMarkdown} />
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            )
-          )}
+                    {nextSubject ? (
+                      <motion.button
+                        type="button"
+                        whileHover={{ x: 2 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => openSubject(nextSubject.id)}
+                        className="surface-card-interactive rounded-2xl px-4 py-3 text-right flex items-center justify-end gap-2.5 col-start-2 sm:col-start-auto"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)]">
+                            Next Exam
+                          </div>
+                          <div className="text-xs sm:text-sm font-semibold text-[var(--fg)] truncate">
+                            {nextSubject.shortName}
+                          </div>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                      </motion.button>
+                    ) : (
+                      <div />
+                    )}
+                  </nav>
+                </motion.div>
+              )
+            )}
+          </AnimatePresence>
         </main>
 
         {/* Subtle Back-to-Top Floating Button */}
@@ -628,7 +736,9 @@ export function App() {
               initial={{ opacity: 0, y: 12, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.9 }}
-              transition={{ duration: 0.16 }}
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.93 }}
+              transition={SPRING_SNAPPY}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Scroll back to top"
               className="fixed bottom-5 right-5 z-40 h-10 w-10 rounded-full surface-card text-[var(--fg)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"

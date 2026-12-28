@@ -2,6 +2,7 @@ import { Check, Copy } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { ZoomableImage } from './ZoomableImage';
 
 function CodeBlock({ children, className }: { children?: ReactNode; className?: string }) {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -59,6 +60,14 @@ export function MarkdownContent({ content }: { content: string }) {
             <div className="exam-table-wrap">
               <table>{children}</table>
             </div>
+          ),
+          img: ({ src, alt }) => (
+            <ZoomableImage
+              src={src}
+              alt={alt || 'Exam Diagram'}
+              className="max-w-full h-auto rounded-xl border border-[var(--border)] bg-white p-2"
+              wrapperClassName="my-3"
+            />
           ),
         }}
       >

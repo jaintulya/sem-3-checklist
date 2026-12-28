@@ -242,7 +242,7 @@ export function SamplePaperSection({
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.18, ease: 'easeOut' }}
+                          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden"
                         >
                           <div className="border-t border-[var(--border)] bg-[var(--bg-inset)] px-4 py-4 sm:px-6">

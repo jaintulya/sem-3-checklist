@@ -423,11 +423,7 @@
 .exam-markdown img {
   max-width: 100%;
   height: auto;
-  border-radius: 0.7rem;
-  margin: 0.9rem 0;
-  border: 1px solid var(--border);
-  background: #ffffff;
-  padding: 0.45rem;
+  display: block;
 }
 
 .exam-markdown hr {

@@ -8,9 +8,11 @@ import {
   Columns2,
   Lightbulb,
   Search,
+  X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
+import { EASE_EDITORIAL, SPRING_SNAPPY } from '../lib/motion';
 import type { TheoryQuestion } from '../types/exam';
 import { MarkdownContent } from './MarkdownContent';
 import { AnswerWithStudyGuide, type AnswerViewMode } from './StudyGuidePanel';
@@ -92,6 +94,7 @@ export function TheorySection({
 
   const allExpanded = filtered.length > 0 && filtered.every((q) => expanded[q.id]);
   const revisedCount = questions.filter((q) => revisedIds[q.id]).length;
+  const hasActiveFilter = search.trim().length > 0 || selectedTopic !== 'All' || onlyUnrevised;
 
   const toggleAll = () => {
     if (allExpanded) {
@@ -103,6 +106,12 @@ export function TheorySection({
       });
       setExpanded(next);
     }
+  };
+
+  const resetFilters = () => {
+    setSearch('');
+    setSelectedTopic('All');
+    setOnlyUnrevised(false);
   };
 
   return (
@@ -211,7 +220,7 @@ export function TheorySection({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
             className="overflow-hidden"
           >
             <div className="rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4 sm:p-5 space-y-2.5">
@@ -237,38 +246,90 @@ export function TheorySection({
         )}
       </AnimatePresence>
 
-      {/* Search & Topic */}
-      <div className="flex flex-col sm:flex-row gap-2.5">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[var(--fg-subtle)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search ${marksLabel} questions, answers, or concepts...`}
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] pl-10 pr-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none focus:border-[var(--accent)]"
-          />
+      {/* Search + Clean Topic Filter Chips */}
+      <div className="space-y-2.5">
+        <div className="flex flex-col sm:flex-row gap-2.5">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-[var(--fg-subtle)] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={`Search ${marksLabel} questions, answers, or concepts...`}
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] pl-10 pr-9 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none focus:border-[var(--accent)]"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-[var(--fg-subtle)] hover:text-[var(--fg)]"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {topics.length > 10 && (
+            <select
+              value={selectedTopic}
+              onChange={(e) => setSelectedTopic(e.target.value)}
+              aria-label="Filter by topic"
+              className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm text-[var(--fg-secondary)] focus:outline-none focus:border-[var(--accent)] sm:max-w-[240px]"
+            >
+              {topics.map((t) => (
+                <option key={t} value={t}>
+                  {t === 'All' ? 'All Topics' : t}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
-        {topics.length > 2 && (
-          <select
-            value={selectedTopic}
-            onChange={(e) => setSelectedTopic(e.target.value)}
+
+        {/* Clean Pill Strip for <= 10 Topics */}
+        {topics.length > 2 && topics.length <= 10 && (
+          <div
+            role="group"
             aria-label="Filter by topic"
-            className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm text-[var(--fg-secondary)] focus:outline-none focus:border-[var(--accent)] sm:max-w-[240px]"
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
           >
-            {topics.map((t) => (
-              <option key={t} value={t}>
-                {t === 'All' ? 'All Topics' : t}
-              </option>
-            ))}
-          </select>
+            {topics.map((t) => {
+              const active = selectedTopic === t;
+              return (
+                <motion.button
+                  key={t}
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => setSelectedTopic(t)}
+                  className={`rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    active
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                      : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]'
+                  }`}
+                >
+                  {t === 'All' ? 'All Topics' : t}
+                </motion.button>
+              );
+            })}
+          </div>
         )}
       </div>
 
-      {/* Elevated Accordion List with Active Rail */}
+      {/* Elevated Accordion List with Active Rail & Spring Checkboxes */}
       {filtered.length === 0 ? (
-        <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--fg-muted)]">
-          No questions match the current filter.
+        <div className="surface-card rounded-2xl p-8 text-center space-y-3">
+          <p className="text-sm text-[var(--fg-muted)]">
+            No questions match the current filter.
+          </p>
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] hover:border-[var(--accent)] transition-colors"
+            >
+              Reset Filters
+            </button>
+          )}
         </div>
       ) : (
         <div className="divide-y divide-[var(--border)] surface-card rounded-2xl overflow-hidden">
@@ -288,8 +349,10 @@ export function TheorySection({
                 } ${isFocused ? 'bg-[var(--accent-soft)]/45' : ''}`}
               >
                 <div className="flex items-start gap-3 px-4 py-4 sm:px-5">
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.85 }}
+                    transition={SPRING_SNAPPY}
                     onClick={() => onToggleRevised(q.id)}
                     className={`mt-0.5 h-5 w-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                       isRevised
@@ -299,8 +362,21 @@ export function TheorySection({
                     title={isRevised ? 'Marked as revised' : 'Mark as revised'}
                     aria-label={isRevised ? 'Marked as revised' : 'Mark as revised'}
                   >
-                    {isRevised && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
-                  </button>
+                    <AnimatePresence initial={false}>
+                      {isRevised && (
+                        <motion.span
+                          key="chk"
+                          initial={{ scale: 0.4, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0.4, opacity: 0 }}
+                          transition={SPRING_SNAPPY}
+                          className="flex items-center justify-center"
+                        >
+                          <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
 
                   <button
                     type="button"
@@ -363,7 +439,7 @@ export function TheorySection({
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
                       className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg-inset)]"
                     >
                       <div className="px-4 py-4 sm:px-6 sm:pl-12">

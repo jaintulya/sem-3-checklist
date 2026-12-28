@@ -1,8 +1,10 @@
 import { Check, Sparkles, X } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Fragment } from 'react';
+import { EASE_EDITORIAL, SPRING_SNAPPY } from '../lib/motion';
 import type { McqItem } from '../types/exam';
 import { MarkdownContent } from './MarkdownContent';
+import { ZoomableImage } from './ZoomableImage';
 
 interface McqCardProps {
   mcq: McqItem;
@@ -69,7 +71,7 @@ export function McqCard({
 
       {showImage && mcq.image && (
         <div className="mb-3.5">
-          <img
+          <ZoomableImage
             src={mcq.image}
             alt={mcq.imageCaption || 'Chart'}
             className="max-h-72 max-w-full rounded-xl border border-[var(--border)] bg-white p-2"
@@ -85,6 +87,8 @@ export function McqCard({
         {mcq.options.map((opt, idx) => {
           const isCorrect = hasVerifiedAnswer && idx === mcq.correctIndex;
           const isPicked = picked === idx;
+          const isWrongPick = showAnswer && hasVerifiedAnswer && isPicked && !isCorrect;
+          const isRightPick = showAnswer && hasVerifiedAnswer && isPicked && isCorrect;
 
           let cardStyle =
             'border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)] text-[var(--fg-secondary)]';
@@ -95,13 +99,11 @@ export function McqCard({
             if (isCorrect) {
               cardStyle =
                 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--fg)] font-medium';
-              keycapStyle =
-                'bg-[var(--success)] border-[var(--success)] text-white';
+              keycapStyle = 'bg-[var(--success)] border-[var(--success)] text-white';
             } else if (hasVerifiedAnswer && isPicked) {
               cardStyle =
                 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--fg)]';
-              keycapStyle =
-                'bg-[var(--danger)] border-[var(--danger)] text-white';
+              keycapStyle = 'bg-[var(--danger)] border-[var(--danger)] text-white';
             } else if (!hasVerifiedAnswer && isPicked) {
               cardStyle =
                 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--fg)]';
@@ -115,7 +117,15 @@ export function McqCard({
             <motion.button
               key={opt.label}
               type="button"
-              whileTap={revealAll ? undefined : { scale: 0.99 }}
+              whileTap={revealAll ? undefined : { scale: 0.985 }}
+              animate={
+                isWrongPick
+                  ? { x: [0, -5, 5, -3, 3, 0] }
+                  : isRightPick
+                    ? { scale: [1, 1.018, 1] }
+                    : undefined
+              }
+              transition={isWrongPick ? { duration: 0.3 } : SPRING_SNAPPY}
               onClick={() => !revealAll && onPick(idx)}
               className={`min-h-[46px] flex items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm transition-colors ${cardStyle}`}
             >
@@ -130,49 +140,66 @@ export function McqCard({
                 </span>
               </span>
               {showAnswer && isCorrect && (
-                <Check className="w-4 h-4 text-[var(--success)] shrink-0" />
+                <motion.span
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={SPRING_SNAPPY}
+                  className="shrink-0"
+                >
+                  <Check className="w-4 h-4 text-[var(--success)]" />
+                </motion.span>
               )}
-              {showAnswer && hasVerifiedAnswer && isPicked && !isCorrect && (
-                <X className="w-4 h-4 text-[var(--danger)] shrink-0" />
+              {isWrongPick && (
+                <motion.span
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={SPRING_SNAPPY}
+                  className="shrink-0"
+                >
+                  <X className="w-4 h-4 text-[var(--danger)]" />
+                </motion.span>
               )}
             </motion.button>
           );
         })}
       </div>
 
-      {showAnswer && (
-        <motion.div
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.16 }}
-          className="mt-3.5 space-y-2"
-        >
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] px-3.5 py-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">
-            {correctOpt ? (
-              <>
-                <span className="font-semibold text-[var(--success)]">
-                  Answer ({correctOpt.label}):
-                </span>{' '}
-                <InlineFormattedText text={mcq.explanation || correctOpt.text} />
-              </>
-            ) : (
-              <span className="text-[var(--fg-muted)]">
-                {mcq.explanation || 'Answer key not provided for this synced question yet.'}
-              </span>
-            )}
-          </div>
-
-          {mcq.memoryTip && (
-            <div className="flex items-start gap-2 rounded-xl border border-[var(--trick-border)] bg-[var(--trick-bg)] px-3.5 py-2 text-xs leading-relaxed text-[var(--fg)]">
-              <Sparkles className="w-3.5 h-3.5 text-[var(--trick-accent)] shrink-0 mt-0.5" />
-              <div className="min-w-0">
-                <span className="font-semibold text-[var(--trick-accent)]">Recall Tip:</span>{' '}
-                <InlineFormattedText text={mcq.memoryTip} />
-              </div>
+      <AnimatePresence initial={false}>
+        {showAnswer && (
+          <motion.div
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3 }}
+            transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+            className="mt-3.5 space-y-2"
+          >
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] px-3.5 py-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">
+              {correctOpt ? (
+                <>
+                  <span className="font-semibold text-[var(--success)]">
+                    Answer ({correctOpt.label}):
+                  </span>{' '}
+                  <InlineFormattedText text={mcq.explanation || correctOpt.text} />
+                </>
+              ) : (
+                <span className="text-[var(--fg-muted)]">
+                  {mcq.explanation || 'Answer key not provided for this synced question yet.'}
+                </span>
+              )}
             </div>
-          )}
-        </motion.div>
-      )}
+
+            {mcq.memoryTip && (
+              <div className="flex items-start gap-2 rounded-xl border border-[var(--trick-border)] bg-[var(--trick-bg)] px-3.5 py-2 text-xs leading-relaxed text-[var(--fg)]">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--trick-accent)] shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <span className="font-semibold text-[var(--trick-accent)]">Recall Tip:</span>{' '}
+                  <InlineFormattedText text={mcq.memoryTip} />
+                </div>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
