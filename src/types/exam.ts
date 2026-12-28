@@ -6,7 +6,7 @@ export type SubjectId =
   | 'aptitude'
   | 'react-native';
 
-export type ThemeId = 'paper' | 'dark' | 'sepia' | 'midnight';
+export type ThemeId = 'ink' | 'forest' | 'sand' | 'cobalt';
 
 export interface StudyGuide {
   /** Intuitive plain-English explanation of the underlying concept (strictly separate from the exam answer) */

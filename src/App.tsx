@@ -101,7 +101,7 @@ export function App() {
   const [theme, setTheme] = useState<ThemeId>(() => getInitialTheme());
   const [fontScale, setFontScale] = useState<FontScaleId>(() => getInitialFontScale());
 
-  // GPU-only reading progress hairline along sticky header when studying a subject
+  // Subtle GPU-only reading progress hairline along top edge when studying a subject
   const { scrollYProgress } = useScroll();
   const smoothScrollX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -275,42 +275,33 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)] overflow-x-clip">
-        {/* Subtle Editorial Dot Backdrop & Soft Theme Aura */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 study-dots opacity-85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed -top-36 right-[-6rem] z-0 h-[440px] w-[440px] rounded-full blur-[120px]"
-          style={{ backgroundColor: 'var(--aura-primary)' }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed top-1/3 -left-32 z-0 h-[360px] w-[360px] rounded-full blur-[120px]"
-          style={{ backgroundColor: 'var(--aura-secondary)' }}
-        />
+        {/* Top 2.5px GPU Scroll Progress Hairline inside Subject View */}
+        {selectedSubject !== 'home' && (
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: smoothScrollX, transformOrigin: 'left center' }}
+            className="pointer-events-none fixed top-0 inset-x-0 z-50 h-[2.5px] bg-[var(--accent)]"
+          />
+        )}
 
-        {/* Single Clean Sticky Header */}
-        <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-xl">
-          {selectedSubject !== 'home' && (
-            <motion.div
-              aria-hidden="true"
-              style={{ scaleX: smoothScrollX, transformOrigin: 'left center' }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--accent)]"
-            />
-          )}
-
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+        {/* Floating Studio Pill Navbar (landing-page studio.html pattern) */}
+        <header className="sticky top-3 z-30 px-3 sm:px-6 lg:px-10 pt-3">
+          <div className="max-w-[1160px] mx-auto rounded-[22px] border border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-xl px-3 sm:px-4 h-15 sm:h-[66px] flex items-center justify-between gap-2.5 shadow-[var(--shadow-card)]">
             <button
               type="button"
               onClick={goHome}
-              className="flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--fg)] hover:opacity-85 transition-opacity shrink-0"
+              className="flex items-center gap-2.5 text-base font-semibold tracking-[-0.03em] text-[var(--fg)] hover:opacity-85 transition-opacity shrink-0 pl-1"
             >
-              <span className="h-7 w-7 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center">
+              <span
+                className="h-8 w-8 rounded-xl flex items-center justify-center shrink-0"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-ink)',
+                }}
+              >
                 <svg
                   viewBox="0 0 24 24"
-                  className="w-4 h-4 text-[var(--accent)]"
+                  className="w-4 h-4"
                   fill="currentColor"
                   aria-hidden="true"
                 >
@@ -320,24 +311,21 @@ export function App() {
                   <path
                     d="M12 7.5 7.4 15.5M12 7.5l4.6 8M8.5 17h7"
                     stroke="currentColor"
-                    strokeWidth="1.6"
+                    strokeWidth="1.8"
                     strokeLinecap="round"
                   />
                 </svg>
               </span>
-              <span className="font-semibold">Sem 3</span>
+              <span>Sem 3</span>
             </button>
 
-            <nav
-              aria-label="Subjects"
-              className="hidden md:flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/80 p-1"
-            >
+            <nav aria-label="Subjects" className="hidden lg:flex items-center gap-1">
               <button
                 type="button"
                 onClick={goHome}
-                className={`relative rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`relative rounded-xl px-3 py-1.5 text-[13.5px] font-medium whitespace-nowrap transition-colors ${
                   selectedSubject === 'home'
-                    ? 'text-[var(--accent)]'
+                    ? 'text-[var(--fg)] font-semibold'
                     : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
                 }`}
               >
@@ -345,7 +333,7 @@ export function App() {
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)]"
+                    className="absolute inset-0 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)]"
                   />
                 )}
                 <span className="relative z-10">Overview</span>
@@ -358,9 +346,9 @@ export function App() {
                     key={s.id}
                     type="button"
                     onClick={() => openSubject(s.id)}
-                    className={`relative rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                    className={`relative rounded-xl px-3 py-1.5 text-[13.5px] font-medium whitespace-nowrap transition-colors ${
                       isActive
-                        ? 'text-[var(--accent)]'
+                        ? 'text-[var(--fg)] font-semibold'
                         : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
                     }`}
                   >
@@ -368,7 +356,7 @@ export function App() {
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={SPRING_SNAPPY}
-                        className="absolute inset-0 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)]"
+                        className="absolute inset-0 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)]"
                       />
                     )}
                     <span className="relative z-10">{s.shortName}</span>
@@ -381,10 +369,10 @@ export function App() {
               <button
                 type="button"
                 onClick={handleManualSync}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)] transition-colors"
+                className="hidden xl:inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] px-2.5 py-2 text-xs text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)] transition-colors"
                 title={
                   syncSha
-                    ? `Synced with GitHub (${syncSha.slice(0, 7)}) while preserving verified local answers. Click to check updates.`
+                    ? `Synced with GitHub (${syncSha.slice(0, 7)}) while preserving verified local answers.`
                     : 'Check GitHub for newly added questions'
                 }
               >
@@ -393,28 +381,7 @@ export function App() {
                     syncStatus === 'checking' ? 'animate-spin text-[var(--accent)]' : ''
                   }`}
                 />
-                <span className="hidden lg:inline">
-                  {syncStatus === 'checking'
-                    ? 'Syncing'
-                    : syncStatus === 'updated'
-                      ? 'Updated'
-                      : syncStatus === 'error'
-                        ? 'Local'
-                        : 'Synced'}
-                </span>
               </button>
-
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] text-[var(--bg)] px-3 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
-                aria-label="Search questions"
-              >
-                <Search className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Search</span>
-                <kbd className="hidden lg:inline font-mono text-[10px] opacity-65">⌘K</kbd>
-              </motion.button>
 
               <ThemeSwitcher
                 theme={theme}
@@ -426,8 +393,19 @@ export function App() {
 
               <button
                 type="button"
+                onClick={() => setSearchOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] px-3 py-2 text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors"
+                aria-label="Search questions"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Search</span>
+                <kbd className="hidden md:inline font-mono text-[10px] opacity-70">⌘K</kbd>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setMobileMenuOpen((v) => !v)}
-                className="md:hidden rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] p-1.5 text-[var(--fg-secondary)]"
+                className="lg:hidden rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] p-2 text-[var(--fg-secondary)]"
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
@@ -436,7 +414,7 @@ export function App() {
             </div>
           </div>
 
-          {/* Responsive Mobile Drawer */}
+          {/* Responsive Drawer (< lg) */}
           <AnimatePresence>
             {mobileMenuOpen && (
               <motion.div
@@ -444,7 +422,7 @@ export function App() {
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
-                className="md:hidden overflow-hidden border-t border-[var(--border)] bg-[var(--bg-elevated)]"
+                className="lg:hidden max-w-[1160px] mx-auto mt-2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-2xl"
               >
                 <div className="px-4 py-3.5 space-y-3.5">
                   <div className="space-y-1">
@@ -466,7 +444,7 @@ export function App() {
                         onClick={() => openSubject(s.id)}
                         className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-sm ${
                           selectedSubject === s.id
-                            ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-semibold'
+                            ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-semibold'
                             : 'text-[var(--fg-secondary)]'
                         }`}
                       >
@@ -495,15 +473,15 @@ export function App() {
           </AnimatePresence>
         </header>
 
-        {/* Main Content with Smooth Page & Tab Transitions */}
-        <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-9">
+        {/* Main Content — Full-bleed on Home for Contrast Bands, Focused Reading Width on Subject */}
+        <main className="relative z-10">
           <AnimatePresence mode="wait">
             {selectedSubject === 'home' ? (
               <motion.div
                 key="home"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={PAGE_TRANSITION}
               >
                 <HomeDashboard
@@ -513,6 +491,8 @@ export function App() {
                   overallTotal={overallStats.totalTheory}
                   nextExam={nextExam}
                   getDaysLeft={getDaysLeft}
+                  theme={theme}
+                  onChangeTheme={setTheme}
                   onOpenSubject={(id, tab) => openSubject(id, tab)}
                   onOpenSearch={() => setSearchOpen(true)}
                 />
@@ -522,14 +502,14 @@ export function App() {
               currentData && (
                 <motion.div
                   key={currentMeta.id}
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={PAGE_TRANSITION}
-                  className="max-w-4xl mx-auto space-y-5 sm:space-y-6"
+                  className="max-w-4xl mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-5 sm:space-y-6"
                 >
                   {/* Elevated Subject Header with Animated Progress Ring */}
-                  <div className="surface-card rounded-3xl p-5 sm:p-6">
+                  <div className="surface-card rounded-[28px] p-5 sm:p-7">
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <button
                         type="button"
@@ -540,17 +520,17 @@ export function App() {
                         Overview
                       </button>
 
-                      <span className="font-mono text-[11px] rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-2.5 py-1 text-[var(--fg-muted)]">
+                      <span className="font-mono text-[11px] rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-3 py-1 text-[var(--fg-muted)]">
                         {currentMeta.paperCode} · {currentMeta.shortName}
                       </span>
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="min-w-0">
-                        <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-tight text-[var(--fg)] leading-[1.06]">
+                        <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-[-0.035em] text-[var(--fg)] leading-[1.03]">
                           {currentMeta.name}
                         </h1>
-                        <p className="mt-1.5 text-xs sm:text-sm text-[var(--fg-muted)] max-w-2xl">
+                        <p className="mt-2 text-xs sm:text-sm text-[var(--fg-muted)] max-w-2xl">
                           {currentMeta.description}
                         </p>
                       </div>
@@ -574,7 +554,7 @@ export function App() {
                     </div>
 
                     {/* Animated Underline Tabs */}
-                    <div className="mt-5 flex items-center gap-4 sm:gap-6 border-b border-[var(--border)] overflow-x-auto no-scrollbar">
+                    <div className="mt-6 flex items-center gap-4 sm:gap-6 border-b border-[var(--border)] overflow-x-auto no-scrollbar">
                       {subjectTabs.map((tab) => {
                         const isActive = activeTab === tab.id;
                         return (
@@ -741,7 +721,7 @@ export function App() {
               transition={SPRING_SNAPPY}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Scroll back to top"
-              className="fixed bottom-5 right-5 z-40 h-10 w-10 rounded-full surface-card text-[var(--fg)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              className="fixed bottom-5 right-5 z-40 h-11 w-11 rounded-2xl surface-card text-[var(--fg)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
               <ArrowUp className="w-4 h-4" />
             </motion.button>

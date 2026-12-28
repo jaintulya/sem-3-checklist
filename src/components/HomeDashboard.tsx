@@ -1,25 +1,11 @@
-import {
-  ArrowRight,
-  BarChart3,
-  Binary,
-  BookOpen,
-  Brain,
-  Calendar,
-  CheckCircle2,
-  Clock,
-  Cpu,
-  Database,
-  FileText,
-  Globe,
-  Search,
-  Smartphone,
-  Sparkles,
-} from 'lucide-react';
-import { motion, useMotionTemplate, useMotionValue } from 'motion/react';
-import type { ComponentType } from 'react';
+import { ArrowRight, BookOpen, Brain, Search, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
 import { SUBJECTS } from '../data';
-import { EASE_EDITORIAL, fadeUpItem, SPRING_SNAPPY, staggerContainer } from '../lib/motion';
-import type { SubjectData, SubjectId } from '../types/exam';
+import { EASE_EDITORIAL, SPRING_SNAPPY } from '../lib/motion';
+import { THEMES } from '../lib/theme';
+import type { SubjectData, SubjectId, ThemeId } from '../types/exam';
+import { MarkdownContent } from './MarkdownContent';
 
 export type HomeLaunchTab = '3m' | '6m' | 'mcqs' | 'papers' | 'sets';
 
@@ -30,67 +16,17 @@ interface HomeDashboardProps {
   overallTotal: number;
   nextExam: { subject: (typeof SUBJECTS)[number]; days: number } | null;
   getDaysLeft: (dateStr: string) => number;
+  theme: ThemeId;
+  onChangeTheme: (theme: ThemeId) => void;
   onOpenSubject: (id: SubjectId, tab?: HomeLaunchTab) => void;
   onOpenSearch: () => void;
 }
-
-const SUBJECT_VISUALS: Record<
-  SubjectId,
-  {
-    icon: ComponentType<{ className?: string }>;
-    tint: string;
-    softBg: string;
-    borderTint: string;
-  }
-> = {
-  dld: {
-    icon: Cpu,
-    tint: '#6366F1',
-    softBg: 'rgba(99, 102, 241, 0.13)',
-    borderTint: 'rgba(99, 102, 241, 0.34)',
-  },
-  dbms: {
-    icon: Database,
-    tint: '#10B981',
-    softBg: 'rgba(16, 185, 129, 0.13)',
-    borderTint: 'rgba(16, 185, 129, 0.34)',
-  },
-  nextjs: {
-    icon: Globe,
-    tint: '#0EA5E9',
-    softBg: 'rgba(14, 165, 233, 0.13)',
-    borderTint: 'rgba(14, 165, 233, 0.34)',
-  },
-  dsa: {
-    icon: Binary,
-    tint: '#F59E0B',
-    softBg: 'rgba(245, 158, 11, 0.14)',
-    borderTint: 'rgba(245, 158, 11, 0.35)',
-  },
-  aptitude: {
-    icon: BarChart3,
-    tint: '#F43F5E',
-    softBg: 'rgba(244, 63, 94, 0.13)',
-    borderTint: 'rgba(244, 63, 94, 0.34)',
-  },
-  'react-native': {
-    icon: Smartphone,
-    tint: '#8B5CF6',
-    softBg: 'rgba(139, 92, 246, 0.13)',
-    borderTint: 'rgba(139, 92, 246, 0.34)',
-  },
-};
 
 function getCountdownLabel(days: number): string {
   if (days < 0) return 'Done';
   if (days === 0) return 'Today';
   if (days === 1) return 'Tomorrow';
-  return `In ${days}d`;
-}
-
-function getShortDate(dateDisplay: string): string {
-  // "29 Dec 2026" -> "29 Dec"
-  return dateDisplay.split(' ').slice(0, 2).join(' ');
+  return `In ${days} days`;
 }
 
 function getQuickLaunchTabs(data: SubjectData): { tab: HomeLaunchTab; label: string }[] {
@@ -108,162 +44,6 @@ function getQuickLaunchTabs(data: SubjectData): { tab: HomeLaunchTab; label: str
   return list;
 }
 
-interface SubjectCardProps {
-  subject: (typeof SUBJECTS)[number];
-  idx: number;
-  data: SubjectData;
-  days: number;
-  isNext: boolean;
-  theoryRevised: number;
-  theoryTotal: number;
-  onOpen: (tab?: HomeLaunchTab) => void;
-}
-
-function SubjectCard({
-  subject,
-  idx,
-  data,
-  days,
-  isNext,
-  theoryRevised,
-  theoryTotal,
-  onOpen,
-}: SubjectCardProps) {
-  const visual = SUBJECT_VISUALS[subject.id];
-  const Icon = visual.icon;
-  const pct = theoryTotal > 0 ? Math.round((theoryRevised / theoryTotal) * 100) : 0;
-  const chips = getQuickLaunchTabs(data);
-
-  // Subtle GPU-only pointer sheen
-  const spotX = useMotionValue(180);
-  const spotY = useMotionValue(80);
-  const sheen = useMotionTemplate`radial-gradient(240px circle at ${spotX}px ${spotY}px, ${visual.softBg}, transparent 72%)`;
-
-  return (
-    <motion.button
-      type="button"
-      variants={fadeUpItem}
-      whileHover={{ y: -3 }}
-      whileTap={{ scale: 0.99 }}
-      transition={SPRING_SNAPPY}
-      onClick={() => onOpen()}
-      onPointerMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        spotX.set(e.clientX - rect.left);
-        spotY.set(e.clientY - rect.top);
-      }}
-      className="group relative text-left surface-card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4 overflow-hidden"
-      style={isNext ? { borderColor: 'var(--accent-border)' } : undefined}
-    >
-      {/* Top discipline accent hairline */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] opacity-85 group-hover:opacity-100 transition-opacity"
-        style={{ backgroundColor: visual.tint }}
-      />
-
-      {/* Pointer-tracked soft hover sheen */}
-      <motion.span
-        aria-hidden="true"
-        style={{ background: sheen }}
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-      />
-
-      <div className="relative space-y-3">
-        {/* Top metadata row */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span
-              className="h-9 w-9 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105"
-              style={{
-                backgroundColor: visual.softBg,
-                borderColor: visual.borderTint,
-                color: visual.tint,
-              }}
-            >
-              <Icon className="w-4 h-4" />
-            </span>
-            <div className="min-w-0">
-              <div className="font-mono text-[11px] font-semibold text-[var(--fg-muted)] leading-none">
-                0{idx + 1} · {subject.paperCode}
-              </div>
-              <div className="font-mono text-[11px] text-[var(--fg-subtle)] mt-1 leading-none">
-                {subject.examDateDisplay}
-              </div>
-            </div>
-          </div>
-
-          <span
-            className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold shrink-0 ${
-              isNext
-                ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                : 'bg-[var(--bg-subtle)] text-[var(--fg-muted)]'
-            }`}
-          >
-            {getCountdownLabel(days)}
-          </span>
-        </div>
-
-        {/* Title & Summary */}
-        <div>
-          <h3 className="font-display text-3xl leading-[1.06] text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
-            {subject.shortName}
-          </h3>
-          <p className="text-xs sm:text-[13px] font-medium text-[var(--fg-secondary)] leading-snug mt-0.5">
-            {subject.name}
-          </p>
-          <p className="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)] line-clamp-2">
-            {subject.description}
-          </p>
-        </div>
-      </div>
-
-      <div className="relative space-y-3 pt-3 border-t border-[var(--border)]">
-        {/* Breakdown Pills */}
-        <div className="flex flex-wrap gap-1.5">
-          {chips.map((c) => (
-            <span
-              key={c.label}
-              className="rounded-lg bg-[var(--bg-inset)] border border-[var(--border)] px-2 py-0.5 font-mono text-[11px] text-[var(--fg-secondary)]"
-            >
-              {c.label}
-            </span>
-          ))}
-        </div>
-
-        {/* GPU Progress Bar + CTA */}
-        <div className="flex items-center justify-between gap-3">
-          {theoryTotal > 0 ? (
-            <div className="flex-1 flex items-center gap-2">
-              <div className="h-1.5 flex-1 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: Math.max(pct / 100, 0) }}
-                  transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
-                  style={{ transformOrigin: 'left center', backgroundColor: visual.tint }}
-                  className="h-full w-full rounded-full"
-                />
-              </div>
-              <span className="font-mono text-[11px] text-[var(--fg-muted)] tabular-nums">
-                {theoryRevised}/{theoryTotal}
-              </span>
-            </div>
-          ) : (
-            <span className="font-mono text-[11px] text-[var(--fg-muted)]">
-              160 MCQs · 3 DI Sets
-            </span>
-          )}
-
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] shrink-0">
-            <span>Open</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </span>
-        </div>
-      </div>
-    </motion.button>
-  );
-}
-
 export function HomeDashboard({
   subjectDataMap,
   revisedIds,
@@ -271,9 +51,15 @@ export function HomeDashboard({
   overallTotal,
   nextExam,
   getDaysLeft,
+  theme,
+  onChangeTheme,
   onOpenSubject,
   onOpenSearch,
 }: HomeDashboardProps) {
+  const [previewTab, setPreviewTab] = useState<'answer' | 'guide'>('answer');
+
+  const primarySubject = nextExam?.subject ?? SUBJECTS[0];
+  const primaryActionLabel = `Start ${primarySubject.shortName} now`;
   const overallPct =
     overallTotal > 0 ? Math.round((overallRevised / overallTotal) * 100) : 0;
 
@@ -291,345 +77,728 @@ export function HomeDashboard({
     return sum + d.threeMarks.length + d.sixMarks.length + d.mcqs.length + spCount;
   }, 0);
 
-  const nextLaunchTabs = nextExam ? getQuickLaunchTabs(subjectDataMap[nextExam.subject.id]) : [];
+  // Pull a real live sample question from the primary (or DLD) bank for Move 3: Real Work
+  const previewSubjectData =
+    subjectDataMap[primarySubject.id].threeMarks.length > 0
+      ? subjectDataMap[primarySubject.id]
+      : subjectDataMap.dld;
+  const previewSubjectMeta =
+    subjectDataMap[primarySubject.id].threeMarks.length > 0 ? primarySubject : SUBJECTS[0];
+  const sampleQ = previewSubjectData.threeMarks[0];
+
+  const featuredSubject = primarySubject;
+  const featuredOrder = SUBJECTS.findIndex((s) => s.id === featuredSubject.id) + 1;
+  const remainingSubjects = SUBJECTS.filter((s) => s.id !== featuredSubject.id);
+  const featuredData = subjectDataMap[featuredSubject.id];
+  const featuredRevised =
+    featuredData.threeMarks.filter((q) => revisedIds[q.id]).length +
+    featuredData.sixMarks.filter((q) => revisedIds[q.id]).length;
+  const featuredTotal = featuredData.threeMarks.length + featuredData.sixMarks.length;
+  const featuredPct = featuredTotal > 0 ? Math.round((featuredRevised / featuredTotal) * 100) : 0;
+
+  const scrollToSubjects = () => {
+    document.getElementById('subjects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <div className="space-y-6 sm:space-y-8">
-      {/* Editorial Command Hero */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-        {/* Left: Title, Search & Revision Telemetry */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-          className="lg:col-span-7 surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6 relative overflow-hidden"
-        >
-          <div className="space-y-3.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-mono font-semibold text-[var(--accent)]">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>29 Dec — 05 Jan</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-3 py-1 text-[11px] font-mono text-[var(--fg-muted)]">
-                <Sparkles className="w-3 h-3 text-[var(--accent)]" />
-                <span>{totalQuestionCount.toLocaleString()} Verified Qs</span>
+    <div className="w-full">
+      {/* =========================================================
+          SECTION 1: FIRST SCREEN — CLEAR OFFER + REAL WORK PREVIEW
+          Moves: Two-Color Palette + Clear Offer + Real Work
+         ========================================================= */}
+      <section className="px-4 sm:px-6 lg:px-10 pt-10 sm:pt-16 pb-16 sm:pb-24">
+        <div className="max-w-[1160px] mx-auto">
+          {/* Hero Offer */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
+            className="text-center max-w-4xl mx-auto"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-mono text-[var(--fg-muted)] mb-6">
+              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+              <span>
+                29 Dec — 05 Jan · {totalQuestionCount.toLocaleString()} verified questions
               </span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.01] tracking-[-0.02em] text-[var(--fg)]">
-              Semester 3 Finals,{' '}
-              <span className="italic text-[var(--accent)]">calm &amp; exam-ready.</span>
+            <h1 className="font-display font-semibold text-[42px] sm:text-[64px] lg:text-[84px] leading-[0.98] tracking-[-0.04em] text-[var(--fg)] text-balance">
+              Six Semester 3 exams,
+              <br />
+              <span style={{ color: 'var(--accent)' }}>every answer verified.</span>
             </h1>
 
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--fg-muted)] max-w-xl">
-              Pure mark-calibrated exam answers on the front, with a separate Concept, Memory Trick
-              &amp; Related Twists guide whenever you want deeper clarity.
+            <p className="mt-5 sm:mt-6 text-[17px] sm:text-[20px] leading-[1.55] text-[var(--fg-muted)] max-w-[46ch] mx-auto">
+              Mark-exact 3M &amp; 6M exam sheets, separate concept tricks, and 920 checked MCQs —
+              from DLD to React Native.
             </p>
-          </div>
 
-          <div className="space-y-3.5">
-            {/* Search Command Trigger */}
-            <motion.button
-              type="button"
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.995 }}
-              transition={SPRING_SNAPPY}
-              onClick={onOpenSearch}
-              className="w-full flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--accent-border)] px-4 py-3 text-left transition-colors group"
-            >
-              <span className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--fg-muted)] group-hover:text-[var(--fg)] min-w-0">
-                <Search className="w-4 h-4 shrink-0 text-[var(--accent)]" />
-                <span className="truncate">
-                  Jump to any 3M, 6M, MCQ, formula, or sample paper...
+            {/* Primary Action + Quiet Secondary Action */}
+            <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => onOpenSubject(primarySubject.id)}
+                className="lp-btn"
+              >
+                <span>{primaryActionLabel}</span>
+                <span className="lp-btn-arrow" aria-hidden="true">
+                  <ArrowRight className="w-4 h-4" />
                 </span>
-              </span>
-              <kbd className="hidden sm:inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--fg-muted)] shrink-0">
-                Ctrl K
-              </kbd>
-            </motion.button>
+              </button>
 
-            {/* Overall Theory Revision Bar */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-inset)] px-4 py-3 space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--fg-secondary)] font-medium">
-                  Overall Theory Revision
-                </span>
-                <span className="font-mono font-semibold text-[var(--fg)] tabular-nums">
-                  {overallRevised}/{overallTotal}{' '}
-                  <span className="text-[var(--accent)]">({overallPct}%)</span>
-                </span>
-              </div>
-              <div className="h-2 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: Math.max(overallPct / 100, 0) }}
-                  transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
-                  style={{ transformOrigin: 'left center' }}
-                  className="h-full w-full rounded-full bg-[var(--accent)]"
-                />
-              </div>
+              <button
+                type="button"
+                onClick={scrollToSubjects}
+                className="inline-flex items-center justify-center min-h-[54px] px-6 rounded-[18px] border border-[var(--border-strong)] text-[15.5px] font-medium text-[var(--fg)] hover:border-[var(--accent)] transition-colors"
+              >
+                See all 6 subjects
+              </button>
             </div>
-          </div>
-        </motion.div>
 
-        {/* Right: Rich Editorial Gradient Next Exam Spotlight with 1-Click Section Launch */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, delay: 0.06, ease: EASE_EDITORIAL }}
-          className="lg:col-span-5 hero-spotlight rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-white/15 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-black/25 blur-3xl"
-          />
+            <p className="mt-4 text-sm text-[var(--fg-muted)] font-mono">
+              {nextExam
+                ? `Next paper: ${nextExam.subject.shortName} · ${getCountdownLabel(nextExam.days)} (${nextExam.subject.examDateDisplay}, ${nextExam.subject.examTime})`
+                : 'All 6 Semester 3 papers ready for revision'}
+            </p>
+          </motion.div>
 
-          {nextExam ? (
-            <>
-              <div className="relative space-y-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-white/95">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
-                    </span>
-                    <span>Next Up · {getCountdownLabel(nextExam.days)}</span>
-                  </span>
-                  <span
-                    className="font-mono text-[11px] rounded-full px-2.5 py-0.5 backdrop-blur-sm"
-                    style={{
-                      backgroundColor: 'var(--hero-chip-bg)',
-                      border: '1px solid var(--hero-chip-border)',
-                    }}
-                  >
-                    {nextExam.subject.paperCode}
-                  </span>
-                </div>
-
-                <div>
-                  <div className="font-display text-4xl sm:text-[44px] leading-[1.02] tracking-tight">
-                    {nextExam.subject.shortName}
-                  </div>
-                  <div className="text-sm sm:text-base font-medium mt-0.5 text-white/95">
-                    {nextExam.subject.name}
-                  </div>
-                  <p
-                    className="mt-2 text-xs sm:text-[13px] leading-relaxed"
-                    style={{ color: 'var(--hero-muted)' }}
-                  >
-                    {nextExam.subject.description}
-                  </p>
-                </div>
-
-                <div
-                  className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono"
-                  style={{ color: 'var(--hero-muted)' }}
+          {/* Instant Palette Switcher Strip — lets visitors flip all 4 designer themes live */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.08, ease: EASE_EDITORIAL }}
+            className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-2"
+            role="radiogroup"
+            aria-label="Switch color theme"
+          >
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-subtle)] mr-1">
+              Palette:
+            </span>
+            {THEMES.map((t) => {
+              const active = t.id === theme;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => onChangeTheme(t.id)}
+                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
+                    active
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--fg)]'
+                      : 'border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]'
+                  }`}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-white" />
-                    {nextExam.subject.examDateDisplay}
+                  <span
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 rounded-full border border-black/20 flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: t.swatchGround }}
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: t.swatchAccent }}
+                    />
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-white" />
-                    {nextExam.subject.examTime}
+                  <span>{t.label}</span>
+                </button>
+              );
+            })}
+          </motion.div>
+
+          {/* Move 3: REAL WORK — Live Interactive Answer vs Concept Preview */}
+          {sampleQ && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, delay: 0.14, ease: EASE_EDITORIAL }}
+              className="mt-10 sm:mt-12 rounded-[28px] border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden shadow-[var(--shadow-card)]"
+            >
+              {/* Preview Top Bar */}
+              <div className="px-5 sm:px-7 py-4 border-b border-[var(--border)] bg-[var(--bg-inset)] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="font-mono text-xs font-semibold rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] px-2.5 py-1 shrink-0">
+                    Live Preview · {previewSubjectMeta.shortName}
                   </span>
+                  <span className="text-xs sm:text-sm text-[var(--fg-muted)] truncate">
+                    {sampleQ.marks}-Mark · {sampleQ.topic}
+                  </span>
+                </div>
+
+                {/* Live Interactive Switcher */}
+                <div
+                  role="tablist"
+                  aria-label="Preview exam answer or concept trick"
+                  className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={previewTab === 'answer'}
+                    onClick={() => setPreviewTab('answer')}
+                    className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      previewTab === 'answer'
+                        ? 'text-[var(--accent-ink)]'
+                        : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+                    }`}
+                  >
+                    {previewTab === 'answer' && (
+                      <motion.span
+                        layoutId="hero-preview-pill"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-0 rounded-lg bg-[var(--accent)]"
+                      />
+                    )}
+                    <BookOpen className="relative z-10 w-3.5 h-3.5" />
+                    <span className="relative z-10">Exam Answer</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={previewTab === 'guide'}
+                    onClick={() => setPreviewTab('guide')}
+                    className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      previewTab === 'guide'
+                        ? 'text-[var(--concept-fg)]'
+                        : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+                    }`}
+                  >
+                    {previewTab === 'guide' && (
+                      <motion.span
+                        layoutId="hero-preview-pill"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-0 rounded-lg bg-[var(--concept-accent)]"
+                      />
+                    )}
+                    <Brain className="relative z-10 w-3.5 h-3.5" />
+                    <span className="relative z-10">Concept &amp; Tricks</span>
+                  </button>
                 </div>
               </div>
 
-              <div className="relative space-y-3">
+              {/* Preview Body */}
+              <div className="p-5 sm:p-8 space-y-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[var(--fg)]">
+                    Q01. {sampleQ.question}
+                  </h2>
+                  <span className="font-mono text-xs text-[var(--fg-muted)] shrink-0">
+                    Pure sheet · zero mixed chatter
+                  </span>
+                </div>
+
+                <AnimatePresence mode="wait" initial={false}>
+                  {previewTab === 'answer' ? (
+                    <motion.div
+                      key="prev-ans"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16 }}
+                      className="rounded-2xl border border-[var(--border)] bg-[var(--bg-inset)] p-4 sm:p-6"
+                    >
+                      <MarkdownContent content={sampleQ.answer} />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="prev-guide"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16 }}
+                      className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+                    >
+                      <div className="rounded-2xl border border-[var(--concept-border)] bg-[var(--concept-bg)] p-4 sm:p-5">
+                        <div className="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--concept-accent)] mb-2">
+                          <Brain className="w-3.5 h-3.5" />
+                          <span>Concept Simplified</span>
+                        </div>
+                        <p className="text-sm leading-relaxed text-[var(--fg-secondary)]">
+                          {sampleQ.studyGuide?.concept}
+                        </p>
+                      </div>
+
+                      <div className="rounded-2xl border border-[var(--trick-border)] bg-[var(--trick-bg)] p-4 sm:p-5 flex flex-col justify-between gap-3">
+                        <div>
+                          <div className="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--trick-accent)] mb-2">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>5-Sec Memory Trick</span>
+                          </div>
+                          <p className="text-sm leading-relaxed font-medium text-[var(--fg)]">
+                            {sampleQ.studyGuide?.memoryTrick}
+                          </p>
+                        </div>
+                        {sampleQ.studyGuide?.relatedQuestions[0] && (
+                          <p className="text-xs text-[var(--fg-muted)] pt-2 border-t border-[var(--trick-border)]">
+                            <strong className="text-[var(--fg)]">Related twist:</strong>{' '}
+                            {sampleQ.studyGuide.relatedQuestions[0]}
+                          </p>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span className="text-xs sm:text-sm text-[var(--fg-muted)]">
+                    Every one of the 305 theory &amp; sample-paper questions works exactly like this.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenSubject(previewSubjectMeta.id)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
+                  >
+                    <span>Open full {previewSubjectMeta.shortName} bank</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </div>
+      </section>
+
+      {/* =========================================================
+          SECTION 2: ALTERNATING CONTRAST BAND — ASYMMETRIC BENTO
+          Moves: Contrast Rhythm + Asymmetric Real Subject Bento
+         ========================================================= */}
+      <section
+        id="subjects"
+        aria-labelledby="subjects-heading"
+        className="band-contrast px-4 sm:px-6 lg:px-10 py-16 sm:py-24"
+      >
+        <div className="max-w-[1160px] mx-auto space-y-10 sm:space-y-14">
+          {/* Section Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-5"
+          >
+            <div>
+              <h2
+                id="subjects-heading"
+                className="font-display font-semibold text-[34px] sm:text-[50px] lg:text-[58px] leading-[1.02] tracking-[-0.04em]"
+              >
+                Six papers,
+                <br />
+                <span className="opacity-55">one exam at a time.</span>
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="self-start md:self-auto inline-flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-medium transition-colors"
+              style={{
+                backgroundColor: 'var(--band-card)',
+                border: '1px solid var(--band-line)',
+                color: 'var(--band-ink)',
+              }}
+            >
+              <Search className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+              <span>Search all 1,225 questions</span>
+              <kbd className="hidden sm:inline font-mono text-[11px] opacity-60 ml-1">Ctrl K</kbd>
+            </button>
+          </motion.div>
+
+          {/* Balanced 3-Column Asymmetric Bento Grid (Row1: 2+1, Row2: 1+1+1, Row3: 2+1) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {/* Tile 1 (Featured Anchor: 01 DLD — Inverted Ground Surface, col-span-2) */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.36, ease: EASE_EDITORIAL }}
+              className="sm:col-span-2 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5"
+              style={{
+                backgroundColor: 'var(--ground)',
+                color: 'var(--ink)',
+              }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 font-mono text-xs opacity-75">
+                  <span>0{featuredOrder}</span>
+                  <span>·</span>
+                  <span>{featuredSubject.paperCode}</span>
+                  <span>·</span>
+                  <span>{featuredSubject.examDateDisplay}</span>
+                </div>
+                <span
+                  className="rounded-full px-3 py-1 font-mono text-xs font-semibold"
+                  style={{
+                    backgroundColor: 'var(--accent)',
+                    color: 'var(--accent-ink)',
+                  }}
+                >
+                  {getCountdownLabel(getDaysLeft(featuredSubject.examDate))}
+                </span>
+              </div>
+
+              <div>
+                <h3 className="font-display font-semibold text-[40px] sm:text-[54px] leading-[0.98] tracking-[-0.04em]">
+                  {featuredSubject.shortName}
+                </h3>
+                <p className="mt-1.5 text-base sm:text-lg font-medium opacity-90">
+                  {featuredSubject.name}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed opacity-70 max-w-xl">
+                  {featuredSubject.description}
+                </p>
+              </div>
+
+              <div className="space-y-4">
                 {/* 1-Click Direct Jump Chips */}
-                <div className="flex flex-wrap gap-1.5">
-                  {nextLaunchTabs.map((item) => (
-                    <motion.button
+                <div className="flex flex-wrap gap-2">
+                  {getQuickLaunchTabs(featuredData).map((item) => (
+                    <button
                       key={item.tab}
                       type="button"
-                      whileHover={{ scale: 1.04 }}
-                      whileTap={{ scale: 0.96 }}
-                      onClick={() => onOpenSubject(nextExam.subject.id, item.tab)}
-                      className="rounded-lg px-2.5 py-1 font-mono text-[11px] font-medium backdrop-blur-sm transition-opacity hover:opacity-100 opacity-90"
+                      onClick={() => onOpenSubject(featuredSubject.id, item.tab)}
+                      className="rounded-xl px-3 py-1.5 font-mono text-xs font-medium transition-colors"
                       style={{
-                        backgroundColor: 'var(--hero-chip-bg)',
-                        border: '1px solid var(--hero-chip-border)',
+                        backgroundColor: 'color-mix(in oklab, var(--ink) 10%, var(--ground))',
+                        border: '1px solid color-mix(in oklab, var(--ink) 18%, var(--ground))',
                       }}
                     >
                       {item.label} →
-                    </motion.button>
+                    </button>
                   ))}
                 </div>
 
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.015 }}
-                  whileTap={{ scale: 0.985 }}
-                  transition={SPRING_SNAPPY}
-                  onClick={() => onOpenSubject(nextExam.subject.id)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold shadow-lg"
+                <div
+                  className="pt-4 flex flex-wrap items-center justify-between gap-4"
                   style={{
-                    backgroundColor: 'var(--hero-cta-bg)',
-                    color: 'var(--hero-cta-fg)',
+                    borderTop: '1px solid color-mix(in oklab, var(--ink) 14%, var(--ground))',
                   }}
                 >
-                  <span>Start Revising {nextExam.subject.shortName}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </motion.button>
+                  <div className="flex items-center gap-3 flex-1 min-w-[160px]">
+                    <div
+                      className="h-2 flex-1 rounded-full overflow-hidden"
+                      style={{
+                        backgroundColor: 'color-mix(in oklab, var(--ink) 14%, var(--ground))',
+                      }}
+                    >
+                      <div
+                        className="h-full rounded-full transition-all duration-300"
+                        style={{
+                          width: `${featuredPct}%`,
+                          backgroundColor: 'var(--accent)',
+                        }}
+                      />
+                    </div>
+                    <span className="font-mono text-xs opacity-75 tabular-nums">
+                      {featuredRevised}/{featuredTotal}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenSubject(featuredSubject.id)}
+                    className="lp-btn lp-btn-sm"
+                  >
+                    <span>Open {featuredSubject.shortName}</span>
+                    <span className="lp-btn-arrow" aria-hidden="true">
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+                </div>
               </div>
-            </>
-          ) : (
-            <div className="relative flex-1 flex flex-col justify-center items-start gap-2.5">
-              <CheckCircle2 className="w-8 h-8 text-white" />
-              <div className="font-display text-3xl sm:text-4xl">All Sem 3 Exams Complete</div>
-              <p className="text-sm" style={{ color: 'var(--hero-muted)' }}>
-                Browse any subject below for reference, quick revision, or practice quizzes.
-              </p>
-            </div>
-          )}
-        </motion.div>
+            </motion.div>
+
+            {/* Tiles 2–6: Remaining 5 Subjects (last card spans 2 cols on desktop for clean Row 3) */}
+            {remainingSubjects.map((s, idx) => {
+              const order = SUBJECTS.findIndex((item) => item.id === s.id) + 1;
+              const data = subjectDataMap[s.id];
+              const days = getDaysLeft(s.examDate);
+              const isWide = idx === remainingSubjects.length - 1;
+              const theoryTotal = data.threeMarks.length + data.sixMarks.length;
+              const theoryRevised =
+                data.threeMarks.filter((q) => revisedIds[q.id]).length +
+                data.sixMarks.filter((q) => revisedIds[q.id]).length;
+              const pct = theoryTotal > 0 ? Math.round((theoryRevised / theoryTotal) * 100) : 0;
+              const chips = getQuickLaunchTabs(data);
+
+              return (
+                <motion.button
+                  key={s.id}
+                  type="button"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.34, delay: idx * 0.04, ease: EASE_EDITORIAL }}
+                  onClick={() => onOpenSubject(s.id)}
+                  className={`group text-left rounded-[28px] p-6 sm:p-7 flex flex-col justify-between gap-5 transition-transform duration-200 hover:-translate-y-1 ${
+                    isWide ? 'lg:col-span-2' : ''
+                  }`}
+                  style={{
+                    backgroundColor: 'var(--band-card)',
+                    border: '1px solid var(--band-line)',
+                    color: 'var(--band-ink)',
+                  }}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                      <span style={{ color: 'var(--band-quiet)' }}>
+                        0{order} · {s.examDateDisplay}
+                      </span>
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                        style={{
+                          backgroundColor: 'var(--band-line)',
+                          color: 'var(--band-ink)',
+                        }}
+                      >
+                        {getCountdownLabel(days)}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="font-display font-semibold text-[30px] sm:text-[34px] leading-[1.04] tracking-[-0.03em] group-hover:opacity-75 transition-opacity">
+                        {s.shortName}
+                      </h3>
+                      <p
+                        className="mt-1 text-sm font-medium leading-snug"
+                        style={{ color: 'var(--band-quiet)' }}
+                      >
+                        {s.name}
+                      </p>
+                      <p
+                        className="mt-2 text-xs sm:text-[13.5px] leading-relaxed line-clamp-2"
+                        style={{ color: 'var(--band-quiet)' }}
+                      >
+                        {s.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3.5 pt-3" style={{ borderTop: '1px solid var(--band-line)' }}>
+                    <div className="flex flex-wrap gap-1.5">
+                      {chips.map((c) => (
+                        <span
+                          key={c.label}
+                          className="rounded-lg px-2.5 py-1 font-mono text-[11px] font-medium"
+                          style={{
+                            backgroundColor: 'var(--band-bg)',
+                            color: 'var(--band-ink)',
+                          }}
+                        >
+                          {c.label}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      {theoryTotal > 0 ? (
+                        <div className="flex-1 flex items-center gap-2.5">
+                          <div
+                            className="h-1.5 flex-1 rounded-full overflow-hidden"
+                            style={{ backgroundColor: 'var(--band-line)' }}
+                          >
+                            <div
+                              className="h-full rounded-full transition-all duration-300"
+                              style={{
+                                width: `${pct}%`,
+                                backgroundColor: 'var(--accent)',
+                              }}
+                            />
+                          </div>
+                          <span
+                            className="font-mono text-[11px] tabular-nums"
+                            style={{ color: 'var(--band-quiet)' }}
+                          >
+                            {theoryRevised}/{theoryTotal}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="font-mono text-[11px]" style={{ color: 'var(--band-quiet)' }}>
+                          160 MCQs · 3 DI Sets
+                        </span>
+                      )}
+
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold shrink-0">
+                        <span>Study</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </div>
+                </motion.button>
+              );
+            })}
+
+            {/* Tile 7 (Row 3 Right Anchor): Revision Scoreboard Ledger */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.36, delay: 0.16, ease: EASE_EDITORIAL }}
+              className="rounded-[28px] p-6 sm:p-7 flex flex-col justify-between gap-5"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-ink)',
+              }}
+            >
+              <div className="font-mono text-xs font-semibold uppercase tracking-wider opacity-80">
+                Your Revision Scoreboard
+              </div>
+
+              <div>
+                <div className="font-display font-semibold text-[56px] sm:text-[68px] leading-[0.95] tracking-[-0.04em] tabular-nums">
+                  {overallPct}%
+                </div>
+                <p className="mt-2 text-sm font-medium opacity-85">
+                  {overallRevised} of {overallTotal} theory answers checked off across all papers.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                className="w-full inline-flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-transform hover:scale-[1.01]"
+                style={{
+                  backgroundColor: 'var(--accent-ink)',
+                  color: 'var(--accent)',
+                }}
+              >
+                <span>Jump to any question</span>
+                <Search className="w-4 h-4" />
+              </button>
+            </motion.div>
+          </div>
+        </div>
       </section>
 
-      {/* Compact Chronological Exam Schedule Ribbon */}
-      <motion.section
-        aria-label="Exam timetable quick strip"
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.24, delay: 0.08, ease: EASE_EDITORIAL }}
-        className="surface-card rounded-2xl p-3 sm:p-3.5"
-      >
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          {SUBJECTS.map((s) => {
-            const visual = SUBJECT_VISUALS[s.id];
-            const isNext = nextExam?.subject.id === s.id;
-            const days = getDaysLeft(s.examDate);
-            return (
-              <motion.button
-                key={s.id}
-                type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => onOpenSubject(s.id)}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left shrink-0 transition-colors ${
-                  isNext
-                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)]'
-                    : 'border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)]'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-2.5 w-2.5 rounded-full shrink-0"
-                  style={{ backgroundColor: visual.tint }}
-                />
-                <div className="leading-tight">
-                  <div className="text-xs font-semibold text-[var(--fg)] whitespace-nowrap">
-                    {s.shortName}
-                  </div>
-                  <div className="font-mono text-[10px] text-[var(--fg-muted)] whitespace-nowrap">
-                    {getShortDate(s.examDateDisplay)} · {getCountdownLabel(days)}
-                  </div>
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
-      </motion.section>
-
-      {/* All 6 Subjects — Staggered Responsive Grid */}
-      <section aria-labelledby="subjects-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2
-              id="subjects-heading"
-              className="font-display text-3xl sm:text-4xl text-[var(--fg)] tracking-tight leading-none"
-            >
-              All 6 Subjects
+      {/* =========================================================
+          SECTION 3: THREE CLEAN NUMBERED STEPS (Ground Band)
+          Adapted directly from landing-page studio.html .steps
+         ========================================================= */}
+      <section className="px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
+        <div className="max-w-[1160px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.38, ease: EASE_EDITORIAL }}
+            className="mb-10 sm:mb-14"
+          >
+            <h2 className="font-display font-semibold text-[34px] sm:text-[50px] lg:text-[58px] leading-[1.02] tracking-[-0.04em] text-[var(--fg)]">
+              Read once,
+              <br />
+              <span style={{ color: 'var(--accent)' }}>remember in the hall.</span>
             </h2>
-            <p className="text-xs sm:text-sm text-[var(--fg-muted)] mt-1">
-              Ordered chronologically. Pick a subject for exam answers, concept tricks &amp; MCQs.
-            </p>
-          </div>
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-subtle)]">
-            BECE0301 — BECE0306
-          </span>
+          </motion.div>
+
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
+            {[
+              {
+                num: '01',
+                title: 'Memorize the pure exam sheet',
+                body: 'Every 3-mark and 6-mark answer is written strictly to university scoring length—clean headings, tables, circuits, and code with zero filler mixed inside.',
+              },
+              {
+                num: '02',
+                title: 'Flip to Concept & Tricks when stuck',
+                body: 'Switch any question to its separate study companion for a plain-English mental model, a 5-second memory trick, and 2–3 related exam twists.',
+              },
+              {
+                num: '03',
+                title: 'Clear weak spots in Quiz Mode',
+                body: 'Drill all 920 verified MCQs and tap-to-zoom DI charts. Filter by Wrong Only to re-practice every missed question before walking into the exam.',
+              },
+            ].map((step, i) => (
+              <motion.li
+                key={step.num}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.36, delay: i * 0.08, ease: EASE_EDITORIAL }}
+                className="pt-6 border-t-[1.5px] border-[var(--border-strong)]"
+              >
+                <div className="font-mono text-sm font-semibold text-[var(--accent)] mb-7">
+                  {step.num}
+                </div>
+                <h3 className="font-display font-semibold text-[22px] sm:text-[25px] leading-[1.18] tracking-[-0.025em] text-[var(--fg)]">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-[15.5px] leading-[1.65] text-[var(--fg-muted)]">
+                  {step.body}
+                </p>
+              </motion.li>
+            ))}
+          </ol>
         </div>
+      </section>
+
+      {/* =========================================================
+          SECTION 4: CLOSING BAND WITH ANIMATED SVG BRAND MOTIF
+          Move 5 from landing-page skill (studio.html .last .motif)
+         ========================================================= */}
+      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-10 py-20 sm:py-32 border-t border-[var(--border)]">
+        {/* Giant geometric 3-node Brand Motif SVG with live accent trace */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 400"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(980px,130vw)] h-auto opacity-85"
+        >
+          <path
+            d="M200 46 L72 320 L328 320 Z"
+            fill="none"
+            stroke="var(--motif-stroke)"
+            strokeWidth="36"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M200 46 L72 320 L328 320 Z"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            pathLength={1}
+            className="motif-trace"
+          />
+        </svg>
 
         <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
+          className="relative z-10 max-w-3xl mx-auto text-center"
         >
-          {SUBJECTS.map((s, idx) => {
-            const data = subjectDataMap[s.id];
-            const theoryTotal = data.threeMarks.length + data.sixMarks.length;
-            const theoryRevised =
-              data.threeMarks.filter((q) => revisedIds[q.id]).length +
-              data.sixMarks.filter((q) => revisedIds[q.id]).length;
+          <h2 className="font-display font-semibold text-[40px] sm:text-[62px] lg:text-[78px] leading-[0.98] tracking-[-0.04em] text-[var(--fg)] text-balance">
+            One paper at a time.
+            <br />
+            <span style={{ color: 'var(--accent)' }}>Open {primarySubject.shortName} and start.</span>
+          </h2>
 
-            return (
-              <SubjectCard
-                key={s.id}
-                subject={s}
-                idx={idx}
-                data={data}
-                days={getDaysLeft(s.examDate)}
-                isNext={nextExam?.subject.id === s.id}
-                theoryRevised={theoryRevised}
-                theoryTotal={theoryTotal}
-                onOpen={(tab) => onOpenSubject(s.id, tab)}
-              />
-            );
-          })}
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => onOpenSubject(primarySubject.id)}
+              className="lp-btn"
+            >
+              <span>{primaryActionLabel}</span>
+              <span className="lp-btn-arrow" aria-hidden="true">
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </button>
+          </div>
+
+          <p className="mt-4 font-mono text-xs sm:text-sm text-[var(--fg-muted)]">
+            Zero fluff · All 6 subjects verified · Works offline
+          </p>
         </motion.div>
       </section>
 
-      {/* Compact Exam-Night Study Method Strip */}
-      <section className="surface-card rounded-2xl p-4 sm:p-5">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          <div className="flex items-start gap-3">
-            <span className="h-9 w-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] flex items-center justify-center shrink-0">
-              <BookOpen className="w-4 h-4" />
-            </span>
-            <div>
-              <div className="text-xs font-semibold text-[var(--fg)]">
-                1. Pure Exam Answers
-              </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-[var(--fg-muted)]">
-                Calibrated to 3M (~1–1.5p) &amp; 6M (~2.5–3p) length with zero filler mixed in.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <span className="h-9 w-9 rounded-xl bg-[var(--concept-bg)] text-[var(--concept-accent)] border border-[var(--concept-border)] flex items-center justify-center shrink-0">
-              <Brain className="w-4 h-4" />
-            </span>
-            <div>
-              <div className="text-xs font-semibold text-[var(--fg)]">
-                2. Separate Concept &amp; Tricks
-              </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-[var(--fg-muted)]">
-                Tap Concept &amp; Tricks on any question for plain intuition, mnemonics &amp; twisted Qs.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <span className="h-9 w-9 rounded-xl bg-[var(--trick-bg)] text-[var(--trick-accent)] border border-[var(--trick-border)] flex items-center justify-center shrink-0">
-              <FileText className="w-4 h-4" />
-            </span>
-            <div>
-              <div className="text-xs font-semibold text-[var(--fg)]">
-                3. Drill Verified MCQs &amp; Papers
-              </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-[var(--fg-muted)]">
-                Re-drill wrong answers in Quiz Mode and zoom any diagram or DI chart cleanly.
-              </p>
-            </div>
-          </div>
+      {/* Clean Minimal Footer */}
+      <footer className="px-4 sm:px-6 lg:px-10 py-8 border-t border-[var(--border)]">
+        <div className="max-w-[1160px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[var(--fg-muted)] font-mono">
+          <span>Sem 3 Finals · BECE0301 — BECE0306</span>
+          <span>29 Dec 2026 — 05 Jan 2027</span>
         </div>
-      </section>
+      </footer>
     </div>
   );
 }

@@ -1,43 +1,39 @@
 <!doctype html>
-<html lang="en" data-theme="dark" class="dark">
+<html lang="en" data-theme="ink" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B0B0E" />
+    <meta name="theme-color" content="#111111" />
     <meta
       name="description"
       content="Semester 3 End-Sem Exam Prep — verified exam answers, separate concept & memory guides, MCQs, and sample papers for DLD, DBMS, Next.js 16, DSA, Aptitude, and React Native."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Sem 3 Finals — Exam Prep</title>
+    <title>Sem 3 Finals — Every Answer Verified</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('exam_theme');
-          var valid = ['paper', 'dark', 'sepia', 'midnight'];
-          var theme = valid.indexOf(saved) !== -1 ? saved : null;
-          if (!theme) {
-            var legacyDark = localStorage.getItem('exam_dark_mode');
-            if (legacyDark === 'false') theme = 'paper';
-            else if (legacyDark === 'true') theme = 'dark';
-            else theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'dark';
-          }
+          var legacyMap = { dark: 'ink', midnight: 'forest', sepia: 'sand', paper: 'cobalt' };
+          var raw = localStorage.getItem('exam_theme_v2') || localStorage.getItem('exam_theme');
+          var mapped = legacyMap[raw] || raw;
+          var valid = ['ink', 'forest', 'sand', 'cobalt'];
+          var theme = valid.indexOf(mapped) !== -1 ? mapped : 'ink';
           var root = document.documentElement;
           root.setAttribute('data-theme', theme);
-          root.classList.toggle('dark', theme === 'dark' || theme === 'midnight');
+          root.classList.toggle('dark', theme === 'ink' || theme === 'forest');
           var scale = localStorage.getItem('exam_font_scale');
           if (scale === 'compact' || scale === 'default' || scale === 'large') {
             root.setAttribute('data-font-scale', scale);
           }
-          var colors = { paper: '#FAF7F2', dark: '#0A0A0D', sepia: '#F2E9D8', midnight: '#09101E' };
+          var colors = { ink: '#111111', forest: '#12332D', sand: '#EFE7D8', cobalt: '#F4F4F0' };
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', colors[theme] || '#0B0B0E');
+          if (meta) meta.setAttribute('content', colors[theme] || '#111111');
         } catch (e) {}
       })();
     </script>

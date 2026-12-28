@@ -8,51 +8,51 @@ export interface ThemeOption {
   description: string;
   isDark: boolean;
   metaColor: string;
-  swatchBg: string;
-  swatchCard: string;
+  swatchGround: string;
+  swatchInk: string;
   swatchAccent: string;
 }
 
 export const THEMES: ThemeOption[] = [
   {
-    id: 'paper',
-    label: 'Paper',
-    description: 'Warm daylight editorial',
-    isDark: false,
-    metaColor: '#FAF7F2',
-    swatchBg: '#FAF7F2',
-    swatchCard: '#FFFFFF',
-    swatchAccent: '#C2410C',
-  },
-  {
-    id: 'dark',
-    label: 'Obsidian',
-    description: 'Neutral low-glare dark',
+    id: 'ink',
+    label: 'Ink + Signal',
+    description: 'Charcoal ground & signal orange',
     isDark: true,
-    metaColor: '#0A0A0D',
-    swatchBg: '#0A0A0D',
-    swatchCard: '#15151B',
-    swatchAccent: '#F97316',
+    metaColor: '#111111',
+    swatchGround: '#111111',
+    swatchInk: '#F6F3EC',
+    swatchAccent: '#FF5A1F',
   },
   {
-    id: 'sepia',
-    label: 'Sepia',
-    description: 'Warm low-blue-light reading',
-    isDark: false,
-    metaColor: '#F3EBDC',
-    swatchBg: '#F3EBDC',
-    swatchCard: '#FAF4E8',
-    swatchAccent: '#B45309',
-  },
-  {
-    id: 'midnight',
-    label: 'Midnight',
-    description: 'Deep ink-slate studio',
+    id: 'forest',
+    label: 'Pine + Lime',
+    description: 'Deep green studio & electric lime',
     isDark: true,
-    metaColor: '#09101E',
-    swatchBg: '#09101E',
-    swatchCard: '#111C33',
-    swatchAccent: '#38BDF8',
+    metaColor: '#12332D',
+    swatchGround: '#12332D',
+    swatchInk: '#FFFFFF',
+    swatchAccent: '#D4F27A',
+  },
+  {
+    id: 'sand',
+    label: 'Sand + Forest',
+    description: 'Warm book paper & terracotta',
+    isDark: false,
+    metaColor: '#EFE7D8',
+    swatchGround: '#EFE7D8',
+    swatchInk: '#1F3A2B',
+    swatchAccent: '#C4622D',
+  },
+  {
+    id: 'cobalt',
+    label: 'Chalk + Cobalt',
+    description: 'Swiss daylight & electric cobalt',
+    isDark: false,
+    metaColor: '#F4F4F0',
+    swatchGround: '#F4F4F0',
+    swatchInk: '#111A3A',
+    swatchAccent: '#2B4BFF',
   },
 ];
 
@@ -62,27 +62,31 @@ export const FONT_SCALES: { id: FontScaleId; label: string; sample: string }[] =
   { id: 'large', label: 'Large', sample: 'A+' },
 ];
 
-const THEME_STORAGE_KEY = 'exam_theme';
+const THEME_STORAGE_KEY = 'exam_theme_v2';
+const LEGACY_THEME_KEY = 'exam_theme';
 const FONT_SCALE_STORAGE_KEY = 'exam_font_scale';
+
+const LEGACY_MAP: Record<string, ThemeId> = {
+  dark: 'ink',
+  midnight: 'forest',
+  sepia: 'sand',
+  paper: 'cobalt',
+};
 
 export function getInitialTheme(): ThemeId {
   try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY) as ThemeId | null;
-    if (saved && THEMES.some((t) => t.id === saved)) return saved;
-    const legacy = localStorage.getItem('exam_dark_mode');
-    if (legacy === 'false') return 'paper';
-    if (legacy === 'true') return 'dark';
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: light)').matches) {
-      return 'paper';
-    }
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved && THEMES.some((t) => t.id === saved)) return saved as ThemeId;
+    const legacy = localStorage.getItem(LEGACY_THEME_KEY);
+    if (legacy && LEGACY_MAP[legacy]) return LEGACY_MAP[legacy];
   } catch {
     // ignore storage errors
   }
-  return 'dark';
+  return 'ink';
 }
 
 export function applyTheme(theme: ThemeId): void {
-  const option = THEMES.find((t) => t.id === theme) ?? THEMES[1];
+  const option = THEMES.find((t) => t.id === theme) ?? THEMES[0];
   const root = document.documentElement;
   root.setAttribute('data-theme', option.id);
   root.classList.toggle('dark', option.isDark);

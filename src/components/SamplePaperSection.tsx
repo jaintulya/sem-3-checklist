@@ -89,7 +89,7 @@ export function SamplePaperSection({
               onClick={() => setDefaultViewMode('guide')}
               className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 defaultViewMode === 'guide'
-                  ? 'bg-[var(--concept-accent)] text-white'
+                  ? 'bg-[var(--concept-accent)] text-[var(--concept-fg)]'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
               }`}
             >

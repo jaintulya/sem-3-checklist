@@ -33,7 +33,7 @@ const VIEW_MODES: {
     label: 'Concept & Tricks',
     icon: Brain,
     activeBg: 'var(--concept-accent)',
-    activeText: '#FFFFFF',
+    activeText: 'var(--concept-fg)',
   },
   {
     id: 'both',
