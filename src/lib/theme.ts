@@ -1,5 +1,7 @@
 import type { ThemeId } from '../types/exam';
 
+export type FontScaleId = 'compact' | 'default' | 'large';
+
 export interface ThemeOption {
   id: ThemeId;
   label: string;
@@ -27,9 +29,9 @@ export const THEMES: ThemeOption[] = [
     label: 'Obsidian',
     description: 'Neutral low-glare dark',
     isDark: true,
-    metaColor: '#0B0B0E',
-    swatchBg: '#0B0B0E',
-    swatchCard: '#17171C',
+    metaColor: '#0A0A0D',
+    swatchBg: '#0A0A0D',
+    swatchCard: '#15151B',
     swatchAccent: '#F97316',
   },
   {
@@ -47,14 +49,21 @@ export const THEMES: ThemeOption[] = [
     label: 'Midnight',
     description: 'Deep ink-slate studio',
     isDark: true,
-    metaColor: '#0B1120',
-    swatchBg: '#0B1120',
-    swatchCard: '#132038',
+    metaColor: '#09101E',
+    swatchBg: '#09101E',
+    swatchCard: '#111C33',
     swatchAccent: '#38BDF8',
   },
 ];
 
+export const FONT_SCALES: { id: FontScaleId; label: string; sample: string }[] = [
+  { id: 'compact', label: 'Compact', sample: 'A−' },
+  { id: 'default', label: 'Standard', sample: 'A' },
+  { id: 'large', label: 'Large', sample: 'A+' },
+];
+
 const THEME_STORAGE_KEY = 'exam_theme';
+const FONT_SCALE_STORAGE_KEY = 'exam_font_scale';
 
 export function getInitialTheme(): ThemeId {
   try {
@@ -82,6 +91,25 @@ export function applyTheme(theme: ThemeId): void {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, option.id);
     localStorage.setItem('exam_dark_mode', String(option.isDark));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function getInitialFontScale(): FontScaleId {
+  try {
+    const saved = localStorage.getItem(FONT_SCALE_STORAGE_KEY) as FontScaleId | null;
+    if (saved && FONT_SCALES.some((s) => s.id === saved)) return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'default';
+}
+
+export function applyFontScale(scale: FontScaleId): void {
+  document.documentElement.setAttribute('data-font-scale', scale);
+  try {
+    localStorage.setItem(FONT_SCALE_STORAGE_KEY, scale);
   } catch {
     // ignore storage errors
   }

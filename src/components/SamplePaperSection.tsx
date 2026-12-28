@@ -55,7 +55,7 @@ export function SamplePaperSection({
               key={p.id}
               type="button"
               onClick={() => setActiveId(p.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors ${
+              className={`rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-medium border transition-colors ${
                 p.id === paper.id
                   ? 'bg-[var(--accent)] text-[var(--accent-fg)] border-[var(--accent)]'
                   : 'bg-[var(--bg-elevated)] text-[var(--fg-secondary)] border-[var(--border)] hover:border-[var(--border-strong)]'
@@ -70,12 +70,12 @@ export function SamplePaperSection({
           <div
             role="group"
             aria-label="Default answer view"
-            className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5"
+            className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5"
           >
             <button
               type="button"
               onClick={() => setDefaultViewMode('answer')}
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 defaultViewMode === 'answer'
                   ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -87,7 +87,7 @@ export function SamplePaperSection({
             <button
               type="button"
               onClick={() => setDefaultViewMode('guide')}
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 defaultViewMode === 'guide'
                   ? 'bg-[var(--concept-accent)] text-white'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -99,7 +99,7 @@ export function SamplePaperSection({
             <button
               type="button"
               onClick={() => setDefaultViewMode('both')}
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 defaultViewMode === 'both'
                   ? 'bg-[var(--fg)] text-[var(--bg)]'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -113,7 +113,7 @@ export function SamplePaperSection({
           <button
             type="button"
             onClick={() => setShowAllAnswers((v) => !v)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
+            className={`rounded-xl px-3 py-1.5 text-xs font-medium border transition-colors ${
               showAllAnswers
                 ? 'bg-[var(--fg)] text-[var(--bg)] border-[var(--fg)]'
                 : 'bg-[var(--bg-elevated)] text-[var(--fg-secondary)] border-[var(--border)] hover:border-[var(--border-strong)]'
@@ -126,7 +126,7 @@ export function SamplePaperSection({
             <button
               type="button"
               onClick={() => setMcqPicks({})}
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]"
+              className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -135,7 +135,7 @@ export function SamplePaperSection({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5 shadow-[var(--shadow-card)]">
+      <div className="surface-card rounded-2xl p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border)]">
           <div>
             <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[var(--fg)]">
@@ -145,7 +145,7 @@ export function SamplePaperSection({
               <p className="text-xs sm:text-sm text-[var(--fg-muted)] mt-0.5">{paper.subtitle}</p>
             )}
           </div>
-          <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+          <span className="rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--accent)]">
             {paper.totalMarks} Marks
           </span>
         </div>
@@ -160,10 +160,7 @@ export function SamplePaperSection({
       </div>
 
       {paper.sections.map((sec, sIdx) => (
-        <div
-          key={sIdx}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-card)] overflow-hidden"
-        >
+        <div key={sIdx} className="surface-card rounded-2xl overflow-hidden">
           <div className="px-4 py-3 sm:px-5 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
             <h4 className="text-sm font-semibold text-[var(--fg)]">{sec.title}</h4>
           </div>
@@ -192,7 +189,11 @@ export function SamplePaperSection({
                   <div
                     key={q.id}
                     id={q.id}
-                    className={isFocused ? 'bg-[var(--accent-soft)]/50' : ''}
+                    className={`transition-colors ${
+                      isOpen
+                        ? 'border-l-[3px] border-l-[var(--accent)]'
+                        : 'border-l-[3px] border-l-transparent'
+                    } ${isFocused ? 'bg-[var(--accent-soft)]/50' : ''}`}
                   >
                     <button
                       type="button"
@@ -203,8 +204,8 @@ export function SamplePaperSection({
                       className="w-full flex items-start justify-between gap-3 p-4 sm:p-5 text-left hover:bg-[var(--bg-inset)] transition-colors"
                     >
                       <div className="flex-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                          <span className="rounded-md bg-[var(--accent-soft)] border border-[var(--accent-border)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
                             {q.label}
                           </span>
                           {q.isOrOption && (
@@ -212,7 +213,7 @@ export function SamplePaperSection({
                               OR Choice
                             </span>
                           )}
-                          <span className="ml-auto font-mono text-[11px] text-[var(--fg-muted)]">
+                          <span className="ml-auto font-mono text-[11px] font-semibold text-[var(--fg-muted)]">
                             {q.marks}M
                           </span>
                         </div>
@@ -220,7 +221,13 @@ export function SamplePaperSection({
                           <MarkdownContent content={q.question} />
                         </div>
                       </div>
-                      <span className="mt-1 text-[var(--fg-subtle)] shrink-0">
+                      <span
+                        className={`mt-1 h-7 w-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                          isOpen
+                            ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                            : 'text-[var(--fg-subtle)]'
+                        }`}
+                      >
                         {isOpen ? (
                           <ChevronDown className="w-4 h-4" />
                         ) : (

@@ -47,7 +47,7 @@ function CodeBlock({ children, className }: { children?: ReactNode; className?: 
 
 export function MarkdownContent({ content }: { content: string }) {
   return (
-    <div className="exam-markdown text-[14.5px] sm:text-[15px]">
+    <div className="exam-markdown">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

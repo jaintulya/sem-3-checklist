@@ -56,17 +56,19 @@ export function McqCard({
         highlighted ? 'bg-[var(--accent-soft)]/50' : ''
       }`}
     >
-      <div className="flex flex-wrap items-baseline gap-2 mb-2">
-        <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums shrink-0">
+      <div className="flex flex-wrap items-center gap-2 mb-2.5">
+        <span className="rounded-md bg-[var(--accent-soft)] border border-[var(--accent-border)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)] tabular-nums shrink-0">
           Q{String(mcq.number).padStart(2, '0')}
         </span>
         {showTopic && mcq.topic && (
-          <span className="text-xs text-[var(--fg-muted)]">{mcq.topic}</span>
+          <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--fg-muted)]">
+            {mcq.topic}
+          </span>
         )}
       </div>
 
       {showImage && mcq.image && (
-        <div className="mb-3">
+        <div className="mb-3.5">
           <img
             src={mcq.image}
             alt={mcq.imageCaption || 'Chart'}
@@ -79,26 +81,33 @@ export function McqCard({
         <MarkdownContent content={mcq.question} />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {mcq.options.map((opt, idx) => {
           const isCorrect = hasVerifiedAnswer && idx === mcq.correctIndex;
           const isPicked = picked === idx;
 
-          let style =
-            'border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)] text-[var(--fg-secondary)]';
+          let cardStyle =
+            'border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)] text-[var(--fg-secondary)]';
+          let keycapStyle =
+            'bg-[var(--bg-elevated)] border-[var(--border)] text-[var(--fg-muted)]';
+
           if (showAnswer) {
             if (isCorrect) {
-              style =
+              cardStyle =
                 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--fg)] font-medium';
+              keycapStyle =
+                'bg-[var(--success)] border-[var(--success)] text-white';
             } else if (hasVerifiedAnswer && isPicked) {
-              style =
+              cardStyle =
                 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--fg)]';
+              keycapStyle =
+                'bg-[var(--danger)] border-[var(--danger)] text-white';
             } else if (!hasVerifiedAnswer && isPicked) {
-              style =
+              cardStyle =
                 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--fg)]';
             } else {
-              style =
-                'border-[var(--border)] bg-transparent text-[var(--fg-subtle)] opacity-75';
+              cardStyle =
+                'border-[var(--border)] bg-transparent text-[var(--fg-subtle)] opacity-70';
             }
           }
 
@@ -108,13 +117,15 @@ export function McqCard({
               type="button"
               whileTap={revealAll ? undefined : { scale: 0.99 }}
               onClick={() => !revealAll && onPick(idx)}
-              className={`min-h-[44px] flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition-colors ${style}`}
+              className={`min-h-[46px] flex items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm transition-colors ${cardStyle}`}
             >
-              <span className="flex items-baseline gap-2.5 min-w-0">
-                <span className="font-mono text-xs font-semibold shrink-0 opacity-80">
-                  {opt.label}.
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span
+                  className={`h-6 w-6 rounded-lg border font-mono text-[11px] font-semibold flex items-center justify-center shrink-0 transition-colors ${keycapStyle}`}
+                >
+                  {opt.label}
                 </span>
-                <span className="break-words min-w-0">
+                <span className="break-words min-w-0 leading-snug">
                   <InlineFormattedText text={opt.text} />
                 </span>
               </span>
@@ -134,7 +145,7 @@ export function McqCard({
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16 }}
-          className="mt-3 space-y-2"
+          className="mt-3.5 space-y-2"
         >
           <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] px-3.5 py-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">
             {correctOpt ? (

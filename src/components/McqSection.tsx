@@ -57,6 +57,7 @@ export function McqSection({
       ),
     [mcqs, picks]
   );
+  const accuracyPct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -69,18 +70,18 @@ export function McqSection({
             <>
               <span>·</span>
               <span className="font-semibold text-[var(--success)] tabular-nums">
-                Score {correctCount}/{answeredCount}
+                Score {correctCount}/{answeredCount} ({accuracyPct}%)
               </span>
             </>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5">
+          <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5">
             <button
               type="button"
               onClick={() => setStudyMode(false)}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
                 !studyMode
                   ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -91,7 +92,7 @@ export function McqSection({
             <button
               type="button"
               onClick={() => setStudyMode(true)}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
                 studyMode
                   ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -105,7 +106,7 @@ export function McqSection({
             <button
               type="button"
               onClick={() => setPicks({})}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--fg-secondary)] hover:border-[var(--border-strong)]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--fg-secondary)] hover:border-[var(--border-strong)]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -114,15 +115,30 @@ export function McqSection({
         </div>
       </div>
 
+      {/* Live Quiz Accuracy Bar */}
+      {!studyMode && answeredCount > 0 && (
+        <div className="surface-card rounded-xl px-4 py-2.5 flex items-center gap-3">
+          <div className="flex-1 h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-[var(--success)] transition-all duration-300"
+              style={{ width: `${accuracyPct}%` }}
+            />
+          </div>
+          <span className="font-mono text-xs font-semibold text-[var(--fg)] tabular-nums shrink-0">
+            {accuracyPct}% accuracy
+          </span>
+        </div>
+      )}
+
       <div className="flex flex-col sm:flex-row gap-2.5">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[var(--fg-subtle)] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--fg-subtle)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter MCQs, options, or tips..."
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] pl-9 pr-3 py-2 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none focus:border-[var(--accent)]"
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] pl-10 pr-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none focus:border-[var(--accent)]"
           />
         </div>
         {topics.length > 2 && (
@@ -130,7 +146,7 @@ export function McqSection({
             value={selectedTopic}
             onChange={(e) => setSelectedTopic(e.target.value)}
             aria-label="Filter MCQs by topic"
-            className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--fg-secondary)] focus:outline-none focus:border-[var(--accent)] sm:max-w-[240px]"
+            className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm text-[var(--fg-secondary)] focus:outline-none focus:border-[var(--accent)] sm:max-w-[240px]"
           >
             {topics.map((t) => (
               <option key={t} value={t}>
@@ -142,11 +158,11 @@ export function McqSection({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-8 text-center text-sm text-[var(--fg-muted)]">
+        <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--fg-muted)]">
           No MCQs match your filter.
         </div>
       ) : (
-        <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-card)] overflow-hidden">
+        <div className="divide-y divide-[var(--border)] surface-card rounded-2xl overflow-hidden">
           {filtered.map((m) => (
             <McqCard
               key={m.id}

@@ -18,7 +18,13 @@ import { ThemeSwitcher } from './components/ThemeSwitcher';
 import { TheorySection } from './components/TheorySection';
 import { SUBJECTS, SUBJECT_DATA } from './data';
 import { loadCachedSync, syncWithGitHub, type SyncStatus } from './lib/githubSync';
-import { applyTheme, getInitialTheme } from './lib/theme';
+import {
+  applyFontScale,
+  applyTheme,
+  getInitialFontScale,
+  getInitialTheme,
+  type FontScaleId,
+} from './lib/theme';
 import type { SubjectData, SubjectId, ThemeId } from './types/exam';
 
 type SubjectTab = '3m' | '6m' | 'mcqs' | 'papers' | 'sets' | 'syllabus';
@@ -44,6 +50,42 @@ function getDefaultTab(subjectId: SubjectId): SubjectTab {
   return '3m';
 }
 
+function ProgressRing({ pct }: { pct: number }) {
+  const radius = 19;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference - (pct / 100) * circumference;
+
+  return (
+    <div className="relative h-12 w-12 flex items-center justify-center shrink-0">
+      <svg viewBox="0 0 48 48" className="h-12 w-12 -rotate-90" aria-hidden="true">
+        <circle
+          cx="24"
+          cy="24"
+          r={radius}
+          fill="none"
+          stroke="var(--border)"
+          strokeWidth="3.5"
+        />
+        <circle
+          cx="24"
+          cy="24"
+          r={radius}
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={dashOffset}
+          className="transition-all duration-500"
+        />
+      </svg>
+      <span className="absolute font-mono text-[11px] font-semibold text-[var(--fg)] tabular-nums">
+        {pct}%
+      </span>
+    </div>
+  );
+}
+
 export function App() {
   const [selectedSubject, setSelectedSubject] = useState<SubjectId | 'home'>('home');
   const [activeTab, setActiveTab] = useState<SubjectTab>('3m');
@@ -53,6 +95,7 @@ export function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   const [theme, setTheme] = useState<ThemeId>(() => getInitialTheme());
+  const [fontScale, setFontScale] = useState<FontScaleId>(() => getInitialFontScale());
 
   const [subjectDataMap, setSubjectDataMap] = useState<Record<SubjectId, SubjectData>>(
     () => loadCachedSync()?.data ?? SUBJECT_DATA
@@ -65,6 +108,10 @@ export function App() {
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    applyFontScale(fontScale);
+  }, [fontScale]);
 
   useEffect(() => {
     let cancelled = false;
@@ -169,6 +216,16 @@ export function App() {
   const currentData =
     selectedSubject === 'home' ? null : subjectDataMap[selectedSubject];
 
+  const currentSubjectProgress = useMemo(() => {
+    if (!currentData) return null;
+    const total = currentData.threeMarks.length + currentData.sixMarks.length;
+    if (total === 0) return null;
+    const done =
+      currentData.threeMarks.filter((q) => revisedIds[q.id]).length +
+      currentData.sixMarks.filter((q) => revisedIds[q.id]).length;
+    return { done, total, pct: Math.round((done / total) * 100) };
+  }, [currentData, revisedIds]);
+
   const nextExam = getNextExam();
 
   const subjectTabs = useMemo(() => {
@@ -197,10 +254,20 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)] overflow-x-clip">
-        {/* Subtle Editorial Grid Backdrop */}
+        {/* Subtle Editorial Dot Backdrop & Soft Theme Aura */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 study-grid"
+          className="pointer-events-none fixed inset-0 z-0 study-dots opacity-85"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -top-36 right-[-6rem] z-0 h-[440px] w-[440px] rounded-full blur-[120px]"
+          style={{ backgroundColor: 'var(--aura-primary)' }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed top-1/3 -left-32 z-0 h-[360px] w-[360px] rounded-full blur-[120px]"
+          style={{ backgroundColor: 'var(--aura-secondary)' }}
         />
 
         {/* Single Clean Sticky Header */}
@@ -209,38 +276,50 @@ export function App() {
             <button
               type="button"
               onClick={goHome}
-              className="flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--fg)] hover:opacity-80 transition-opacity shrink-0"
+              className="flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--fg)] hover:opacity-85 transition-opacity shrink-0"
             >
-              <svg
-                viewBox="0 0 24 24"
-                className="w-5 h-5 text-[var(--accent)]"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="5.5" r="2.6" />
-                <circle cx="6.2" cy="17" r="2.6" />
-                <circle cx="17.8" cy="17" r="2.6" />
-                <path
-                  d="M12 7.5 7.4 15.5M12 7.5l4.6 8M8.5 17h7"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>Sem 3</span>
+              <span className="h-7 w-7 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 text-[var(--accent)]"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="5.5" r="2.6" />
+                  <circle cx="6.2" cy="17" r="2.6" />
+                  <circle cx="17.8" cy="17" r="2.6" />
+                  <path
+                    d="M12 7.5 7.4 15.5M12 7.5l4.6 8M8.5 17h7"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              <span className="font-semibold">Sem 3</span>
             </button>
 
-            <nav aria-label="Subjects" className="hidden md:flex items-center gap-1">
+            <nav
+              aria-label="Subjects"
+              className="hidden md:flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/80 p-1"
+            >
               <button
                 type="button"
                 onClick={goHome}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   selectedSubject === 'home'
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]'
-                    : 'text-[var(--fg-muted)] hover:text-[var(--fg)] border border-transparent'
+                    ? 'text-[var(--accent)]'
+                    : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
                 }`}
               >
-                Overview
+                {selectedSubject === 'home' && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)]"
+                  />
+                )}
+                <span className="relative z-10">Overview</span>
               </button>
 
               {SUBJECTS.map((s) => {
@@ -250,13 +329,20 @@ export function App() {
                     key={s.id}
                     type="button"
                     onClick={() => openSubject(s.id)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`relative rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                       isActive
-                        ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]'
-                        : 'text-[var(--fg-muted)] hover:text-[var(--fg)] border border-transparent'
+                        ? 'text-[var(--accent)]'
+                        : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
                     }`}
                   >
-                    {s.shortName}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)]"
+                      />
+                    )}
+                    <span className="relative z-10">{s.shortName}</span>
                   </button>
                 );
               })}
@@ -269,7 +355,7 @@ export function App() {
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)] transition-colors"
                 title={
                   syncSha
-                    ? `Synced with GitHub (${syncSha.slice(0, 7)}) while preserving local verified answers. Click to check updates.`
+                    ? `Synced with GitHub (${syncSha.slice(0, 7)}) while preserving verified local answers. Click to check updates.`
                     : 'Check GitHub for newly added questions'
                 }
               >
@@ -300,7 +386,13 @@ export function App() {
                 <kbd className="hidden lg:inline font-mono text-[10px] opacity-65">⌘K</kbd>
               </button>
 
-              <ThemeSwitcher theme={theme} onChange={setTheme} variant="popover" />
+              <ThemeSwitcher
+                theme={theme}
+                onChange={setTheme}
+                fontScale={fontScale}
+                onFontScaleChange={setFontScale}
+                variant="popover"
+              />
 
               <button
                 type="button"
@@ -324,7 +416,7 @@ export function App() {
                 transition={{ duration: 0.16 }}
                 className="md:hidden overflow-hidden border-t border-[var(--border)] bg-[var(--bg-elevated)]"
               >
-                <div className="px-4 py-3 space-y-3">
+                <div className="px-4 py-3.5 space-y-3.5">
                   <div className="space-y-1">
                     <button
                       type="button"
@@ -358,8 +450,14 @@ export function App() {
                     ))}
                   </div>
 
-                  <div className="pt-2 border-t border-[var(--border)]">
-                    <ThemeSwitcher theme={theme} onChange={setTheme} variant="inline" />
+                  <div className="pt-2.5 border-t border-[var(--border)]">
+                    <ThemeSwitcher
+                      theme={theme}
+                      onChange={setTheme}
+                      fontScale={fontScale}
+                      onFontScaleChange={setFontScale}
+                      variant="inline"
+                    />
                   </div>
                 </div>
               </motion.div>
@@ -383,37 +481,60 @@ export function App() {
           ) : (
             currentMeta &&
             currentData && (
-              <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
-                {/* Subject Header */}
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-6 shadow-[var(--shadow-card)]">
-                  <button
-                    type="button"
-                    onClick={goHome}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-3 py-1 text-xs font-medium text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors mb-3.5"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                    Overview
-                  </button>
+              <motion.div
+                key={currentMeta.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="max-w-4xl mx-auto space-y-5 sm:space-y-6"
+              >
+                {/* Elevated Subject Header with Progress Ring */}
+                <div className="surface-card rounded-3xl p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <button
+                      type="button"
+                      onClick={goHome}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-3 py-1 text-xs font-medium text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                      Overview
+                    </button>
 
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+                    <span className="font-mono text-[11px] rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-2.5 py-1 text-[var(--fg-muted)]">
+                      {currentMeta.paperCode}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="min-w-0">
-                      <div className="font-mono text-xs text-[var(--accent)]">
-                        {currentMeta.paperCode} · {currentMeta.shortName}
-                      </div>
-                      <h1 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--fg)] mt-0.5 leading-tight">
+                      <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-tight text-[var(--fg)] leading-[1.06]">
                         {currentMeta.name}
                       </h1>
+                      <p className="mt-1.5 text-xs sm:text-sm text-[var(--fg-muted)] max-w-2xl">
+                        {currentMeta.description}
+                      </p>
                     </div>
-                    <div className="font-mono text-xs text-[var(--fg-muted)] sm:text-right shrink-0">
-                      <div className="text-[var(--fg)] font-semibold">
-                        {currentMeta.examDateDisplay}
+
+                    <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)] shrink-0">
+                      <div className="font-mono text-xs text-[var(--fg-muted)] sm:text-right">
+                        <div className="text-[var(--fg)] font-semibold">
+                          {currentMeta.examDateDisplay}
+                        </div>
+                        <div>{currentMeta.examTime}</div>
                       </div>
-                      <div>{currentMeta.examTime}</div>
+                      {currentSubjectProgress && (
+                        <div
+                          className="flex items-center gap-2 pl-3 border-l border-[var(--border)]"
+                          title={`${currentSubjectProgress.done} of ${currentSubjectProgress.total} theory questions revised`}
+                        >
+                          <ProgressRing pct={currentSubjectProgress.pct} />
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* Clean Responsive Underline Tabs (no visible ugly scrollbar) */}
-                  <div className="mt-4 flex items-center gap-4 sm:gap-5 border-b border-[var(--border)] overflow-x-auto no-scrollbar">
+                  {/* Animated Underline Tabs */}
+                  <div className="mt-5 flex items-center gap-4 sm:gap-6 border-b border-[var(--border)] overflow-x-auto no-scrollbar">
                     {subjectTabs.map((tab) => {
                       const isActive = activeTab === tab.id;
                       return (
@@ -424,15 +545,19 @@ export function App() {
                             setActiveTab(tab.id);
                             setFocusQuestionId(null);
                           }}
-                          className={`relative pb-2.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors shrink-0 ${
+                          className={`relative pb-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors shrink-0 ${
                             isActive
-                              ? 'text-[var(--fg)]'
+                              ? 'text-[var(--fg)] font-semibold'
                               : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
                           }`}
                         >
                           {tab.label}
                           {isActive && (
-                            <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[var(--accent)]" />
+                            <motion.span
+                              layoutId="subject-tab-underline"
+                              transition={{ type: 'spring', stiffness: 480, damping: 36 }}
+                              className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[var(--accent)]"
+                            />
                           )}
                         </button>
                       );
@@ -485,12 +610,12 @@ export function App() {
                   )}
 
                   {activeTab === 'syllabus' && currentData.syllabusMarkdown && (
-                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 sm:p-6 shadow-[var(--shadow-card)]">
+                    <div className="surface-card rounded-2xl p-5 sm:p-6">
                       <MarkdownContent content={currentData.syllabusMarkdown} />
                     </div>
                   )}
                 </div>
-              </div>
+              </motion.div>
             )
           )}
         </main>
@@ -506,7 +631,7 @@ export function App() {
               transition={{ duration: 0.16 }}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Scroll back to top"
-              className="fixed bottom-5 right-5 z-40 h-10 w-10 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg)] shadow-lg flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              className="fixed bottom-5 right-5 z-40 h-10 w-10 rounded-full surface-card text-[var(--fg)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
               <ArrowUp className="w-4 h-4" />
             </motion.button>

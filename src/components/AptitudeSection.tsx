@@ -19,6 +19,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
   const correct = allQuestions.filter(
     (q) => q.correctIndex !== undefined && picks[q.id] === q.correctIndex
   ).length;
+  const accuracyPct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
 
   return (
     <div className="space-y-5">
@@ -29,7 +30,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
               key={s.id}
               type="button"
               onClick={() => setActiveSetId(s.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors ${
+              className={`rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-medium border transition-colors ${
                 s.id === currentSet.id
                   ? 'bg-[var(--accent)] text-[var(--accent-fg)] border-[var(--accent)]'
                   : 'bg-[var(--bg-elevated)] text-[var(--fg-secondary)] border-[var(--border)] hover:border-[var(--border-strong)]'
@@ -43,14 +44,14 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
         <div className="flex flex-wrap items-center gap-2">
           {!studyMode && answered > 0 && (
             <span className="text-xs font-semibold text-[var(--success)] tabular-nums mr-1">
-              Score {correct}/{answered}
+              Score {correct}/{answered} ({accuracyPct}%)
             </span>
           )}
-          <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5">
+          <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5">
             <button
               type="button"
               onClick={() => setStudyMode(false)}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
                 !studyMode
                   ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -61,7 +62,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
             <button
               type="button"
               onClick={() => setStudyMode(true)}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
                 studyMode
                   ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
@@ -74,7 +75,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
             <button
               type="button"
               onClick={() => setPicks({})}
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]"
+              className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -83,7 +84,21 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5 shadow-[var(--shadow-card)]">
+      {!studyMode && answered > 0 && (
+        <div className="surface-card rounded-xl px-4 py-2.5 flex items-center gap-3">
+          <div className="flex-1 h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-[var(--success)] transition-all duration-300"
+              style={{ width: `${accuracyPct}%` }}
+            />
+          </div>
+          <span className="font-mono text-xs font-semibold text-[var(--fg)] tabular-nums shrink-0">
+            {accuracyPct}% accuracy
+          </span>
+        </div>
+      )}
+
+      <div className="surface-card rounded-2xl px-4 py-3.5 sm:px-5">
         <h3 className="text-sm sm:text-base font-semibold text-[var(--fg)]">
           {currentSet.title}
         </h3>
@@ -93,10 +108,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
       </div>
 
       {currentSet.sections.map((sec) => (
-        <div
-          key={sec.id}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-card)] overflow-hidden"
-        >
+        <div key={sec.id} className="surface-card rounded-2xl overflow-hidden">
           <div className="px-4 py-3 sm:px-5 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
             <h4 className="text-sm font-semibold text-[var(--fg)]">{sec.title}</h4>
           </div>
@@ -104,7 +116,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
           {(sec.image || sec.tableMarkdown) && (
             <div className="p-4 sm:p-5 border-b border-[var(--border)] space-y-3 bg-[var(--bg-inset)]">
               {sec.image && (
-                <div className="rounded-xl border border-[var(--border)] bg-white p-2 inline-block max-w-full">
+                <div className="rounded-xl border border-[var(--border)] bg-white p-2.5 inline-block max-w-full shadow-xs">
                   <img
                     src={sec.image}
                     alt={sec.imageCaption || sec.title}

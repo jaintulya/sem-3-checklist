@@ -31,7 +31,11 @@
           var root = document.documentElement;
           root.setAttribute('data-theme', theme);
           root.classList.toggle('dark', theme === 'dark' || theme === 'midnight');
-          var colors = { paper: '#FAF7F2', dark: '#0B0B0E', sepia: '#F3EBDC', midnight: '#0B1120' };
+          var scale = localStorage.getItem('exam_font_scale');
+          if (scale === 'compact' || scale === 'default' || scale === 'large') {
+            root.setAttribute('data-font-scale', scale);
+          }
+          var colors = { paper: '#FAF7F2', dark: '#0A0A0D', sepia: '#F2E9D8', midnight: '#09101E' };
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', colors[theme] || '#0B0B0E');
         } catch (e) {}
