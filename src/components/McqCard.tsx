@@ -1,5 +1,6 @@
-import { Check, X } from 'lucide-react';
+import { Check, Sparkles, X } from 'lucide-react';
 import { motion } from 'motion/react';
+import { Fragment } from 'react';
 import type { McqItem } from '../types/exam';
 import { MarkdownContent } from './MarkdownContent';
 
@@ -11,6 +12,25 @@ interface McqCardProps {
   showTopic?: boolean;
   highlighted?: boolean;
   onPick: (index: number) => void;
+}
+
+/** Render inline `code` spans cleanly without raw backticks inside option buttons & explanations */
+function InlineFormattedText({ text }: { text: string }) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return (
+    <>
+      {parts.map((part, idx) => {
+        if (part.length >= 2 && part.startsWith('`') && part.endsWith('`')) {
+          return (
+            <code key={idx} className="inline-code">
+              {part.slice(1, -1)}
+            </code>
+          );
+        }
+        return <Fragment key={idx}>{part}</Fragment>;
+      })}
+    </>
+  );
 }
 
 export function McqCard({
@@ -33,15 +53,15 @@ export function McqCard({
     <div
       data-mcq-id={mcq.id}
       className={`p-4 sm:p-5 transition-colors ${
-        highlighted ? 'bg-blue-50/50 dark:bg-blue-950/20' : ''
+        highlighted ? 'bg-[var(--accent-soft)]/50' : ''
       }`}
     >
-      <div className="flex items-baseline gap-2.5 mb-2">
-        <span className="font-mono text-xs font-medium text-stone-400 dark:text-zinc-500 tabular-nums shrink-0">
-          {String(mcq.number).padStart(2, '0')}
+      <div className="flex flex-wrap items-baseline gap-2 mb-2">
+        <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums shrink-0">
+          Q{String(mcq.number).padStart(2, '0')}
         </span>
         {showTopic && mcq.topic && (
-          <span className="text-xs text-stone-500 dark:text-zinc-400">{mcq.topic}</span>
+          <span className="text-xs text-[var(--fg-muted)]">{mcq.topic}</span>
         )}
       </div>
 
@@ -50,12 +70,12 @@ export function McqCard({
           <img
             src={mcq.image}
             alt={mcq.imageCaption || 'Chart'}
-            className="max-h-72 rounded-lg border border-stone-200 dark:border-zinc-700 bg-white p-1.5"
+            className="max-h-72 max-w-full rounded-xl border border-[var(--border)] bg-white p-2"
           />
         </div>
       )}
 
-      <div className="mb-3.5 font-medium text-stone-900 dark:text-zinc-100">
+      <div className="mb-3.5 font-medium text-[var(--fg)]">
         <MarkdownContent content={mcq.question} />
       </div>
 
@@ -65,20 +85,20 @@ export function McqCard({
           const isPicked = picked === idx;
 
           let style =
-            'border-stone-200 dark:border-zinc-800 bg-[#FAF8F4] dark:bg-zinc-950/60 hover:border-stone-400 dark:hover:border-zinc-600 text-stone-800 dark:text-zinc-200';
+            'border-[var(--border)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)] text-[var(--fg-secondary)]';
           if (showAnswer) {
             if (isCorrect) {
               style =
-                'border-emerald-600/60 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-medium';
+                'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--fg)] font-medium';
             } else if (hasVerifiedAnswer && isPicked) {
               style =
-                'border-rose-500/60 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+                'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--fg)]';
             } else if (!hasVerifiedAnswer && isPicked) {
               style =
-                'border-stone-500 dark:border-zinc-500 bg-stone-100/70 dark:bg-zinc-800/70 text-stone-900 dark:text-zinc-100';
+                'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--fg)]';
             } else {
               style =
-                'border-stone-200/60 dark:border-zinc-800/60 bg-transparent text-stone-400 dark:text-zinc-500';
+                'border-[var(--border)] bg-transparent text-[var(--fg-subtle)] opacity-75';
             }
           }
 
@@ -86,21 +106,23 @@ export function McqCard({
             <motion.button
               key={opt.label}
               type="button"
-              whileTap={revealAll ? undefined : { scale: 0.985 }}
+              whileTap={revealAll ? undefined : { scale: 0.99 }}
               onClick={() => !revealAll && onPick(idx)}
-              className={`flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs sm:text-sm transition-colors ${style}`}
+              className={`min-h-[44px] flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition-colors ${style}`}
             >
               <span className="flex items-baseline gap-2.5 min-w-0">
-                <span className="font-mono text-xs font-semibold shrink-0 opacity-75">
-                  {opt.label}
+                <span className="font-mono text-xs font-semibold shrink-0 opacity-80">
+                  {opt.label}.
                 </span>
-                <span className="break-words">{opt.text}</span>
+                <span className="break-words min-w-0">
+                  <InlineFormattedText text={opt.text} />
+                </span>
               </span>
               {showAnswer && isCorrect && (
-                <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <Check className="w-4 h-4 text-[var(--success)] shrink-0" />
               )}
               {showAnswer && hasVerifiedAnswer && isPicked && !isCorrect && (
-                <X className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                <X className="w-4 h-4 text-[var(--danger)] shrink-0" />
               )}
             </motion.button>
           );
@@ -111,20 +133,32 @@ export function McqCard({
         <motion.div
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.18 }}
-          className="mt-3 rounded-lg border border-stone-200/90 dark:border-zinc-800 bg-[#FAF8F4] dark:bg-zinc-950/50 px-3.5 py-2.5 text-xs sm:text-[13.5px] leading-relaxed text-stone-700 dark:text-zinc-300"
+          transition={{ duration: 0.16 }}
+          className="mt-3 space-y-2"
         >
-          {correctOpt ? (
-            <>
-              <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                Answer ({correctOpt.label}):
-              </span>{' '}
-              {mcq.explanation || correctOpt.text}
-            </>
-          ) : (
-            <span className="text-stone-500 dark:text-zinc-400">
-              {mcq.explanation || 'Answer key not provided for this synced question yet.'}
-            </span>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] px-3.5 py-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">
+            {correctOpt ? (
+              <>
+                <span className="font-semibold text-[var(--success)]">
+                  Answer ({correctOpt.label}):
+                </span>{' '}
+                <InlineFormattedText text={mcq.explanation || correctOpt.text} />
+              </>
+            ) : (
+              <span className="text-[var(--fg-muted)]">
+                {mcq.explanation || 'Answer key not provided for this synced question yet.'}
+              </span>
+            )}
+          </div>
+
+          {mcq.memoryTip && (
+            <div className="flex items-start gap-2 rounded-xl border border-[var(--trick-border)] bg-[var(--trick-bg)] px-3.5 py-2 text-xs leading-relaxed text-[var(--fg)]">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--trick-accent)] shrink-0 mt-0.5" />
+              <div className="min-w-0">
+                <span className="font-semibold text-[var(--trick-accent)]">Recall Tip:</span>{' '}
+                <InlineFormattedText text={mcq.memoryTip} />
+              </div>
+            </div>
           )}
         </motion.div>
       )}

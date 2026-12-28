@@ -1,15 +1,47 @@
-import { ChevronDown, ChevronRight, RotateCcw } from 'lucide-react';
+import { BookOpen, Brain, ChevronDown, ChevronRight, Columns2, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { SamplePaper } from '../types/exam';
 import { MarkdownContent } from './MarkdownContent';
 import { McqCard } from './McqCard';
+import { AnswerWithStudyGuide, type AnswerViewMode } from './StudyGuidePanel';
 
-export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
-  const [activeId, setActiveId] = useState(papers[0]?.id ?? '');
+export function SamplePaperSection({
+  papers,
+  focusQuestionId,
+}: {
+  papers: SamplePaper[];
+  focusQuestionId?: string | null;
+}) {
+  const initialPaperId = (() => {
+    if (focusQuestionId) {
+      for (const p of papers) {
+        const hit = p.sections.some(
+          (s) =>
+            s.questions?.some((q) => q.id === focusQuestionId) ||
+            s.mcqs?.some((m) => m.id === focusQuestionId)
+        );
+        if (hit) return p.id;
+      }
+    }
+    return papers[0]?.id ?? '';
+  })();
+
+  const [activeId, setActiveId] = useState(initialPaperId);
   const [showAllAnswers, setShowAllAnswers] = useState(false);
-  const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({});
+  const [defaultViewMode, setDefaultViewMode] = useState<AnswerViewMode>('answer');
+  const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>(() =>
+    focusQuestionId ? { [focusQuestionId]: true } : {}
+  );
   const [mcqPicks, setMcqPicks] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    if (!focusQuestionId) return;
+    const el =
+      document.getElementById(focusQuestionId) ??
+      document.querySelector(`[data-mcq-id="${CSS.escape(focusQuestionId)}"]`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [focusQuestionId]);
 
   const paper = papers.find((p) => p.id === activeId) ?? papers[0];
   if (!paper) return null;
@@ -25,8 +57,8 @@ export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
               onClick={() => setActiveId(p.id)}
               className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors ${
                 p.id === paper.id
-                  ? 'bg-stone-900 text-white border-stone-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-                  : 'bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border-stone-200 dark:border-zinc-800 hover:bg-stone-50 dark:hover:bg-zinc-800'
+                  ? 'bg-[var(--accent)] text-[var(--accent-fg)] border-[var(--accent)]'
+                  : 'bg-[var(--bg-elevated)] text-[var(--fg-secondary)] border-[var(--border)] hover:border-[var(--border-strong)]'
               }`}
             >
               {p.title}
@@ -34,23 +66,67 @@ export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Default answer view"
+            className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => setDefaultViewMode('answer')}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
+                defaultViewMode === 'answer'
+                  ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+              }`}
+            >
+              <BookOpen className="w-3 h-3" />
+              <span>Exam</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDefaultViewMode('guide')}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
+                defaultViewMode === 'guide'
+                  ? 'bg-[var(--concept-accent)] text-white'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+              }`}
+            >
+              <Brain className="w-3 h-3" />
+              <span>Concept</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDefaultViewMode('both')}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
+                defaultViewMode === 'both'
+                  ? 'bg-[var(--fg)] text-[var(--bg)]'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+              }`}
+            >
+              <Columns2 className="w-3 h-3" />
+              <span>Both</span>
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => setShowAllAnswers((v) => !v)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
               showAllAnswers
-                ? 'bg-stone-900 text-white border-stone-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-                : 'bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border-stone-200 dark:border-zinc-800 hover:bg-stone-50 dark:hover:bg-zinc-800'
+                ? 'bg-[var(--fg)] text-[var(--bg)] border-[var(--fg)]'
+                : 'bg-[var(--bg-elevated)] text-[var(--fg-secondary)] border-[var(--border)] hover:border-[var(--border-strong)]'
             }`}
           >
             {showAllAnswers ? 'Hide All Solutions' : 'Show All Solutions'}
           </button>
+
           {Object.keys(mcqPicks).length > 0 && (
             <button
               type="button"
               onClick={() => setMcqPicks({})}
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300"
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -59,25 +135,23 @@ export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl p-4 sm:p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-stone-100 dark:border-zinc-800">
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-5 shadow-[var(--shadow-card)]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border)]">
           <div>
-            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-stone-900 dark:text-zinc-100">
+            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[var(--fg)]">
               {paper.title}
             </h3>
             {paper.subtitle && (
-              <p className="text-xs sm:text-sm text-stone-500 dark:text-zinc-400 mt-0.5">
-                {paper.subtitle}
-              </p>
+              <p className="text-xs sm:text-sm text-[var(--fg-muted)] mt-0.5">{paper.subtitle}</p>
             )}
           </div>
-          <span className="font-mono text-xs font-medium text-stone-500 dark:text-zinc-400">
+          <span className="font-mono text-xs font-semibold text-[var(--accent)]">
             {paper.totalMarks} Marks
           </span>
         </div>
 
         {paper.instructions.length > 0 && (
-          <ul className="mt-3 space-y-1 text-xs sm:text-[13px] text-stone-600 dark:text-zinc-400 list-disc pl-5">
+          <ul className="mt-3 space-y-1 text-xs sm:text-[13px] text-[var(--fg-muted)] list-disc pl-5">
             {paper.instructions.map((inst, idx) => (
               <li key={idx}>{inst}</li>
             ))}
@@ -88,22 +162,21 @@ export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
       {paper.sections.map((sec, sIdx) => (
         <div
           key={sIdx}
-          className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl overflow-hidden"
+          className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-card)] overflow-hidden"
         >
-          <div className="px-4 py-3 sm:px-5 border-b border-stone-100 dark:border-zinc-800 bg-[#FAF8F4] dark:bg-zinc-950/40">
-            <h4 className="text-sm font-semibold text-stone-900 dark:text-zinc-100">
-              {sec.title}
-            </h4>
+          <div className="px-4 py-3 sm:px-5 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
+            <h4 className="text-sm font-semibold text-[var(--fg)]">{sec.title}</h4>
           </div>
 
           {sec.mcqs && (
-            <div className="divide-y divide-stone-100 dark:divide-zinc-800">
+            <div className="divide-y divide-[var(--border)]">
               {sec.mcqs.map((m) => (
                 <McqCard
                   key={m.id}
                   mcq={m}
                   picked={mcqPicks[m.id]}
                   revealAll={showAllAnswers}
+                  highlighted={focusQuestionId === m.id}
                   onPick={(idx) => setMcqPicks((prev) => ({ ...prev, [m.id]: idx }))}
                 />
               ))}
@@ -111,37 +184,43 @@ export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
           )}
 
           {sec.questions && (
-            <div className="divide-y divide-stone-100 dark:divide-zinc-800">
+            <div className="divide-y divide-[var(--border)]">
               {sec.questions.map((q) => {
                 const isOpen = showAllAnswers || !!openAnswers[q.id];
+                const isFocused = focusQuestionId === q.id;
                 return (
-                  <div key={q.id}>
+                  <div
+                    key={q.id}
+                    id={q.id}
+                    className={isFocused ? 'bg-[var(--accent-soft)]/50' : ''}
+                  >
                     <button
                       type="button"
                       onClick={() =>
                         setOpenAnswers((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
                       }
-                      className="w-full flex items-start justify-between gap-3 p-4 sm:p-5 text-left hover:bg-[#FAF8F4]/60 dark:hover:bg-zinc-950/30 transition-colors"
+                      aria-expanded={isOpen}
+                      className="w-full flex items-start justify-between gap-3 p-4 sm:p-5 text-left hover:bg-[var(--bg-inset)] transition-colors"
                     >
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="font-mono text-xs font-semibold text-stone-700 dark:text-zinc-200">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <span className="font-mono text-xs font-semibold text-[var(--accent)]">
                             {q.label}
                           </span>
                           {q.isOrOption && (
-                            <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400">
-                              (OR Choice)
+                            <span className="rounded-md bg-[var(--trick-bg)] border border-[var(--trick-border)] px-1.5 py-0.5 text-[10px] font-mono font-semibold text-[var(--trick-accent)]">
+                              OR Choice
                             </span>
                           )}
-                          <span className="ml-auto font-mono text-[11px] text-stone-500 dark:text-zinc-400">
+                          <span className="ml-auto font-mono text-[11px] text-[var(--fg-muted)]">
                             {q.marks}M
                           </span>
                         </div>
-                        <div className="text-sm font-medium text-stone-900 dark:text-zinc-100">
+                        <div className="text-sm font-medium text-[var(--fg)]">
                           <MarkdownContent content={q.question} />
                         </div>
                       </div>
-                      <span className="mt-1 text-stone-400 dark:text-zinc-500 shrink-0">
+                      <span className="mt-1 text-[var(--fg-subtle)] shrink-0">
                         {isOpen ? (
                           <ChevronDown className="w-4 h-4" />
                         ) : (
@@ -156,11 +235,16 @@ export function SamplePaperSection({ papers }: { papers: SamplePaper[] }) {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: 'easeOut' }}
+                          transition={{ duration: 0.18, ease: 'easeOut' }}
                           className="overflow-hidden"
                         >
-                          <div className="border-t border-stone-100 dark:border-zinc-800 bg-[#FAF8F4] dark:bg-zinc-950/50 px-4 py-4 sm:px-6">
-                            <MarkdownContent content={q.answer} />
+                          <div className="border-t border-[var(--border)] bg-[var(--bg-inset)] px-4 py-4 sm:px-6">
+                            <AnswerWithStudyGuide
+                              answer={q.answer}
+                              marks={q.marks}
+                              studyGuide={q.studyGuide}
+                              defaultMode={defaultViewMode}
+                            />
                           </div>
                         </motion.div>
                       )}

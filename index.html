@@ -1,23 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0A0A0C" />
+    <meta name="theme-color" content="#0B0B0E" />
     <meta
       name="description"
-      content="Semester 3 End-Sem Exam Prep covering DLD, DMS, Next.js 16, DSA, Quantitative Aptitude, and React Native."
+      content="Semester 3 End-Sem Exam Prep — verified exam answers, separate concept & memory guides, MCQs, and sample papers for DLD, DMS, Next.js 16, DSA, Aptitude, and React Native."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Sem 3 Finals — Exam Prep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('exam_theme');
+          var valid = ['paper', 'dark', 'sepia', 'midnight'];
+          var theme = valid.indexOf(saved) !== -1 ? saved : null;
+          if (!theme) {
+            var legacyDark = localStorage.getItem('exam_dark_mode');
+            if (legacyDark === 'false') theme = 'paper';
+            else if (legacyDark === 'true') theme = 'dark';
+            else theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'dark';
+          }
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          root.classList.toggle('dark', theme === 'dark' || theme === 'midnight');
+          var colors = { paper: '#FAF7F2', dark: '#0B0B0E', sepia: '#F3EBDC', midnight: '#0B1120' };
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', colors[theme] || '#0B0B0E');
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#FAF8F4] text-[#141413] dark:bg-[#09090B] dark:text-zinc-100 antialiased selection:bg-orange-500/30 selection:text-orange-100">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

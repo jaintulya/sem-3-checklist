@@ -31,8 +31,8 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
               onClick={() => setActiveSetId(s.id)}
               className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors ${
                 s.id === currentSet.id
-                  ? 'bg-stone-900 text-white border-stone-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-                  : 'bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border-stone-200 dark:border-zinc-800 hover:bg-stone-50 dark:hover:bg-zinc-800'
+                  ? 'bg-[var(--accent)] text-[var(--accent-fg)] border-[var(--accent)]'
+                  : 'bg-[var(--bg-elevated)] text-[var(--fg-secondary)] border-[var(--border)] hover:border-[var(--border-strong)]'
               }`}
             >
               {s.title}
@@ -42,18 +42,18 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
 
         <div className="flex flex-wrap items-center gap-2">
           {!studyMode && answered > 0 && (
-            <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400 tabular-nums mr-1">
+            <span className="text-xs font-semibold text-[var(--success)] tabular-nums mr-1">
               Score {correct}/{answered}
             </span>
           )}
-          <div className="inline-flex rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0.5">
+          <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5">
             <button
               type="button"
               onClick={() => setStudyMode(false)}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                 !studyMode
-                  ? 'bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                  : 'text-stone-600 dark:text-zinc-400'
+                  ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
               }`}
             >
               Quiz Mode
@@ -63,8 +63,8 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
               onClick={() => setStudyMode(true)}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                 studyMode
-                  ? 'bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                  : 'text-stone-600 dark:text-zinc-400'
+                  ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
               }`}
             >
               Show Solutions
@@ -74,7 +74,7 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
             <button
               type="button"
               onClick={() => setPicks({})}
-              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300"
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -83,46 +83,44 @@ export function AptitudeSection({ sets }: { sets: AptitudeSet[] }) {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl px-4 py-3.5 sm:px-5">
-        <h3 className="text-sm sm:text-base font-semibold text-stone-900 dark:text-zinc-100">
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5 shadow-[var(--shadow-card)]">
+        <h3 className="text-sm sm:text-base font-semibold text-[var(--fg)]">
           {currentSet.title}
         </h3>
-        <p className="text-xs sm:text-sm text-stone-500 dark:text-zinc-400 mt-0.5">
-          {currentSet.subtitle} · 60 Questions
+        <p className="text-xs sm:text-sm text-[var(--fg-muted)] mt-0.5">
+          {currentSet.subtitle} · {allQuestions.length} Questions
         </p>
       </div>
 
       {currentSet.sections.map((sec) => (
         <div
           key={sec.id}
-          className="rounded-2xl border border-stone-200 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl overflow-hidden"
+          className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-card)] overflow-hidden"
         >
-          <div className="px-4 py-3 sm:px-5 border-b border-stone-100 dark:border-zinc-800 bg-[#FAF8F4] dark:bg-zinc-950/40">
-            <h4 className="text-sm font-semibold text-stone-900 dark:text-zinc-100">
-              {sec.title}
-            </h4>
+          <div className="px-4 py-3 sm:px-5 border-b border-[var(--border)] bg-[var(--bg-subtle)]">
+            <h4 className="text-sm font-semibold text-[var(--fg)]">{sec.title}</h4>
           </div>
 
           {(sec.image || sec.tableMarkdown) && (
-            <div className="p-4 sm:p-5 border-b border-stone-100 dark:border-zinc-800 space-y-3">
+            <div className="p-4 sm:p-5 border-b border-[var(--border)] space-y-3 bg-[var(--bg-inset)]">
               {sec.image && (
-                <div className="rounded-lg border border-stone-200 dark:border-zinc-700 bg-white p-2 inline-block max-w-full">
+                <div className="rounded-xl border border-[var(--border)] bg-white p-2 inline-block max-w-full">
                   <img
                     src={sec.image}
                     alt={sec.imageCaption || sec.title}
-                    className="max-h-80 w-auto object-contain"
+                    className="max-h-80 w-auto max-w-full object-contain"
                   />
                 </div>
               )}
               {sec.tableMarkdown && (
-                <div className="max-w-lg">
+                <div className="max-w-xl">
                   <MarkdownContent content={sec.tableMarkdown} />
                 </div>
               )}
             </div>
           )}
 
-          <div className="divide-y divide-stone-100 dark:divide-zinc-800">
+          <div className="divide-y divide-[var(--border)]">
             {sec.questions.map((m) => (
               <McqCard
                 key={m.id}

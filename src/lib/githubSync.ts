@@ -16,7 +16,8 @@ const REPO_NAME = 'CGxSU_Semester_1';
 const COMMITS_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/commits?path=Semester_3&per_page=1`;
 const RAW_ROOT = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}`;
 
-const STORAGE_KEY = 'sem3_github_sync_v1';
+const STORAGE_KEY = 'sem3_github_sync_v2';
+const DATASET_VERSION = '2026-12-28-verified-v2';
 const CHECK_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes between automatic checks
 
 const BUNDLED_DSA_IMAGES = new Set([
@@ -57,6 +58,7 @@ const PENDING_THEORY_ANSWER =
   '> **New question synced from GitHub.** No answer is included in the repository file yet.';
 
 export interface SyncCache {
+  datasetVersion?: string;
   commitSha: string;
   lastCheckedAt: number;
   syncedAt: number;
@@ -178,14 +180,16 @@ function syncDld(
       }
       if (opts.length === 4) {
         const prev = baseMcqMap.get(norm(qtext));
+        const verifiedIdx = matchCorrectIndexFromExisting(opts, prev) ?? cidx;
         mcqs.push({
           id: `dld-mcq-${num}`,
           number: num,
-          topic: curTopic,
-          question: qtext,
+          topic: prev?.topic || curTopic,
+          question: prev?.question || qtext,
           options: opts,
-          correctIndex: cidx,
-          explanation: prev?.explanation || `Correct option: ${opts[cidx]?.label}) ${opts[cidx]?.text}`,
+          correctIndex: verifiedIdx,
+          explanation: prev?.explanation || `Correct option: ${opts[verifiedIdx]?.label}) ${opts[verifiedIdx]?.text}`,
+          memoryTip: prev?.memoryTip,
         });
       }
       i = j;
@@ -230,6 +234,7 @@ function syncDld(
             topic: (prev && 'topic' in prev ? prev.topic : undefined) ?? 'DLD Core',
             question: qtext,
             answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+            studyGuide: prev?.studyGuide,
           });
         } else {
           const prev = base6Map.get(norm(qtext)) ?? spLookup.qMap.get(norm(qtext));
@@ -240,6 +245,7 @@ function syncDld(
             topic: (prev && 'topic' in prev ? prev.topic : undefined) ?? 'DLD Core',
             question: qtext,
             answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+            studyGuide: prev?.studyGuide,
           });
         }
         qi = j;
@@ -292,6 +298,7 @@ function syncDld(
           options: opts,
           correctIndex: cidx,
           explanation: cidx !== undefined ? prev?.explanation : undefined,
+          memoryTip: cidx !== undefined ? prev?.memoryTip : undefined,
         });
         idx = j;
         continue;
@@ -332,6 +339,7 @@ function syncDld(
           marks,
           question: qtext,
           answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+          studyGuide: prev?.studyGuide,
           isOrOption: isOrNext,
         });
         isOrNext = false;
@@ -393,14 +401,16 @@ function syncDbms(mcqMd: string, qbMd: string, base: SubjectData): SubjectData {
       if (opts.length === 4) {
         const cidx = ansMap.get(num) ?? 0;
         const prev = baseMcqMap.get(norm(q));
+        const verifiedIdx = matchCorrectIndexFromExisting(opts, prev) ?? cidx;
         mcqs.push({
           id: `dbms-mcq-${num}`,
           number: num,
-          topic: 'DBMS & Microservices',
-          question: q,
+          topic: prev?.topic || 'DBMS & Microservices',
+          question: prev?.question || q,
           options: opts,
-          correctIndex: cidx,
-          explanation: prev?.explanation || `Correct option: ${opts[cidx]?.label}) ${opts[cidx]?.text}`,
+          correctIndex: verifiedIdx,
+          explanation: prev?.explanation || `Correct option: ${opts[verifiedIdx]?.label}) ${opts[verifiedIdx]?.text}`,
+          memoryTip: prev?.memoryTip,
         });
       }
       i = j;
@@ -439,9 +449,10 @@ function syncDbms(mcqMd: string, qbMd: string, base: SubjectData): SubjectData {
             id: `dbms-3m-${num}`,
             number: num,
             marks: 3,
-            topic: 'DBMS Theory',
+            topic: prev?.topic ?? 'DBMS Theory',
             question: qtext,
             answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+            studyGuide: prev?.studyGuide,
           });
         } else {
           const prev = base6Map.get(norm(qtext));
@@ -449,9 +460,10 @@ function syncDbms(mcqMd: string, qbMd: string, base: SubjectData): SubjectData {
             id: `dbms-6m-${num}`,
             number: num,
             marks: 6,
-            topic: 'DBMS Theory & SQL',
+            topic: prev?.topic ?? 'DBMS Theory & SQL',
             question: qtext,
             answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+            studyGuide: prev?.studyGuide,
           });
         }
         qi = j;
@@ -516,14 +528,16 @@ function syncNextjs(
       if (opts.length === 4) {
         const qtext = qLines.join('\n').trim();
         const prev = baseMcqMap.get(norm(qtext));
+        const verifiedIdx = matchCorrectIndexFromExisting(opts, prev) ?? cidx;
         mcqs.push({
           id: `njs-mcq-${num}`,
           number: num,
-          topic: curTopic,
-          question: qtext,
+          topic: prev?.topic || curTopic,
+          question: prev?.question || qtext,
           options: opts,
-          correctIndex: cidx,
-          explanation: prev?.explanation || (ansTail ? `Correct answer: (${opts[cidx]?.label}) ${ansTail}` : opts[cidx]?.text),
+          correctIndex: verifiedIdx,
+          explanation: prev?.explanation || (ansTail ? `Correct answer: (${opts[verifiedIdx]?.label}) ${ansTail}` : opts[verifiedIdx]?.text),
+          memoryTip: prev?.memoryTip,
         });
       }
       i = j;
@@ -548,9 +562,10 @@ function syncNextjs(
           id: `njs-3m-${threeMarks.length + 1}`,
           number: threeMarks.length + 1,
           marks: 3,
-          topic,
+          topic: prev?.topic ?? topic,
           question: qtext,
           answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+          studyGuide: prev?.studyGuide,
         });
       } else {
         const prev = base6Map.get(norm(qtext));
@@ -558,9 +573,10 @@ function syncNextjs(
           id: `njs-6m-${sixMarks.length + 1}`,
           number: sixMarks.length + 1,
           marks: 6,
-          topic,
+          topic: prev?.topic ?? topic,
           question: qtext,
           answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+          studyGuide: prev?.studyGuide,
         });
       }
     }
@@ -583,6 +599,8 @@ function syncNextjs(
 // ---------- DSA Parser ----------
 function syncDsa(pqMd: string, base: SubjectData, rawCommitBase: string): SubjectData {
   const baseMcqMap = buildMcqLookup(base.mcqs);
+  const base3Map = buildTheoryLookup(base.threeMarks);
+  const base6Map = buildTheoryLookup(base.sixMarks);
   // Rewrite image links: bundled local PNG if we have it, else raw GitHub URL
   const fixedMd = pqMd.replace(/!\[([^\]]*)\]\(images\/([^)]+)\)/g, (_all, alt, fname) => {
     if (BUNDLED_DSA_IMAGES.has(fname)) {
@@ -630,22 +648,26 @@ function syncDsa(pqMd: string, base: SubjectData, rawCommitBase: string): Subjec
         ans = ans.replace(/^\*\*Answer:\*\*\s*/, '').trim();
         ans = ans.replace(/\n+---\s*$/, '').trim();
         if (marks === 3) {
+          const prev = base3Map.get(norm(qtext));
           threeMarks.push({
             id: `dsa-3m-${threeMarks.length + 1}`,
             number: threeMarks.length + 1,
             marks: 3,
-            topic: curUnit,
+            topic: prev?.topic ?? curUnit,
             question: qtext,
-            answer: ans,
+            answer: prev?.answer ?? ans,
+            studyGuide: prev?.studyGuide,
           });
         } else {
+          const prev = base6Map.get(norm(qtext));
           sixMarks.push({
             id: `dsa-6m-${sixMarks.length + 1}`,
             number: sixMarks.length + 1,
             marks: 6,
-            topic: curUnit,
+            topic: prev?.topic ?? curUnit,
             question: qtext,
-            answer: ans,
+            answer: prev?.answer ?? ans,
+            studyGuide: prev?.studyGuide,
           });
         }
         i = j;
@@ -673,14 +695,16 @@ function syncDsa(pqMd: string, base: SubjectData, rawCommitBase: string): Subjec
         }
         if (opts.length === 4) {
           const prev = baseMcqMap.get(norm(qtext));
+          const verifiedIdx = matchCorrectIndexFromExisting(opts, prev) ?? cidx;
           mcqs.push({
             id: `dsa-mcq-${num}`,
             number: num,
-            topic: 'DSA All Units',
-            question: qtext,
+            topic: prev?.topic || 'DSA All Units',
+            question: prev?.question || qtext,
             options: opts,
-            correctIndex: cidx,
-            explanation: prev?.explanation || `Correct option: (${opts[cidx]?.label}) ${opts[cidx]?.text}`,
+            correctIndex: verifiedIdx,
+            explanation: prev?.explanation || `Correct option: (${opts[verifiedIdx]?.label}) ${opts[verifiedIdx]?.text}`,
+            memoryTip: prev?.memoryTip,
           });
         }
         i = j;
@@ -708,9 +732,11 @@ function syncAptitude(
   rawCommitBase: string
 ): SubjectData {
   const baseMcqMap = buildMcqLookup(base.mcqs);
+  const baseSetMcqMap = new Map<string, McqItem>();
   for (const st of base.aptitudeSets ?? []) {
     for (const sec of st.sections) {
       for (const m of sec.questions) {
+        baseSetMcqMap.set(`${st.id}:${norm(m.question)}`, m);
         if (!baseMcqMap.has(norm(m.question))) baseMcqMap.set(norm(m.question), m);
       }
     }
@@ -769,10 +795,14 @@ function syncAptitude(
               else if (/^\*\*\d+\./.test(ol) || ol.startsWith('## ')) break;
               j++;
             }
-            const prev = baseMcqMap.get(norm(qtext));
-            const cidx = ansMap.has(qnum)
-              ? ansMap.get(qnum)!
-              : matchCorrectIndexFromExisting(opts, prev);
+            const prev = baseSetMcqMap.get(`${sid}:${norm(qtext)}`) ?? baseMcqMap.get(norm(qtext));
+            const verifiedFromBase = matchCorrectIndexFromExisting(opts, prev);
+            const cidx =
+              verifiedFromBase !== undefined
+                ? verifiedFromBase
+                : ansMap.has(qnum)
+                  ? ansMap.get(qnum)!
+                  : undefined;
             cur.questions.push({
               id: `apt-${sid}-q${qnum}`,
               number: qnum,
@@ -784,6 +814,7 @@ function syncAptitude(
                 cidx !== undefined
                   ? prev?.explanation || `Correct option: ${opts[cidx]?.label}. ${opts[cidx]?.text}`
                   : undefined,
+              memoryTip: prev?.memoryTip,
               image: cur.image,
               imageCaption: cur.imageCaption,
             });
@@ -813,7 +844,7 @@ function syncAptitude(
   for (const st of sets) {
     for (const sec of st.sections) {
       for (const q of sec.questions) {
-        const k = norm(q.question);
+        const k = `${q.image ?? ''}::${norm(q.question)}`;
         if (seen.has(k)) continue;
         seen.add(k);
         uniqueMcqs.push({
@@ -878,11 +909,12 @@ function syncReactNative(
         mcqs.push({
           id: `rn-mcq-${mcqs.length + 1}`,
           number: mcqs.length + 1,
-          topic: 'React Native & Expo',
+          topic: prev?.topic || 'React Native & Expo',
           question: qtext,
           options: opts,
           correctIndex: cidx,
           explanation: cidx !== undefined ? prev?.explanation : undefined,
+          memoryTip: cidx !== undefined ? prev?.memoryTip : undefined,
         });
       }
       i = j;
@@ -927,9 +959,10 @@ function syncReactNative(
             id: `rn-3m-${threeMarks.length + 1}`,
             number: threeMarks.length + 1,
             marks: 3,
-            topic: 'React Native Theory & Code',
+            topic: prev?.topic ?? 'React Native Theory & Code',
             question: qtext,
             answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+            studyGuide: prev?.studyGuide,
           });
         } else {
           const prev = base6Map.get(norm(qtext));
@@ -937,9 +970,10 @@ function syncReactNative(
             id: `rn-6m-${sixMarks.length + 1}`,
             number: sixMarks.length + 1,
             marks: 6,
-            topic: 'React Native Apps & APIs',
+            topic: prev?.topic ?? 'React Native Apps & APIs',
             question: qtext,
             answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+            studyGuide: prev?.studyGuide,
           });
         }
         qi = j;
@@ -978,6 +1012,7 @@ function syncReactNative(
           options: opts,
           correctIndex: cidx,
           explanation: cidx !== undefined ? prev?.explanation : undefined,
+          memoryTip: cidx !== undefined ? prev?.memoryTip : undefined,
         });
         idx = j;
         continue;
@@ -1031,6 +1066,7 @@ function syncReactNative(
           marks,
           question: fullQ,
           answer: prev?.answer ?? PENDING_THEORY_ANSWER,
+          studyGuide: prev?.studyGuide,
           isOrOption: isOrNext,
         });
         idx = j;
@@ -1068,7 +1104,10 @@ function syncReactNative(
 export function loadCachedSync(): SyncCache | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as SyncCache) : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SyncCache;
+    if (parsed.datasetVersion !== DATASET_VERSION) return null;
+    return parsed;
   } catch {
     return null;
   }
@@ -1168,6 +1207,7 @@ export async function syncWithGitHub(force = false): Promise<{
     };
 
     const nextCache: SyncCache = {
+      datasetVersion: DATASET_VERSION,
       commitSha: latestSha,
       lastCheckedAt: now,
       syncedAt: now,

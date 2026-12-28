@@ -6,6 +6,17 @@ export type SubjectId =
   | 'aptitude'
   | 'react-native';
 
+export type ThemeId = 'paper' | 'dark' | 'sepia' | 'midnight';
+
+export interface StudyGuide {
+  /** Intuitive plain-English explanation of the underlying concept (strictly separate from the exam answer) */
+  concept: string;
+  /** Short mnemonic, formula anchor, or recall cue for rapid pre-exam memorization */
+  memoryTrick: string;
+  /** Related exam variations / follow-up questions a professor can ask, each with a concise angle */
+  relatedQuestions: string[];
+}
+
 export interface McqItem {
   id: string;
   number: number;
@@ -14,6 +25,7 @@ export interface McqItem {
   options: { label: string; text: string }[];
   correctIndex?: number; // 0-based index into options; undefined if unverified
   explanation?: string;
+  memoryTip?: string;
   image?: string;
   imageCaption?: string;
 }
@@ -24,7 +36,10 @@ export interface TheoryQuestion {
   marks: 3 | 6;
   topic: string;
   question: string;
-  answer: string; // Markdown (with headings, bullets, ASCII/SVG diagrams, tables, code)
+  /** Pure mark-calibrated exam answer (no conversational explanation mixed inside) */
+  answer: string;
+  /** Separate conceptual explanation, memory trick, and related exam variations */
+  studyGuide?: StudyGuide;
 }
 
 export interface SamplePaperSubQuestion {
@@ -32,7 +47,10 @@ export interface SamplePaperSubQuestion {
   label: string; // e.g., "Q.2 (a)" or "Q.3 (c) [OR]"
   marks: number;
   question: string;
+  /** Pure mark-calibrated exam answer */
   answer: string;
+  /** Separate conceptual explanation, memory trick, and related exam variations */
+  studyGuide?: StudyGuide;
   isOrOption?: boolean;
 }
 

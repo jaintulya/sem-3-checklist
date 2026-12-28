@@ -27,7 +27,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Net change = x + y + xy/100 = +20 − 20 + (20×−20)/100 = −4% (4% decrease)."
+      "explanation": "Apply the successive percentage formula x + y + (xy)/100 with x = +20 and y = −20: 20 − 20 + (20 × −20)/100 = −4%, which is a 4% decrease.",
+      "memoryTip": "Equal +r% then −r% ALWAYS gives a net decrease of (r²/100)% — never \"no change\" (here 20²/100 = 4% decrease)."
     },
     {
       "id": "apt-u-2",
@@ -53,7 +54,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Total parts = 7 + 5 = 12. Girls = 48 × (5/12) = 20."
+      "explanation": "Total ratio parts = 7 + 5 = 12, so 1 part = 48 / 12 = 4 students. Girls = 5 parts = 5 × 4 = 20.",
+      "memoryTip": "Divide total by sum of ratio parts to get 1 unit, then multiply by the target part: Target = Total × (part / sum)."
     },
     {
       "id": "apt-u-3",
@@ -79,7 +81,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Cost of 1 notebook = 450 / 15 = ₹30. Cost of 8 = 8 × 30 = ₹240."
+      "explanation": "Unit price = ₹450 / 15 = ₹30 per notebook. Therefore, 8 notebooks cost 8 × ₹30 = ₹240.",
+      "memoryTip": "Unitary method: Cost of n items = (Total cost / given qty) × n; always find the 1-unit price first."
     },
     {
       "id": "apt-u-4",
@@ -105,7 +108,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Sum of 6 numbers = 6 × 18 = 108. Remaining sum = 108 − 28 = 80. New average = 80 / 5 = 16."
+      "explanation": "Sum of 6 numbers = 6 × 18 = 108. After removing 28, remaining sum = 108 − 28 = 80, so new average = 80 / 5 = 16.",
+      "memoryTip": "Shortcut: Removed number is +10 above the old average (28 − 18), so the remaining 5 drop by 10/5 = 2 ⇒ 18 − 2 = 16."
     },
     {
       "id": "apt-u-5",
@@ -131,7 +135,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "A = P(1 + rt/100) ⇒ 1265 = P × 1.10 ⇒ P = 1265 / 1.10 = ₹1,150."
+      "explanation": "For simple interest, Amount A = P(1 + RT/100). Here 1,265 = P(1 + 5×2/100) = 1.10P ⇒ P = 1,265 / 1.10 = ₹1,150.",
+      "memoryTip": "SI amount is always (100 + R×T)% of Principal: here 110% = ₹1,265 ⇒ 10% = ₹115 ⇒ 100% = ₹1,150."
     },
     {
       "id": "apt-u-6",
@@ -157,7 +162,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Combined 1-day work = 1/15 + 1/10 = 5/30 = 1/6. Total time = 6 days."
+      "explanation": "Combined 1-day work = 1/15 + 1/10 = (2 + 3)/30 = 5/30 = 1/6 of the task. Thus together they finish in 6 days.",
+      "memoryTip": "Two workers together take ab / (a + b) days: (15 × 10) / (15 + 10) = 150 / 25 = 6 days."
     },
     {
       "id": "apt-u-7",
@@ -183,7 +189,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Speed = 180 / 12 = 15 m/s. In km/h = 15 × (18/5) = 54 km/h."
+      "explanation": "Crossing a pole covers the train’s own length: Speed = 180 m / 12 s = 15 m/s. Converting to km/h: 15 × (18/5) = 54 km/h.",
+      "memoryTip": "Memorize m/s ↔ km/h: multiply by 18/5 to get km/h, and by 5/18 to get m/s (5 m/s = 18 km/h, 15 m/s = 54 km/h)."
     },
     {
       "id": "apt-u-8",
@@ -209,7 +216,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Remaining fraction = 1 − 3/5 = 2/5. If (2/5) × Total = 24, Total = 24 × 5 / 2 = 60 km."
+      "explanation": "Remaining fraction after 3/5 by bus = 1 − 3/5 = 2/5, which equals 24 km. Total journey = 24 × (5/2) = 60 km.",
+      "memoryTip": "Invert the remaining fraction to get the whole: if a/b of total = D, then Total = D × (b/a)."
     },
     {
       "id": "apt-u-9",
@@ -235,7 +243,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "P(white) = 4 / (4 + 6) = 4/10 = 2/5."
+      "explanation": "Total counters = 4 white + 6 black = 10. Probability of picking white = Favourable / Total = 4/10 = 2/5.",
+      "memoryTip": "Basic probability: P(E) = Favourable outcomes / Total outcomes; always reduce the fraction to lowest terms."
     },
     {
       "id": "apt-u-10",
@@ -261,7 +270,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Pairs with sum 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6 out of 36 ⇒ 6/36 = 1/6."
+      "explanation": "Two dice give 6 × 6 = 36 equally likely pairs. Pairs summing to 7 are (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 pairs ⇒ P = 6/36 = 1/6.",
+      "memoryTip": "Two-dice sum counts peak at 7 (6 ways) and drop by 1 for each step away from 7: ways(S) = 6 − |S − 7|."
     },
     {
       "id": "apt-u-11",
@@ -287,7 +297,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Conclusion I restates the first premise; II is uncertain (no direct link between architects and musicians)."
+      "explanation": "Premise 1 directly guarantees Conclusion I (\"All architects are creative\"). Conclusion II does not follow because \"Some creative people are musicians\" allows musicians to lie completely outside the architects subset.",
+      "memoryTip": "In \"All A are B; Some B are C\", middle term B is undistributed — no definite link between A and C follows."
     },
     {
       "id": "apt-u-12",
@@ -313,7 +324,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Opening one hour later implies it will open tomorrow (I follows); II contradicts the statement."
+      "explanation": "Opening \"one hour later tomorrow\" presupposes that the canteen will indeed open tomorrow (Conclusion I follows). Conclusion II (\"permanently closed\") directly contradicts the statement.",
+      "memoryTip": "A valid conclusion must strictly follow from the given statement alone — immediately eliminate any option that contradicts it."
     },
     {
       "id": "apt-u-13",
@@ -339,7 +351,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "All laptops are electronic devices and none of those are edible ⇒ no laptop is edible (I follows)."
+      "explanation": "Since Laptops ⊂ Electronic devices and Electronic devices ∩ Edible = ∅, no laptop can be edible (Conclusion I follows). Conclusion II directly contradicts Conclusion I and fails.",
+      "memoryTip": "Syllogism rule: \"All A are B\" + \"No B is C\" ALWAYS yields \"No A is C\" (universal negative)."
     },
     {
       "id": "apt-u-14",
@@ -365,7 +378,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Some dancers are singers and all singers are performers ⇒ those dancers are performers (I follows)."
+      "explanation": "The dancers who are singers must also be performers (since all singers are performers), so Conclusion I follows. Conclusion II (\"All performers are singers\") fails because \"All A are B\" never implies \"All B are A\".",
+      "memoryTip": "Syllogism rule: \"Some A are B\" + \"All B are C\" ⇒ \"Some A are C\"; never reverse an \"All\" statement into its converse."
     },
     {
       "id": "apt-u-15",
@@ -391,7 +405,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Each letter shifts +1: T→U, R→S, A→B, I→J, N→O ⇒ USBJO."
+      "explanation": "Compare CLOUD → DMPVE: each letter shifts +1 (C→D, L→M, O→P, U→V, D→E). Applying +1 to TRAIN gives T→U, R→S, A→B, I→J, N→O ⇒ USBJO.",
+      "memoryTip": "Check the first and last letters first (T→U, N→O) to eliminate wrong options in 3 seconds, then verify the middle."
     },
     {
       "id": "apt-u-16",
@@ -417,7 +432,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Each letter shifts +1: M→N, A→B, R→S, K→L, E→F, T→U ⇒ NBSLFU."
+      "explanation": "Replacing each letter of MARKET with the next alphabet letter (+1): M→N, A→B, R→S, K→L, E→F, T→U ⇒ NBSLFU.",
+      "memoryTip": "For uniform +1 shifts, scan option diffs (e.g., 3rd letter R→S) to avoid reading every option letter-by-letter."
     },
     {
       "id": "apt-u-17",
@@ -443,7 +459,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "West + 90° clockwise = North; North + 180° anticlockwise = South."
+      "explanation": "Starting at West, turning 90° clockwise faces North; turning 180° anticlockwise from North faces South.",
+      "memoryTip": "Combine turns first: +90° CW − 180° ACW = −90° (one 90° anticlockwise turn from West → South)."
     },
     {
       "id": "apt-u-18",
@@ -469,7 +486,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "7 m north and 7 m south cancel out vertically; net distance = 9 m west."
+      "explanation": "Walking 7 m north and 7 m south cancels vertical displacement (7 − 7 = 0 m), leaving a net displacement of 9 m west from the start.",
+      "memoryTip": "Pair opposite axes directly: Net N–S = |N − S|, Net E–W = |E − W|; shortest distance = √(ΔN–S² + ΔE–W²)."
     },
     {
       "id": "apt-u-19",
@@ -495,7 +513,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Karan is the brother of Dev's mother Meera, so Karan is Dev's maternal uncle."
+      "explanation": "Meera is Dev’s mother and Karan is Meera’s brother. A mother’s brother is a maternal uncle, so Karan is Dev’s Uncle.",
+      "memoryTip": "Sketch a 2-level tree (↑ parent, ↔ sibling): Karan ↔ Meera ↓ Dev makes \"mother’s brother = Uncle\" instant."
     },
     {
       "id": "apt-u-20",
@@ -521,7 +540,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Only daughter of Nisha's mother = Nisha herself. Since the man's sister is Nisha, he is Nisha's brother."
+      "explanation": "Spoken by Nisha, \"the only daughter of my mother\" refers to Nisha herself. Since the man’s sister is Nisha, the man is Nisha’s Brother.",
+      "memoryTip": "In \"pointing to\" puzzles, decode backwards from \"my\": \"only daughter of my mother\" = speaker herself (if female)."
     },
     {
       "id": "apt-u-21",
@@ -547,7 +567,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Q's 7 parts = ₹630 ⇒ 1 part = ₹90. Total (4 + 7 = 11 parts) = 11 × 90 = ₹990."
+      "explanation": "In ratio P:Q = 4:7, Q’s 7 parts = ₹630 ⇒ 1 part = 630 / 7 = ₹90. Total sum = (4 + 7) = 11 parts = 11 × ₹90 = ₹990.",
+      "memoryTip": "Find 1-part value from the known share, then multiply by total parts: Total = Known × (Sum of parts / Known part)."
     },
     {
       "id": "apt-u-22",
@@ -573,7 +594,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "SP = 2400 × 0.90 × 0.95 = 2160 × 0.95 = ₹2,052."
+      "explanation": "After a 10% discount: ₹2,400 × 0.90 = ₹2,160. After a further 5% discount: ₹2,160 × 0.95 = ₹2,052.",
+      "memoryTip": "Never add successive discounts (10% + 5% ≠ 15%); multiply remaining fractions: SP = MP × (1 − d₁)(1 − d₂)."
     },
     {
       "id": "apt-u-23",
@@ -599,7 +621,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Side = 68 / 4 = 17 cm. Area = 17² = 289 cm²."
+      "explanation": "Perimeter of a square = 4 × side = 68 cm ⇒ side = 68 / 4 = 17 cm. Area = side² = 17² = 289 cm².",
+      "memoryTip": "Square shortcut: Area = (Perimeter / 4)²; memorizing squares up to 25² (17² = 289) saves precious exam seconds."
     },
     {
       "id": "apt-u-24",
@@ -625,7 +648,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Net rate = 1/8 − 1/24 = 2/24 = 1/12 tank/hr ⇒ 12 hours."
+      "explanation": "Filling rate = +1/8 tank/hr and leak rate = −1/24 tank/hr. Net rate = 1/8 − 1/24 = (3 − 1)/24 = 2/24 = 1/12 tank/hr ⇒ 12 hours.",
+      "memoryTip": "Inlet + leak net fill time = (a × b) / (b − a) = (8 × 24) / (24 − 8) = 192 / 16 = 12 hours."
     },
     {
       "id": "apt-u-25",
@@ -651,7 +675,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "40 min = 40/60 = 2/3 hr. Distance = 18 × (2/3) = 12 km."
+      "explanation": "Convert time to hours: 40 min = 40/60 = 2/3 hr. Distance = Speed × Time = 18 × (2/3) = 12 km.",
+      "memoryTip": "Always match speed and time units before multiplying: minutes ÷ 60 = hours (40 min = 2/3 hr, 45 min = 3/4 hr)."
     },
     {
       "id": "apt-u-26",
@@ -677,7 +702,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "From 9:20 a.m. to 12:20 p.m. is 3 h; 12:05 p.m. is 15 min earlier ⇒ 2 h 45 min."
+      "explanation": "From 9:20 a.m. to 11:20 a.m. is 2 hours; from 11:20 a.m. to 12:05 p.m. is 45 minutes. Total journey = 2 h 45 min.",
+      "memoryTip": "Jump to the same minute mark first (9:20 → 12:20 = 3 h), then adjust the difference (−15 min = 2 h 45 min)."
     },
     {
       "id": "apt-u-27",
@@ -703,7 +729,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Sum = 19 × 4 = 76. x = 76 − (14 + 18 + 21) = 76 − 53 = 23."
+      "explanation": "Mean of 4 values is 19 ⇒ Total sum = 4 × 19 = 76. Sum of known values = 14 + 18 + 21 = 53 ⇒ x = 76 − 53 = 23.",
+      "memoryTip": "Deviation trick: sum of deviations from mean 19 must be 0 ⇒ (−5) + (−1) + (+2) + (x − 19) = 0 ⇒ x = 19 + 4 = 23."
     },
     {
       "id": "apt-u-28",
@@ -729,7 +756,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "12 face cards (J, Q, K of 4 suits) out of 52 ⇒ 12/52 = 3/13."
+      "explanation": "A standard 52-card deck has 12 face cards (Jack, Queen, King across 4 suits). Probability = 12/52 = 3/13.",
+      "memoryTip": "Every suit has identical composition (3 face cards out of 13), so P(face card) = 3/13 without even multiplying by 4."
     },
     {
       "id": "apt-u-29",
@@ -755,7 +783,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Some writers are poets and no poet is careless ⇒ some writers are not careless (I follows)."
+      "explanation": "Those writers who are poets cannot be careless (since no poet is careless), so Conclusion I (\"Some writers are not careless\") follows. Conclusion II (\"All writers are poets\") overgeneralizes from \"some\" and does not follow.",
+      "memoryTip": "Syllogism rule: \"Some A are B\" + \"No B is C\" ⇒ \"Some A are not C\"; \"Some\" never implies \"All\"."
     },
     {
       "id": "apt-u-30",
@@ -781,7 +810,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Each letter shifts +2: B→D, I→K, R→T, D→F ⇒ DKTF."
+      "explanation": "Compare FISH → HKUJ: each letter shifts +2 (F→H, I→K, S→U, H→J). Applying +2 to BIRD gives B→D, I→K, R→T, D→F ⇒ DKTF.",
+      "memoryTip": "Use EJOTY (5-10-15-20-25) letter positions to spot shifts fast: F(6)→H(8) means +2, so D(4)→F(6) confirms DKTF."
     },
     {
       "id": "apt-u-31",
@@ -807,7 +837,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "A is father of B and D (siblings), and C is A's wife ⇒ C is D's mother."
+      "explanation": "A is the father of B, and D is B’s brother, so A is D’s father as well. Since C is A’s wife, C is D’s Mother.",
+      "memoryTip": "Siblings share the same parents: once A is father of B and B ↔ D, A’s wife C is automatically mother of both."
     },
     {
       "id": "apt-u-32",
@@ -833,7 +864,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Shortest distance = √(4² + 3²) = √25 = 5 km."
+      "explanation": "Moving 4 km east and 3 km north forms a right-angled triangle. Shortest distance = √(4² + 3²) = √(16 + 9) = √25 = 5 km.",
+      "memoryTip": "Recognize classic Pythagorean triples instantly: (3,4,5), (5,12,13), (8,15,17) — no square-root arithmetic needed."
     },
     {
       "id": "apt-u-33",
@@ -859,7 +891,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "35% of 240 = (35/100) × 240 = 84."
+      "explanation": "Items sold on Saturday = 35% of 240 = (35/100) × 240 = 0.35 × 240 = 84 items.",
+      "memoryTip": "Split percentages mentally: 35% of 240 = 30% (72) + 5% (12) = 84."
     },
     {
       "id": "apt-u-34",
@@ -885,7 +918,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Increase = 19,800 − 18,000 = 1,800. % increase = (1,800 / 18,000) × 100 = 10%."
+      "explanation": "Salary increase = ₹19,800 − ₹18,000 = ₹1,800. Percentage increase = (1,800 / 18,000) × 100 = 10%.",
+      "memoryTip": "Always divide by the ORIGINAL (base) value: % change = [(New − Old) / Old] × 100."
     },
     {
       "id": "apt-u-35",
@@ -911,7 +945,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Ratio A:B = 6000:8000 = 3:4. B's share = 7000 × (4/7) = ₹4,000."
+      "explanation": "Investment ratio A:B = 6,000:8,000 = 3:4 (total 7 parts). B’s share = (4/7) × ₹7,000 = ₹4,000.",
+      "memoryTip": "For equal investment durations, profit splits in the exact capital ratio; cancel common zeros first (6:8 → 3:4)."
     },
     {
       "id": "apt-u-36",
@@ -937,7 +972,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Downstream speed = Distance / Time = 30 / 2 = 15 km/h."
+      "explanation": "Downstream speed = Distance / Time = 30 km / 2 hours = 15 km/h.",
+      "memoryTip": "Downstream speed = still-water speed + stream speed (u + v), and whenever total distance & time are given, just use D/T."
     },
     {
       "id": "apt-u-37",
@@ -963,7 +999,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Men × Days = constant ⇒ 8 × 15 = N × 10 ⇒ N = 120 / 10 = 12 people."
+      "explanation": "Total work (People × Days) stays constant: 8 × 15 = N × 10 ⇒ 120 = 10N ⇒ N = 12 people.",
+      "memoryTip": "Inverse proportion rule (M₁D₁ = M₂D₂): cutting days to 2/3 requires 3/2 as many workers (8 × 3/2 = 12)."
     },
     {
       "id": "apt-u-38",
@@ -989,7 +1026,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "Non-blue balls = 3 + 5 = 8 out of 10 ⇒ 8/10 = 4/5."
+      "explanation": "Total balls = 3 + 5 + 2 = 10. Non-blue balls = 3 yellow + 5 green = 8, so P(not blue) = 8/10 = 4/5.",
+      "memoryTip": "Complement rule: P(not E) = 1 − P(E) = 1 − 2/10 = 8/10 = 4/5."
     },
     {
       "id": "apt-u-39",
@@ -1015,7 +1053,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Conclusion I restates the first premise; II is not guaranteed from 'some'."
+      "explanation": "Premise 1 directly guarantees Conclusion I (\"All rivers are water bodies\"). Conclusion II (\"Some rivers are polluted\") does not follow because the polluted water bodies could all be lakes or seas outside rivers.",
+      "memoryTip": "Beware the undistributed middle term (\"water bodies\"): \"All A are B; Some B are C\" never guarantees \"Some A are C\"."
     },
     {
       "id": "apt-u-40",
@@ -1041,7 +1080,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Each letter shifts +1: S→T, O→P, U→V, T→U, H→I ⇒ TPVUI."
+      "explanation": "Compare NORTH → OPSUI: every letter shifts +1 (N→O, O→P, R→S, T→U, H→I). Applying +1 to SOUTH gives S→T, O→P, U→V, T→U, H→I ⇒ TPVUI.",
+      "memoryTip": "NORTH and SOUTH share their last 3 letters (-RTH vs -UTH); checking just S→T and U→V narrows the answer immediately."
     },
     {
       "id": "apt-u-41",
@@ -1067,9 +1107,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "From the line chart: 2021=32, 2022=46, 2023=42, 2024=62. Highest is 2024.",
+      "explanation": "From the \"Year-wise Production\" line chart: 2021 = 32, 2022 = 46, 2023 = 42, and 2024 = 62 thousand units. The highest peak is in 2024.",
       "image": "/images/aptitude/set-a-line-chart.png",
-      "imageCaption": "Year-wise Production"
+      "imageCaption": "Year-wise Production",
+      "memoryTip": "For highest/lowest line-chart questions, scan the vertical peak directly and double-check its printed data label."
     },
     {
       "id": "apt-u-42",
@@ -1095,9 +1136,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "2021 (32) + 2023 (42) = 74 thousand units.",
+      "explanation": "From the line chart, 2021 = 32 thousand units and 2023 = 42 thousand units. Combined total = 32 + 42 = 74 thousand.",
       "image": "/images/aptitude/set-a-line-chart.png",
-      "imageCaption": "Year-wise Production"
+      "imageCaption": "Year-wise Production",
+      "memoryTip": "Always check the Y-axis unit label (\"thousand units\") before matching your sum to the options."
     },
     {
       "id": "apt-u-43",
@@ -1123,9 +1165,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Average = (32 + 46 + 42 + 62) / 4 = 182 / 4 = 45.5 thousand.",
+      "explanation": "From the \"Year-wise Production\" line chart, values are 32, 46, 42, and 62 thousand. Average = (32 + 46 + 42 + 62) / 4 = 182 / 4 = 45.5 thousand.",
       "image": "/images/aptitude/set-a-line-chart.png",
-      "imageCaption": "Year-wise Production"
+      "imageCaption": "Year-wise Production",
+      "memoryTip": "Group friendly pairs first (32 + 62 = 94; 46 + 42 = 88; 94 + 88 = 182) and halve twice to divide by 4 cleanly."
     },
     {
       "id": "apt-u-44",
@@ -1151,9 +1194,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "% increase = ((62 − 32) / 32) × 100 = (30 / 32) × 100 = 93.75%.",
+      "explanation": "Production rose from 32 (2021) to 62 (2024), an increase of 30. % increase = (30 / 32) × 100 = (15 / 16) × 100 = 93.75%.",
       "image": "/images/aptitude/set-a-line-chart.png",
-      "imageCaption": "Year-wise Production"
+      "imageCaption": "Year-wise Production",
+      "memoryTip": "Use fraction complements: 30/32 = 1 − 2/32 = 1 − 1/16 = 100% − 6.25% = 93.75% (no long division needed!)."
     },
     {
       "id": "apt-u-45",
@@ -1179,9 +1223,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Production dropped from 46 (2022) to 42 (2023) in 2023.",
+      "explanation": "Year-to-year changes: 2021→2022 rose (32→46), 2022→2023 fell (46→42), and 2023→2024 rose (42→62). Only 2023 recorded a fall.",
       "image": "/images/aptitude/set-a-line-chart.png",
-      "imageCaption": "Year-wise Production"
+      "imageCaption": "Year-wise Production",
+      "memoryTip": "On a line chart, any downward-sloping segment marks a year-over-year decrease at its right endpoint."
     },
     {
       "id": "apt-u-46",
@@ -1207,9 +1252,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "From the bar chart: P=28, Q=35, R=22, S=40, T=25. Highest is S (40).",
+      "explanation": "From the \"Units Processed by Teams\" bar chart: P = 28, Q = 35, R = 22, S = 40, T = 25. Team S processed the greatest number (40 units).",
       "image": "/images/aptitude/set-a-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Read the tallest bar and verify its exact numeric label on top to avoid visual parallax errors."
     },
     {
       "id": "apt-u-47",
@@ -1235,9 +1281,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "P + T = 28 + 25 = 53 units.",
+      "explanation": "From the bar chart, Team P = 28 units and Team T = 25 units. Combined total = 28 + 25 = 53 units.",
       "image": "/images/aptitude/set-a-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Double-check team letters along the X-axis (P is 1st, T is 5th) before adding bar heights."
     },
     {
       "id": "apt-u-48",
@@ -1263,9 +1310,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "S − R = 40 − 22 = 18 units.",
+      "explanation": "From the bar chart, Team S = 40 units and Team R = 22 units. Difference = 40 − 22 = 18 units.",
       "image": "/images/aptitude/set-a-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Bar-chart difference questions simply subtract the two exact bar labels: always verify you picked the right letters."
     },
     {
       "id": "apt-u-49",
@@ -1291,9 +1339,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Average = (28 + 35 + 22 + 40 + 25) / 5 = 150 / 5 = 30.",
+      "explanation": "Total across all 5 teams = 28 + 35 + 22 + 40 + 25 = 150 units. Average = 150 / 5 = 30 units.",
       "image": "/images/aptitude/set-a-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Pair complementary digits (28+22=50, 35+25=60, +40=150) — dividing by 5 is just doubling and dropping a zero."
     },
     {
       "id": "apt-u-50",
@@ -1319,9 +1368,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "P + 7 = 28 + 7 = 35, which is Team Q.",
+      "explanation": "Team P processed 28 units, so 7 units more is 28 + 7 = 35 units, which matches Team Q on the bar chart.",
       "image": "/images/aptitude/set-a-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Compute the target value first (28 + 7 = 35), then scan the bar tops for that exact number."
     },
     {
       "id": "apt-u-51",
@@ -1347,9 +1397,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Transport = 35%, Food = 30%, Books = 20%, Other = 15%. Largest is Transport.",
+      "explanation": "From the \"Monthly Spending Distribution\" pie chart: Transport = 35%, Food = 30%, Books = 20%, Other = 15%. Transport has the largest share (35%).",
       "image": "/images/aptitude/set-a-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "Always verify the pie slices sum to 100% (35 + 30 + 20 + 15 = 100%) and trust printed % labels over visual slice size."
     },
     {
       "id": "apt-u-52",
@@ -1375,9 +1426,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Food = 30% of ₹24,000 = ₹7,200.",
+      "explanation": "From the pie chart, Food accounts for 30%. Food spending = 30% of ₹24,000 = 0.30 × 24,000 = ₹7,200.",
       "image": "/images/aptitude/set-a-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "Find 10% first (drop one zero: ₹2,400), then multiply by 3 for 30% ⇒ ₹7,200 in 2 seconds."
     },
     {
       "id": "apt-u-53",
@@ -1403,9 +1455,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Books (20%) + Other (15%) = 35%.",
+      "explanation": "From the pie chart, Books = 20% and Other = 15%. Combined share = 20% + 15% = 35%.",
       "image": "/images/aptitude/set-a-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "Combined pie-chart percentages add directly — no need to convert to rupee amounts unless asked."
     },
     {
       "id": "apt-u-54",
@@ -1431,9 +1484,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Transport angle = 35% of 360° = 0.35 × 360° = 126°.",
+      "explanation": "From the pie chart, Transport = 35%. Central angle = 35% of 360° = (35/100) × 360° = 35 × 3.6° = 126°.",
       "image": "/images/aptitude/set-a-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "Pie-chart golden rule: 1% = 3.6° (and 5% = 18°, 10% = 36°), so 35% = 7 × 18° = 126°."
     },
     {
       "id": "apt-u-55",
@@ -1459,9 +1513,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Books (20%) = ₹4,800 ⇒ Total = 4800 × 5 = ₹24,000.",
+      "explanation": "From the pie chart, Books = 20% = 1/5 of total spending. Since 20% = ₹4,800, Total = ₹4,800 × 5 = ₹24,000.",
       "image": "/images/aptitude/set-a-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "To recover 100% from a slice, multiply by (100 / slice%): 20% ⇒ ×5, 25% ⇒ ×4, 10% ⇒ ×10."
     },
     {
       "id": "apt-u-56",
@@ -1487,7 +1542,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "From table: Q1=140, Q2=160, Q3=150, Q4=190. Most in Q4."
+      "explanation": "From the table: Q1 = 140, Q2 = 160, Q3 = 150, Q4 = 190. The highest number of orders was recorded in Q4 (190).",
+      "memoryTip": "Scan the full row left-to-right before locking in the max so you don’t miss a higher value in the final column."
     },
     {
       "id": "apt-u-57",
@@ -1513,7 +1569,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Q1 + Q3 = 140 + 150 = 290."
+      "explanation": "From the table, Q1 = 140 orders and Q3 = 150 orders. Together: 140 + 150 = 290 orders.",
+      "memoryTip": "Watch non-adjacent columns (Q1 and Q3) carefully so you don’t accidentally add Q1 and Q2."
     },
     {
       "id": "apt-u-58",
@@ -1539,7 +1596,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Average = (140 + 160 + 150 + 190) / 4 = 640 / 4 = 160."
+      "explanation": "Sum of all 4 quarters = 140 + 160 + 150 + 190 = 640 orders. Average per quarter = 640 / 4 = 160 orders.",
+      "memoryTip": "Assumed-mean shortcut around 160: deviations are (−20) + 0 + (−10) + (+30) = 0, proving average = 160 instantly."
     },
     {
       "id": "apt-u-59",
@@ -1565,7 +1623,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Q4 − Q2 = 190 − 160 = 30."
+      "explanation": "From the table, Q4 = 190 orders and Q2 = 160 orders. Excess = 190 − 160 = 30 orders.",
+      "memoryTip": "\"By how many did A exceed B\" means absolute difference (A − B), NOT percentage difference."
     },
     {
       "id": "apt-u-60",
@@ -1591,7 +1650,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "From the table, Q1 = 140 and Q4 = 190 ⇒ ratio = 140:190 = 14:19."
+      "explanation": "From the table, Q1 = 140 and Q4 = 190. Dividing both by 10 gives the simplified ratio 140 : 190 = 14 : 19.",
+      "memoryTip": "Preserve the exact order asked (\"Q1 to Q4\" = Q1 : Q4) and divide by the GCD (here 10; 19 is prime so 14:19 is lowest)."
     },
     {
       "id": "apt-u-61",
@@ -1617,7 +1677,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "8% of 750 = 60. New price = 750 − 60 = ₹690."
+      "explanation": "Discount = 8% of ₹750 = (8/100) × 750 = ₹60. New price = ₹750 − ₹60 = ₹690.",
+      "memoryTip": "Percentage symmetry trick: 8% of 750 = 750% of 8 = 7.5 × 8 = 60, then subtract from 750 ⇒ ₹690."
     },
     {
       "id": "apt-u-62",
@@ -1643,7 +1704,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Total parts = 3 + 8 = 11. Red flags = 55 × (3/11) = 15."
+      "explanation": "Total ratio parts = 3 + 8 = 11, so 1 part = 55 / 11 = 5 flags. Red flags = 3 parts = 3 × 5 = 15.",
+      "memoryTip": "Red = Total × [red / (red + blue)] = 55 × (3/11) = 15; check that 15 + 40 = 55."
     },
     {
       "id": "apt-u-63",
@@ -1669,7 +1731,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "12 eggs = ₹72 ⇒ 1 egg = ₹6 ⇒ 20 eggs = 20 × 6 = ₹120."
+      "explanation": "1 dozen = 12 eggs costing ₹72 ⇒ 1 egg = 72 / 12 = ₹6. Therefore, 20 eggs cost 20 × ₹6 = ₹120.",
+      "memoryTip": "Remember 1 dozen = 12 (1 score = 20, 1 gross = 144); find unit cost first, then scale by the new quantity."
     },
     {
       "id": "apt-u-64",
@@ -1695,7 +1758,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Change in sum = 16 − 30 = −14. Change in average = −14 / 7 = −2. New avg = 24 − 2 = 22."
+      "explanation": "Replacing 30 with 16 changes the sum by 16 − 30 = −14. Across 7 values, average shifts by −14 / 7 = −2 ⇒ 24 − 2 = 22.",
+      "memoryTip": "Replacement shortcut: New Avg = Old Avg + (New Value − Old Value) / n — never waste time computing the full sum."
     },
     {
       "id": "apt-u-65",
@@ -1721,7 +1785,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "SI = (3600 × 7.5 × 2) / 100 = ₹540."
+      "explanation": "Simple Interest SI = (P × R × T) / 100 = (3,600 × 7.5 × 2) / 100 = 36 × 15 = ₹540.",
+      "memoryTip": "Multiply R × T first (7.5 × 2 = 15%): 15% of 3,600 = 10% (360) + 5% (180) = ₹540."
     },
     {
       "id": "apt-u-66",
@@ -1747,7 +1812,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Combined rate = 1/6 + 1/12 = 3/12 = 1/4 ⇒ 4 hours."
+      "explanation": "Combined 1-hour fill rate = 1/6 + 1/12 = (2 + 1)/12 = 3/12 = 1/4 of the reservoir. Time together = 4 hours.",
+      "memoryTip": "When one pipe takes twice as long as another (a and 2a), together they always take (2/3)a: (2/3) × 6 = 4 hours."
     },
     {
       "id": "apt-u-67",
@@ -1773,7 +1839,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Speed = 240 / 16 = 15 m/s = 15 × (18/5) = 54 km/h."
+      "explanation": "Speed = Distance / Time = 240 m / 16 s = 15 m/s. Converting to km/h: 15 × (18/5) = 54 km/h.",
+      "memoryTip": "A signal post has negligible width, so distance = train length; multiply m/s by 18/5 to get km/h."
     },
     {
       "id": "apt-u-68",
@@ -1799,7 +1866,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "1 hr 36 min = 1.6 hr. Speed = 96 / 1.6 = 60 km/h."
+      "explanation": "Convert time to hours: 1 hr 36 min = 1 + 36/60 = 1.6 hours (8/5 hr). Average speed = 96 / 1.6 = 60 km/h.",
+      "memoryTip": "36 min = 36/60 = 0.6 hr (every 6 min = 0.1 hr), so 1 h 36 m = 1.6 hr = 8/5 hr ⇒ 96 × 5/8 = 60 km/h."
     },
     {
       "id": "apt-u-69",
@@ -1825,7 +1893,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Total outcomes = 2³ = 8. Only TTT has 3 tails ⇒ 1/8."
+      "explanation": "Tossing a fair coin 3 times yields 2³ = 8 equally likely outcomes. Only 1 outcome (TTT) has three tails ⇒ P = 1/8.",
+      "memoryTip": "Independent tosses multiply: P(T, T, T) = (1/2) × (1/2) × (1/2) = (1/2)³ = 1/8."
     },
     {
       "id": "apt-u-70",
@@ -1851,7 +1920,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Primes from 1 to 10: {2, 3, 5, 7} (4 numbers). Probability = 4/10 = 2/5."
+      "explanation": "Prime numbers from 1 to 10 are {2, 3, 5, 7} (4 primes; note 1 is neither prime nor composite). Probability = 4/10 = 2/5.",
+      "memoryTip": "Classic exam trap: 1 is NOT prime and 2 IS the only even prime — always count {2, 3, 5, 7} carefully."
     },
     {
       "id": "apt-u-71",
@@ -1877,7 +1947,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Conclusion I restates the first premise; II is uncertain."
+      "explanation": "Premise 1 directly guarantees Conclusion I (\"All nurses are trained\"). Conclusion II (\"Some nurses are volunteers\") does not follow because the trained volunteers need not overlap with nurses.",
+      "memoryTip": "Draw two separate circles (Nurses, Volunteers) inside Trained — if a valid Venn diagram disproves a conclusion, it fails."
     },
     {
       "id": "apt-u-72",
@@ -1903,7 +1974,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Closing at 10:00 a.m. implies candidates should arrive before 10:00 a.m. (I follows)."
+      "explanation": "Because the exam hall doors close at 10:00 a.m., candidates must arrive before 10:00 a.m. to enter (Conclusion I follows). Conclusion II (\"cancelled\") contradicts the statement.",
+      "memoryTip": "In Statement–Conclusion questions, test if the conclusion is a direct practical consequence (I) vs an unsupported contradiction (II)."
     },
     {
       "id": "apt-u-73",
@@ -1929,7 +2001,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Some books are novels and all novels are fiction ⇒ some books are fiction (I follows)."
+      "explanation": "Books that are novels must also be fiction (since all novels are fiction), so Conclusion I (\"Some books are fiction\") follows. Conclusion II (\"All books are fiction\") fails because non-novel books can be non-fiction.",
+      "memoryTip": "\"Some A are B\" + \"All B are C\" guarantees ONLY \"Some A are C\" — never upgrade \"Some\" to \"All\"."
     },
     {
       "id": "apt-u-74",
@@ -1955,7 +2028,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "All glass is transparent and no metal is transparent ⇒ no glass object is metal (I follows)."
+      "explanation": "All glass objects lie inside Transparent, while Metal is completely disjoint from Transparent ⇒ Glass and Metal cannot overlap, so Conclusion I (\"No glass object is metal\") follows and II fails.",
+      "memoryTip": "Re-order premises into a chain: \"All Glass are Transparent\" + \"No Transparent is Metal\" ⇒ \"No Glass is Metal\"."
     },
     {
       "id": "apt-u-75",
@@ -1981,7 +2055,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Shift +1 each letter: P→Q, L→M, A→B, N→O, E→F ⇒ QMBOF."
+      "explanation": "Shifting each letter of PLANE forward by +1 gives: P→Q, L→M, A→B, N→O, E→F ⇒ QMBOF.",
+      "memoryTip": "Write the target word vertically and step +1 letter by letter; cross-check the middle letters (L→M, N→O) against distractors."
     },
     {
       "id": "apt-u-76",
@@ -2007,7 +2082,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Shift +2 each letter: H→J, O→Q, U→W, S→U, E→G ⇒ JQWUG."
+      "explanation": "Shifting each letter of HOUSE forward by +2 gives: H→J, O→Q, U→W, S→U, E→G ⇒ JQWUG.",
+      "memoryTip": "Count +2 cleanly (skip one letter in between: H[i]J, O[p]Q, U[v]W, S[t]U, E[f]G) to avoid off-by-one slips."
     },
     {
       "id": "apt-u-77",
@@ -2033,7 +2109,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "South → left (East) → right (South) → right (West)."
+      "explanation": "Starting at South: 1st turn Left → East; 2nd turn Right → South; 3rd turn Right → West.",
+      "memoryTip": "Cancel opposite turns first! One Left + one Right = 0, leaving a single Right turn (90° CW) from South → West."
     },
     {
       "id": "apt-u-78",
@@ -2059,7 +2136,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "11 m west and 11 m east cancel out; net distance = 5 m south."
+      "explanation": "Moving 11 m west and then 11 m east cancels out horizontal movement (11 − 11 = 0 m), leaving a net displacement of 5 m south from the start.",
+      "memoryTip": "Equal opposite moves (11 m W and 11 m E) cancel completely — the answer is simply the remaining perpendicular leg (5 m)."
     },
     {
       "id": "apt-u-79",
@@ -2085,7 +2163,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Kavita is the mother of Pooja's father Ramesh ⇒ Kavita is Pooja's grandmother."
+      "explanation": "Ramesh is Pooja’s father, and Ramesh is Kavita’s son ⇒ Kavita is the mother of Pooja’s father, making Kavita Pooja’s Grandmother.",
+      "memoryTip": "Count generations: Pooja (0) ↑ Ramesh (+1, father) ↑ Kavita (+2, female parent) ⇒ paternal Grandmother."
     },
     {
       "id": "apt-u-80",
@@ -2111,7 +2190,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Arun's father's mother is Arun's grandmother."
+      "explanation": "Arun’s father’s mother is the female parent of Arun’s father — two generations above Arun on the paternal side — so she is Arun’s Grandmother.",
+      "memoryTip": "Break possessive chains right-to-left: \"my father’s mother\" = parent of father = paternal Grandmother."
     },
     {
       "id": "apt-u-81",
@@ -2137,7 +2217,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Largest share (5 parts) = ₹450 ⇒ 1 part = ₹90. Total (2+3+5 = 10 parts) = ₹900."
+      "explanation": "In ratio 2:3:5, the largest share is 5 parts = ₹450 ⇒ 1 part = 450 / 5 = ₹90. Total amount = (2 + 3 + 5) = 10 parts = 10 × ₹90 = ₹900.",
+      "memoryTip": "Notice 5 is exactly half of (2 + 3 + 5 = 10), so the largest share is 50% of the total ⇒ Total = 2 × ₹450 = ₹900."
     },
     {
       "id": "apt-u-82",
@@ -2163,7 +2244,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "SP = 1500 × (1 − 0.12) = 1500 × 0.88 = ₹1,320."
+      "explanation": "Loss = 12% of ₹1,500 = ₹180. Selling Price SP = CP × (1 − 0.12) = 1,500 × 0.88 = ₹1,320.",
+      "memoryTip": "Compute 10% (150) + 2% (30) = 180 and subtract from CP (1,500 − 180 = ₹1,320) to avoid long decimal multiplication."
     },
     {
       "id": "apt-u-83",
@@ -2189,7 +2271,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Diagonal = √(15² + 8²) = √(225 + 64) = √289 = 17 cm."
+      "explanation": "By Pythagoras’ theorem, Diagonal = √(l² + b²) = √(15² + 8²) = √(225 + 64) = √289 = 17 cm.",
+      "memoryTip": "Spot the standard (8, 15, 17) Pythagorean triple immediately — diagonal = 17 cm with zero calculation."
     },
     {
       "id": "apt-u-84",
@@ -2215,7 +2298,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Work done = 5/20 = 1/4. Remaining = 1 − 1/4 = 3/4."
+      "explanation": "In 5 days, A completes 5/20 = 1/4 of the task. Remaining fraction = 1 − 1/4 = 3/4.",
+      "memoryTip": "Read carefully whether the question asks for work DONE (t/T = 1/4) or work REMAINING (1 − t/T = 3/4)."
     },
     {
       "id": "apt-u-85",
@@ -2241,7 +2325,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Time = Distance / Speed = 210 / 70 = 3 hours."
+      "explanation": "Time = Distance / Speed = 210 km / 70 km/h = 3 hours.",
+      "memoryTip": "Use the DST triangle (D = S × T): check that units match (km and km/h → hours), then divide 210 ÷ 70 = 3."
     },
     {
       "id": "apt-u-86",
@@ -2267,7 +2352,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Average speed for equal distances = 2ab/(a+b) = (2×30×60)/(30+60) = 3600/90 = 40 km/h."
+      "explanation": "For two equal distances at speeds a = 30 and b = 60 km/h, Average Speed = 2ab/(a + b) = (2 × 30 × 60)/(30 + 60) = 3,600 / 90 = 40 km/h.",
+      "memoryTip": "NEVER take the arithmetic mean (45 km/h) for equal distances! Always use the harmonic mean 2ab/(a + b), which is always smaller."
     },
     {
       "id": "apt-u-87",
@@ -2293,7 +2379,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Middle (3rd) of 5 consecutive even numbers is 26 ⇒ numbers are 22, 24, 26, 28, 30. Largest = 30."
+      "explanation": "For an odd count (5) of consecutive even numbers, the average equals the middle (3rd) number = 26. The sequence is 22, 24, 26, 28, 30 ⇒ largest = 30.",
+      "memoryTip": "For n consecutive even/odd numbers with average M, Largest = M + (n − 1) and Smallest = M − (n − 1) ⇒ 26 + 4 = 30."
     },
     {
       "id": "apt-u-88",
@@ -2319,7 +2406,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "P(purple) = 5 / (7 + 5) = 5/12."
+      "explanation": "Total balls = 7 orange + 5 purple = 12. Probability of selecting a purple ball = 5/12.",
+      "memoryTip": "Always sum ALL categories for the denominator first (7 + 5 = 12), not just the other colour."
     },
     {
       "id": "apt-u-89",
@@ -2345,7 +2433,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Some students are athletes and all athletes exercise daily ⇒ some students exercise daily (I follows)."
+      "explanation": "Students who are athletes must exercise daily (since all athletes do), so Conclusion I (\"Some students exercise daily\") follows. Conclusion II (\"All students exercise daily\") fails because non-athlete students are not covered.",
+      "memoryTip": "\"Some A are B\" + \"All B are C\" ALWAYS implies \"Some A are C\" — never \"All A are C\"."
     },
     {
       "id": "apt-u-90",
@@ -2371,7 +2460,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Shift +1 each letter: W→X, I→J, N→O, D→E ⇒ XJOE."
+      "explanation": "Compare RAIN → SBJO: every letter shifts +1 (R→S, A→B, I→J, N→O). Applying +1 to WIND gives W→X, I→J, N→O, D→E ⇒ XJOE.",
+      "memoryTip": "Verify the shift on the first and last letters (R→S, N→O ⇒ +1), then encode W→X and D→E to lock onto XJOE fast."
     },
     {
       "id": "apt-u-91",
@@ -2397,7 +2487,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "M is sister of N and N is son of T ⇒ M is T's daughter."
+      "explanation": "N is T’s son and M is N’s sister (female sibling), so M is also T’s child — specifically, T’s Daughter.",
+      "memoryTip": "Gender of T does not matter here: regardless of whether T is father or mother, the sister of T’s son is T’s Daughter."
     },
     {
       "id": "apt-u-92",
@@ -2423,7 +2514,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "6 km north and 6 km south cancel; person ends up 8 km east of start."
+      "explanation": "6 km north and 6 km south cancel vertically (0 km N–S), leaving the person 8 km due East of the starting point.",
+      "memoryTip": "Watch the question phrasing: \"from the starting point\" asks where the person IS relative to start (East), not which way they face."
     },
     {
       "id": "apt-u-93",
@@ -2449,7 +2541,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "15% of 2,400 = 0.15 × 2400 = 360 households."
+      "explanation": "Solar households = 15% of 2,400 = (15/100) × 2,400 = 15 × 24 = 360 households.",
+      "memoryTip": "Split 15% into 10% + 5%: 10% of 2,400 = 240, half of that (5%) = 120 ⇒ 240 + 120 = 360."
     },
     {
       "id": "apt-u-94",
@@ -2475,7 +2568,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "SP = 40 × 18 = ₹720. Profit = 720 − 600 = ₹120."
+      "explanation": "Total Cost Price CP = ₹600. Total Selling Price SP = 40 × ₹18 = ₹720. Total Profit = SP − CP = 720 − 600 = ₹120.",
+      "memoryTip": "Or use per-unit profit: CP per pen = 600/40 = ₹15, profit/pen = 18 − 15 = ₹3 ⇒ 40 × 3 = ₹120."
     },
     {
       "id": "apt-u-95",
@@ -2501,7 +2595,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Rate = (SI × 100) / (P × T) = (375 × 100) / (2500 × 3) = 37500 / 7500 = 5%."
+      "explanation": "From SI = (P × R × T)/100, Rate R = (SI × 100)/(P × T) = (375 × 100)/(2,500 × 3) = 37,500 / 7,500 = 5% per annum.",
+      "memoryTip": "Find 1-year interest first: 375 / 3 = ₹125/yr, then express as % of ₹2,500 ⇒ (125 / 2,500) × 100 = 5%."
     },
     {
       "id": "apt-u-96",
@@ -2527,7 +2622,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Upstream speed = Still water − Stream = 12 − 3 = 9 km/h."
+      "explanation": "Upstream speed = Speed in still water − Speed of stream = 12 − 3 = 9 km/h.",
+      "memoryTip": "Upstream fights the current (u − v); Downstream rides the current (u + v). Watch out for the 15 km/h distractor!"
     },
     {
       "id": "apt-u-97",
@@ -2553,7 +2649,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Per machine = 450 / 9 = 50 units. For 12 machines = 12 × 50 = 600 units."
+      "explanation": "Output per machine = 450 / 9 = 50 units/day. For 12 similar machines: 12 × 50 = 600 units.",
+      "memoryTip": "Direct proportion shortcut: machines scale by 12/9 = 4/3, so output = 450 × 4/3 = 600 units."
     },
     {
       "id": "apt-u-98",
@@ -2579,7 +2676,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Multiples of 4 in 1..12: {4, 8, 12} = 3 numbers. Probability = 3/12 = 1/4."
+      "explanation": "Multiples of 4 between 1 and 12 are {4, 8, 12} (3 numbers out of 12). Probability = 3/12 = 1/4.",
+      "memoryTip": "Count multiples of k in 1..N quickly via floor(N / k) = floor(12 / 4) = 3, then divide by N ⇒ 3/12 = 1/4."
     },
     {
       "id": "apt-u-99",
@@ -2605,7 +2703,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "All roses are plants and no plant is plastic ⇒ no rose is made of plastic (I follows)."
+      "explanation": "Since Roses ⊂ Plants and Plants ∩ Plastic = ∅, no rose can be made of plastic (Conclusion I follows). Conclusion II directly contradicts Conclusion I and fails.",
+      "memoryTip": "\"All A are B\" + \"No B is C\" ALWAYS yields \"No A is C\" — any positive overlap (\"Some C are A\") is automatically false."
     },
     {
       "id": "apt-u-100",
@@ -2631,7 +2730,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Shift −1 each letter: M→L, A→Z, N→M, G→F, O→N ⇒ LZMFN."
+      "explanation": "Shifting each letter of MANGO backward by −1 (with cyclic wrap A→Z): M→L, A→Z, N→M, G→F, O→N ⇒ LZMFN.",
+      "memoryTip": "Remember cyclic wrap-around in alphabet coding: previous letter of A is Z, and next letter of Z is A."
     },
     {
       "id": "apt-u-101",
@@ -2657,9 +2757,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "From line chart: 2021=45, 2022=54, 2023=48, 2024=72. Greatest is 2024.",
+      "explanation": "From the \"Year-wise Revenue\" line chart: 2021 = ₹45, 2022 = ₹54, 2023 = ₹48, 2024 = ₹72 lakh. Revenue peaked in 2024.",
       "image": "/images/aptitude/set-b-line-chart.png",
-      "imageCaption": "Year-wise Revenue"
+      "imageCaption": "Year-wise Revenue",
+      "memoryTip": "Locate the highest point visually and confirm its printed label (72) directly above the marker."
     },
     {
       "id": "apt-u-102",
@@ -2685,9 +2786,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Increase from 2021 to 2022 = 54 − 45 = ₹9 lakh.",
+      "explanation": "From the line chart, 2021 revenue = ₹45 lakh and 2022 revenue = ₹54 lakh. Increase = 54 − 45 = ₹9 lakh.",
       "image": "/images/aptitude/set-b-line-chart.png",
-      "imageCaption": "Year-wise Revenue"
+      "imageCaption": "Year-wise Revenue",
+      "memoryTip": "Absolute increase = Later − Earlier (₹9 lakh); only divide by 45 if the question explicitly asks for \"% increase\"."
     },
     {
       "id": "apt-u-103",
@@ -2713,9 +2815,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Average = (45 + 54 + 48 + 72) / 4 = 219 / 4 = ₹54.75 lakh.",
+      "explanation": "Sum of all 4 years = 45 + 54 + 48 + 72 = ₹219 lakh. Average = 219 / 4 = ₹54.75 lakh.",
       "image": "/images/aptitude/set-b-line-chart.png",
-      "imageCaption": "Year-wise Revenue"
+      "imageCaption": "Year-wise Revenue",
+      "memoryTip": "Divide 219 by 4 cleanly as 200/4 (50) + 16/4 (4) + 3/4 (0.75) = 54.75 — never confuse 3/4 with 0.5."
     },
     {
       "id": "apt-u-104",
@@ -2741,9 +2844,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "% rise 2023→2024 = ((72 − 48) / 48) × 100 = (24 / 48) × 100 = 50%.",
+      "explanation": "Revenue rose from ₹48 lakh (2023) to ₹72 lakh (2024), an increase of 24. % rise = (24 / 48) × 100 = 50%.",
       "image": "/images/aptitude/set-b-line-chart.png",
-      "imageCaption": "Year-wise Revenue"
+      "imageCaption": "Year-wise Revenue",
+      "memoryTip": "Always use the STARTING year (2023 = 48) as the denominator: 24 is exactly half of 48 ⇒ 50%."
     },
     {
       "id": "apt-u-105",
@@ -2769,9 +2873,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Revenue dropped from 54 (2022) to 48 (2023) in 2023.",
+      "explanation": "Comparing consecutive years: 2021→2022 rose (45→54), 2022→2023 fell (54→48), and 2023→2024 rose (48→72). Only 2023 recorded a fall.",
       "image": "/images/aptitude/set-b-line-chart.png",
-      "imageCaption": "Year-wise Revenue"
+      "imageCaption": "Year-wise Revenue",
+      "memoryTip": "Follow the line left-to-right: a downward slope always signals a drop in the year at the lower right end."
     },
     {
       "id": "apt-u-106",
@@ -2797,9 +2902,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "From bar chart: A=32, B=24, C=40, D=28, E=36. Maximum is Team C (40).",
+      "explanation": "From the \"Units Processed by Teams\" bar chart: A = 32, B = 24, C = 40, D = 28, E = 36. Maximum is Team C (40 units).",
       "image": "/images/aptitude/set-b-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Verify both the tallest bar and the exact team label beneath it on the X-axis (Team C = 40)."
     },
     {
       "id": "apt-u-107",
@@ -2825,9 +2931,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Team B (24) + Team E (36) = 60 units.",
+      "explanation": "From the bar chart, Team B = 24 units and Team E = 36 units. Combined total = 24 + 36 = 60 units.",
       "image": "/images/aptitude/set-b-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Double-check non-adjacent bars (B = 24, E = 36); their units digits 4 + 6 = 10 make the sum an exact round 60."
     },
     {
       "id": "apt-u-108",
@@ -2853,9 +2960,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Highest (40) − Lowest (24) = 16 units.",
+      "explanation": "From the bar chart, highest output = Team C (40) and lowest output = Team B (24). Range (difference) = 40 − 24 = 16 units.",
       "image": "/images/aptitude/set-b-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Difference between highest and lowest is the Range = Max − Min; scan all 5 bars so you don’t miss a lower bar."
     },
     {
       "id": "apt-u-109",
@@ -2881,9 +2989,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Average = (32 + 24 + 40 + 28 + 36) / 5 = 160 / 5 = 32.",
+      "explanation": "Total output across 5 teams = 32 + 24 + 40 + 28 + 36 = 160 units. Average = 160 / 5 = 32 units.",
       "image": "/images/aptitude/set-b-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "Notice the sorted values 24, 28, 32, 36, 40 form an arithmetic progression (step +4) — the middle value (32) IS the exact average!"
     },
     {
       "id": "apt-u-110",
@@ -2909,9 +3018,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Team E (36) − Team B (24) = 12 units.",
+      "explanation": "From the bar chart, Team E = 36 units and Team B = 24 units. Difference = 36 − 24 = 12 units.",
       "image": "/images/aptitude/set-b-bar-chart.png",
-      "imageCaption": "Units Processed by Teams"
+      "imageCaption": "Units Processed by Teams",
+      "memoryTip": "\"How many more than\" means plain subtraction (E − B = 12), whereas \"what % more\" would divide by B."
     },
     {
       "id": "apt-u-111",
@@ -2937,9 +3047,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "One-fourth = 25%. Both Food (25%) and Travel (25%) individually represent 25% of total.",
+      "explanation": "One-fourth equals 25%. On the pie chart, Rent = 30%, Food = 25%, Travel = 25%, Other = 20% — both Food and Travel individually represent 25% (one-fourth), so \"Food and travel\" is the complete answer.",
       "image": "/images/aptitude/set-b-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "Always scan ALL slices before choosing an \"only\" option — two equal 25% slices eliminate both \"Food only\" and \"Travel only\"."
     },
     {
       "id": "apt-u-112",
@@ -2965,9 +3076,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Rent = 30% of ₹32,000 = ₹9,600.",
+      "explanation": "From the pie chart, Rent = 30%. Rent amount = 30% of ₹32,000 = 0.30 × 32,000 = ₹9,600.",
       "image": "/images/aptitude/set-b-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "Compute 10% (₹3,200) × 3 = ₹9,600 mentally in 2 seconds."
     },
     {
       "id": "apt-u-113",
@@ -2993,9 +3105,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Food (25%) + Travel (25%) = 50%.",
+      "explanation": "From the pie chart, Food = 25% and Travel = 25%. Combined share = 25% + 25% = 50%.",
       "image": "/images/aptitude/set-b-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "Two quarter-slices (25% + 25%) immediately equal half the pie (50% = 180°)."
     },
     {
       "id": "apt-u-114",
@@ -3021,9 +3134,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Other = 20% of 360° = 0.20 × 360° = 72°.",
+      "explanation": "From the pie chart, Other = 20%. Central angle = 20% of 360° = (1/5) × 360° = 72°.",
       "image": "/images/aptitude/set-b-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "Use fraction equivalents on 360°: 25% = 90°, 20% = 72°, 10% = 36°, 5% = 18°, 1% = 3.6°."
     },
     {
       "id": "apt-u-115",
@@ -3049,9 +3163,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Travel (25%) = ₹8,000 ⇒ Total = 8000 × 4 = ₹32,000.",
+      "explanation": "From the pie chart, Travel = 25% = 1/4 of total spending. Since 25% = ₹8,000, Total spending = ₹8,000 × 4 = ₹32,000.",
       "image": "/images/aptitude/set-b-pie-chart.png",
-      "imageCaption": "Monthly Spending Distribution"
+      "imageCaption": "Monthly Spending Distribution",
+      "memoryTip": "When a 25% (quarter) slice is given, simply multiply by 4 to recover the 100% total."
     },
     {
       "id": "apt-u-116",
@@ -3077,7 +3192,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 3,
-      "explanation": "From table: Mon=85, Tue=110, Wed=95, Thu=130. Most on Thursday."
+      "explanation": "From the table: Monday = 85, Tuesday = 110, Wednesday = 95, Thursday = 130. The highest visitor count was on Thursday (130).",
+      "memoryTip": "Compare all entries in the row quickly; Thursday (130) clearly beats Tuesday (110)."
     },
     {
       "id": "apt-u-117",
@@ -3103,7 +3219,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Mon (85) + Wed (95) = 180 visitors."
+      "explanation": "From the table, Monday = 85 and Wednesday = 95 visitors. Together: 85 + 95 = 180 visitors.",
+      "memoryTip": "Combine friendly endings first: (80 + 90) + (5 + 5) = 170 + 10 = 180."
     },
     {
       "id": "apt-u-118",
@@ -3129,7 +3246,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Average = (85 + 110 + 95 + 130) / 4 = 420 / 4 = 105."
+      "explanation": "Total over 4 days = 85 + 110 + 95 + 130 = 420 visitors. Average daily count = 420 / 4 = 105 visitors.",
+      "memoryTip": "Pair sums to round hundreds: (85 + 95 = 180) + (110 + 130 = 240) = 420, then divide by 4 ⇒ 105."
     },
     {
       "id": "apt-u-119",
@@ -3155,7 +3273,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Thursday (130) − Monday (85) = 45 visitors."
+      "explanation": "From the table, Thursday = 130 and Monday = 85 visitors. Excess = 130 − 85 = 45 visitors.",
+      "memoryTip": "Count up from 85 to 100 (+15) and 100 to 130 (+30) ⇒ 15 + 30 = 45 with zero borrowing mistakes."
     },
     {
       "id": "apt-u-120",
@@ -3181,7 +3300,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Ratio Tue:Thu = 110:130 = 11:13."
+      "explanation": "From the table, Tuesday = 110 and Thursday = 130. Dividing both by 10 gives the ratio 110 : 130 = 11 : 13.",
+      "memoryTip": "Keep the exact order (\"Tuesday to Thursday\" = 11:13, NOT 13:11) — reversed ratios are classic exam traps."
     },
     {
       "id": "apt-u-121",
@@ -3207,7 +3327,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Net change = +10 − 10 − (10×10)/100 = −1% (1% decrease)."
+      "explanation": "Using successive % change x + y + xy/100 with x = +10 and y = −10: 10 − 10 + (10 × −10)/100 = −1%, i.e., a 1% decrease.",
+      "memoryTip": "Equal +r% then −r% ALWAYS loses (r²/100)%: for 10%, 10²/100 = 1% decrease."
     },
     {
       "id": "apt-u-122",
@@ -3233,7 +3354,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Girls = 64 × 3 / (5 + 3) = 64 × 3/8 = 24."
+      "explanation": "Total ratio parts = 5 + 3 = 8, so 1 part = 64 / 8 = 8 students. Girls = 3 parts = 3 × 8 = 24.",
+      "memoryTip": "Check which group is asked (\"girls\" = 3 parts = 24, not \"boys\" = 5 parts = 40, which is also an option!)."
     },
     {
       "id": "apt-u-123",
@@ -3259,7 +3381,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "1 pen = 180 / 12 = ₹15 ⇒ 10 pens = ₹150."
+      "explanation": "Price of 1 pen = ₹180 / 12 = ₹15. Therefore, 10 pens cost 10 × ₹15 = ₹150.",
+      "memoryTip": "Find the single-unit rate (180 ÷ 12 = 15) first, then multiply by the target count (×10 = ₹150)."
     },
     {
       "id": "apt-u-124",
@@ -3285,7 +3408,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Sum of 5 = 80. After removing 20, sum = 60. Average = 60 / 4 = 15."
+      "explanation": "Sum of 5 numbers = 5 × 16 = 80. After removing 20, remaining sum = 80 − 20 = 60; new average = 60 / 4 = 15.",
+      "memoryTip": "Deviation shortcut: removed value 20 is +4 above average 16, so each of the 4 remaining numbers drops by 4/4 = 1 ⇒ 15."
     },
     {
       "id": "apt-u-125",
@@ -3311,7 +3435,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "SI = (1500 × 8 × 2)/100 = ₹240. Total = 1500 + 240 = ₹1,740."
+      "explanation": "Simple Interest SI = (1,500 × 8 × 2)/100 = ₹240. Total Amount = Principal + SI = 1,500 + 240 = ₹1,740.",
+      "memoryTip": "Read carefully whether \"interest\" (₹240) or \"total amount\" (P + SI = ₹1,740) is asked; total = P × (1 + RT/100) = 1.16 × 1,500."
     },
     {
       "id": "apt-u-126",
@@ -3337,7 +3462,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "1/12 + 1/18 = 5/36 ⇒ Time = 36/5 = 7.2 days."
+      "explanation": "Combined 1-day work = 1/12 + 1/18 = (3 + 2)/36 = 5/36. Time taken together = 36 / 5 = 7.2 days.",
+      "memoryTip": "Two-worker shortcut: Time = ab/(a + b) = (12 × 18)/(12 + 18) = 216/30 = 7.2 days."
     },
     {
       "id": "apt-u-127",
@@ -3363,7 +3489,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "150 / 10 = 15 m/s = 15 × 18/5 = 54 km/h."
+      "explanation": "Speed = 150 m / 10 s = 15 m/s. Converting to km/h: 15 × (18/5) = 54 km/h.",
+      "memoryTip": "Memorize the benchmark 15 m/s = 54 km/h (and 5 m/s = 18 km/h) — it appears repeatedly in train problems."
     },
     {
       "id": "apt-u-128",
@@ -3389,7 +3516,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Remaining 1/3 = 30 km ⇒ Total = 90 km."
+      "explanation": "After covering 2/3 by bus, the remaining fraction is 1 − 2/3 = 1/3, which equals 30 km. Total journey = 30 × 3 = 90 km.",
+      "memoryTip": "Translate \"two-thirds covered ⇒ one-third left\": if 1/3 = 30 km, simply multiply by 3 ⇒ 90 km."
     },
     {
       "id": "apt-u-129",
@@ -3415,7 +3543,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "4 / (4 + 6) = 4/10 = 2/5."
+      "explanation": "Total balls = 4 red + 6 blue = 10. Probability of selecting a red ball = 4/10 = 2/5.",
+      "memoryTip": "Probability = Favourable / Total (never Favourable / Unfavourable, which would be odds 4:6)."
     },
     {
       "id": "apt-u-130",
@@ -3441,7 +3570,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Pairs with sum 8: (2,6),(3,5),(4,4),(5,3),(6,2) = 5/36."
+      "explanation": "Two dice have 6 × 6 = 36 total outcomes. Pairs summing to 8 are (2,6), (3,5), (4,4), (5,3), (6,2) = 5 pairs ⇒ P = 5/36.",
+      "memoryTip": "Two-dice sum shortcut: ways(S) = 6 − |S − 7|, so for S = 8 ⇒ 6 − |8 − 7| = 5 ways ⇒ 5/36."
     },
     {
       "id": "apt-u-131",
@@ -3467,7 +3597,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "All doctors ⊂ graduates ⊂ educated ⇒ All doctors are educated (Only I follows)."
+      "explanation": "By transitivity, Doctors ⊂ Graduates ⊂ Educated ⇒ all doctors are educated (Conclusion I follows). Conclusion II (\"All educated people are doctors\") is the invalid converse and does not follow.",
+      "memoryTip": "Chain rule: \"All A are B\" + \"All B are C\" ⇒ \"All A are C\" (valid), never \"All C are A\" (converse fallacy)."
     },
     {
       "id": "apt-u-132",
@@ -3493,7 +3624,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "If the library is closed on Sunday, students cannot borrow books on Sunday."
+      "explanation": "If the library is completely closed on Sunday, no lending service operates that day, so students cannot borrow books on Sunday — the conclusion directly follows.",
+      "memoryTip": "Accept the given statement as 100% true and check whether the conclusion is an unavoidable consequence of it."
     },
     {
       "id": "apt-u-133",
@@ -3519,7 +3651,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Some athletes are students and all students are disciplined ⇒ I follows."
+      "explanation": "The athletes who are students must be disciplined (since all students are disciplined), so Conclusion I (\"Some athletes are disciplined\") follows. Conclusion II (\"All athletes are disciplined\") fails because non-student athletes may not be disciplined.",
+      "memoryTip": "\"Some A are B\" + \"All B are C\" guarantees ONLY \"Some A are C\" — never \"All A are C\"."
     },
     {
       "id": "apt-u-134",
@@ -3545,7 +3678,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Order from left to right: A, C, B, D, E ⇒ Middle is B."
+      "explanation": "Placing positions 1–5 left to right (facing north): Pos 1 = A (extreme left), Pos 2 = C (right of A), Pos 5 = E (extreme right). The remaining two spots (3, 4) with B immediately left of D must be Pos 3 = B, Pos 4 = D. Order: A–C–B–D–E ⇒ middle (Pos 3) is B.",
+      "memoryTip": "Draw 5 numbered slots [1][2][3][4][5] and lock fixed extremes first (A at 1, E at 5) before fitting adjacent pairs like (B, D)."
     },
     {
       "id": "apt-u-135",
@@ -3571,7 +3705,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Shift +1 each letter: TRAIN → USBJO."
+      "explanation": "Shifting every letter of TRAIN forward by +1 gives: T→U, R→S, A→B, I→J, N→O ⇒ USBJO.",
+      "memoryTip": "Check the second letter (R→S) and first letter (T→U) to distinguish USBJO from UQBJO and TSBJO immediately."
     },
     {
       "id": "apt-u-136",
@@ -3597,7 +3732,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "Shift −1 each letter: HOUSE → GNTRD."
+      "explanation": "Shifting every letter of HOUSE backward by −1 gives: H→G, O→N, U→T, S→R, E→D ⇒ GNTRD.",
+      "memoryTip": "Double-check whether the prompt says \"next\" (+1, IPVTF) or \"previous\" (−1, GNTRD) — the opposite shift is always a trap option!"
     },
     {
       "id": "apt-u-137",
@@ -3623,7 +3759,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "West + 90° clockwise = North; North + 180° anticlockwise = South."
+      "explanation": "Starting at West, turning 90° clockwise leads to North, and turning 180° anticlockwise from North reverses direction to South.",
+      "memoryTip": "Net angle = +90° CW − 180° ACW = 90° ACW; one quarter-turn anticlockwise from West lands directly on South."
     },
     {
       "id": "apt-u-138",
@@ -3649,7 +3786,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 0,
-      "explanation": "8 m north and 8 m south cancel out ⇒ 6 m west of start."
+      "explanation": "Walking 8 m north and 8 m south cancels vertical displacement (8 − 8 = 0 m), leaving a net displacement of 6 m west from the starting point.",
+      "memoryTip": "Equal north and south legs always cancel — shortest distance equals the remaining east/west leg (6 m)."
     },
     {
       "id": "apt-u-139",
@@ -3675,7 +3813,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Largest share (5 parts) = ₹450 ⇒ 1 part = ₹90. Total (2+3+5 = 10 parts) = ₹900."
+      "explanation": "In ratio 2:3:5, the largest share is 5 parts = ₹450 ⇒ 1 part = 450 / 5 = ₹90. Total = (2 + 3 + 5) = 10 parts = 10 × ₹90 = ₹900.",
+      "memoryTip": "Total parts (10) is double the largest share (5), so Total = 2 × ₹450 = ₹900 in one mental step."
     },
     {
       "id": "apt-u-140",
@@ -3701,7 +3840,8 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Middle (3rd) of 5 consecutive even numbers is 26 ⇒ numbers are 22, 24, 26, 28, 30. Largest = 30."
+      "explanation": "For 5 consecutive even numbers, the average (26) is the middle (3rd) number. The five numbers are 22, 24, 26, 28, 30 ⇒ largest = 30.",
+      "memoryTip": "For n consecutive even/odd integers, Average = Median, and Largest = Average + (n − 1) ⇒ 26 + 4 = 30."
     },
     {
       "id": "apt-u-141",
@@ -3727,9 +3867,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "2021=40, 2022=55 ⇒ Increase = 55 − 40 = 15 thousand units.",
+      "explanation": "From the \"Annual Production of a Factory\" line chart: 2021 = 40 and 2022 = 55 thousand units. Increase = 55 − 40 = 15 thousand units.",
       "image": "/images/aptitude/setc-line-chart.png",
-      "imageCaption": "Annual Production of a Factory"
+      "imageCaption": "Annual Production of a Factory",
+      "memoryTip": "Read exact printed markers (40 and 55) rather than estimating from gridlines, and keep the Y-axis scale (\"thousand units\")."
     },
     {
       "id": "apt-u-142",
@@ -3755,9 +3896,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "2022 (55) + 2023 (50) = 105 thousand units.",
+      "explanation": "From the line chart, 2022 = 55 thousand units and 2023 = 50 thousand units. Combined production = 55 + 50 = 105 thousand units.",
       "image": "/images/aptitude/setc-line-chart.png",
-      "imageCaption": "Annual Production of a Factory"
+      "imageCaption": "Annual Production of a Factory",
+      "memoryTip": "Verify the exact two years requested (2022 & 2023, not 2021 & 2022) before summing their printed labels."
     },
     {
       "id": "apt-u-143",
@@ -3783,9 +3925,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Ratio 2021 : 2024 = 40 : 70 = 4 : 7.",
+      "explanation": "From the line chart, 2021 = 40 thousand units and 2024 = 70 thousand units. Ratio 2021 : 2024 = 40 : 70 = 4 : 7.",
       "image": "/images/aptitude/setc-line-chart.png",
-      "imageCaption": "Annual Production of a Factory"
+      "imageCaption": "Annual Production of a Factory",
+      "memoryTip": "Keep the stated order (\"2021 to 2024\" ⇒ 4:7, not 7:4); common unit (\"thousand units\") cancels automatically in ratios."
     },
     {
       "id": "apt-u-144",
@@ -3811,9 +3954,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Production decreased from 55 (2022) to 50 (2023) in 2023.",
+      "explanation": "Year-to-year production: 2021→2022 rose (40→55), 2022→2023 fell (55→50), and 2023→2024 rose (50→70). Only 2023 recorded a decrease.",
       "image": "/images/aptitude/setc-line-chart.png",
-      "imageCaption": "Annual Production of a Factory"
+      "imageCaption": "Annual Production of a Factory",
+      "memoryTip": "Look for the downward-sloping segment on the line chart; the year at its right end (2023) is the year of decrease."
     },
     {
       "id": "apt-u-145",
@@ -3839,9 +3983,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Teams: A=24, B=30, C=18, D=36, E=27. Second-highest = Team B (30).",
+      "explanation": "From the \"Units Processed by Five Teams\" bar chart: A = 24, B = 30, C = 18, D = 36, E = 27. Ranking descending: D (36), B (30), E (27), A (24), C (18) ⇒ second-highest is Team B.",
       "image": "/images/aptitude/setc-bar-chart.png",
-      "imageCaption": "Units Processed by Five Teams"
+      "imageCaption": "Units Processed by Five Teams",
+      "memoryTip": "Watch keywords like \"second-highest\" — Team D (36) is highest, so Team B (30) is the right answer."
     },
     {
       "id": "apt-u-146",
@@ -3867,9 +4012,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Team A (24) + Team C (18) = 42 units.",
+      "explanation": "From the bar chart, Team A = 24 units and Team C = 18 units. Together: 24 + 18 = 42 units.",
       "image": "/images/aptitude/setc-bar-chart.png",
-      "imageCaption": "Units Processed by Five Teams"
+      "imageCaption": "Units Processed by Five Teams",
+      "memoryTip": "Add friendly parts mentally: 24 + 18 = (24 + 16) + 2 = 42."
     },
     {
       "id": "apt-u-147",
@@ -3895,9 +4041,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Total = 24 + 30 + 18 + 36 + 27 = 135 units.",
+      "explanation": "Summing all five bars: A (24) + B (30) + C (18) + D (36) + E (27) = 135 units.",
       "image": "/images/aptitude/setc-bar-chart.png",
-      "imageCaption": "Units Processed by Five Teams"
+      "imageCaption": "Units Processed by Five Teams",
+      "memoryTip": "Group multiples of 10 or 30 first: (24 + 36 = 60) + 30 + (18 + 27 = 45) = 135 to prevent addition slips."
     },
     {
       "id": "apt-u-148",
@@ -3923,9 +4070,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Highest (36) − Lowest (18) = 18 units.",
+      "explanation": "From the bar chart, highest output = Team D (36) and lowest output = Team C (18). Difference = 36 − 18 = 18 units.",
       "image": "/images/aptitude/setc-bar-chart.png",
-      "imageCaption": "Units Processed by Five Teams"
+      "imageCaption": "Units Processed by Five Teams",
+      "memoryTip": "Range = Max − Min; check every bar top so you pick C (18) as the true minimum, not A (24)."
     },
     {
       "id": "apt-u-149",
@@ -3951,9 +4099,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Team D (36) − Team E (27) = 9 units.",
+      "explanation": "From the bar chart, Team D = 36 units and Team E = 27 units. Difference = 36 − 27 = 9 units.",
       "image": "/images/aptitude/setc-bar-chart.png",
-      "imageCaption": "Units Processed by Five Teams"
+      "imageCaption": "Units Processed by Five Teams",
+      "memoryTip": "All five bar heights here are multiples of 3 (24, 30, 18, 36, 27), so any difference must also be a multiple of 3."
     },
     {
       "id": "apt-u-150",
@@ -3979,9 +4128,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Rent (25%) + Education (10%) = 35%.",
+      "explanation": "From the \"Monthly Expenses of a Student\" pie chart: Food = 35%, Rent = 25%, Travel = 20%, Education = 10%, Others = 10%. Rent + Education = 25% + 10% = 35%.",
       "image": "/images/aptitude/setc-pie-chart.png",
-      "imageCaption": "Monthly Expenses of a Student"
+      "imageCaption": "Monthly Expenses of a Student",
+      "memoryTip": "Add slice percentages directly when the answer is asked as a percentage of the same total pie."
     },
     {
       "id": "apt-u-151",
@@ -4007,9 +4157,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Travel = 20% of ₹24,000 = ₹4,800.",
+      "explanation": "From the pie chart, Travel = 20%. Travel spending = 20% of ₹24,000 = (1/5) × 24,000 = ₹4,800.",
       "image": "/images/aptitude/setc-pie-chart.png",
-      "imageCaption": "Monthly Expenses of a Student"
+      "imageCaption": "Monthly Expenses of a Student",
+      "memoryTip": "Compute 10% (₹2,400) × 2 = ₹4,800 (or divide by 5 since 20% = 1/5)."
     },
     {
       "id": "apt-u-152",
@@ -4035,9 +4186,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Food (35%) − Travel (20%) = 15 percentage points.",
+      "explanation": "From the pie chart, Food = 35% and Travel = 20%. Difference = 35% − 20% = 15 percentage points.",
       "image": "/images/aptitude/setc-pie-chart.png",
-      "imageCaption": "Monthly Expenses of a Student"
+      "imageCaption": "Monthly Expenses of a Student",
+      "memoryTip": "\"Difference between percentages\" = plain subtraction (percentage points), NOT relative % more ((35−20)/20 = 75%)."
     },
     {
       "id": "apt-u-153",
@@ -4063,9 +4215,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Rent = 25% of 360° = 90°.",
+      "explanation": "From the pie chart, Rent = 25% = 1/4 of the circle. Central angle = 25% of 360° = 360° / 4 = 90°.",
       "image": "/images/aptitude/setc-pie-chart.png",
-      "imageCaption": "Monthly Expenses of a Student"
+      "imageCaption": "Monthly Expenses of a Student",
+      "memoryTip": "Anchor angles on a pie chart: 25% = 90° (right angle), 50% = 180°, 10% = 36°, 1% = 3.6°."
     },
     {
       "id": "apt-u-154",
@@ -4091,9 +4244,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Education (10%) + Others (10%) = 20%.",
+      "explanation": "From the pie chart, Education = 10% and Others = 10%. Combined share = 10% + 10% = 20%.",
       "image": "/images/aptitude/setc-pie-chart.png",
-      "imageCaption": "Monthly Expenses of a Student"
+      "imageCaption": "Monthly Expenses of a Student",
+      "memoryTip": "Quick sanity check: remaining slices are Food (35%) + Rent (25%) + Travel (20%) = 80%, confirming 100% − 80% = 20%."
     },
     {
       "id": "apt-u-155",
@@ -4119,9 +4273,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Q2 (140) + Q4 (180) = 320 orders.",
+      "explanation": "From the \"Quarterly Orders Received by a Shop\" table: Q1 = 110, Q2 = 140, Q3 = 130, Q4 = 180. Q2 + Q4 = 140 + 180 = 320 orders.",
       "image": "/images/aptitude/setc-data-table.png",
-      "imageCaption": "Quarterly Orders Received by a Shop"
+      "imageCaption": "Quarterly Orders Received by a Shop",
+      "memoryTip": "Add tens cleanly (14 + 18 = 32) and re-attach the zero ⇒ 320."
     },
     {
       "id": "apt-u-156",
@@ -4147,9 +4302,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Q4 (180) − Q3 (130) = 50 orders.",
+      "explanation": "From the table, Q4 = 180 orders and Q3 = 130 orders. Difference = 180 − 130 = 50 orders.",
       "image": "/images/aptitude/setc-data-table.png",
-      "imageCaption": "Quarterly Orders Received by a Shop"
+      "imageCaption": "Quarterly Orders Received by a Shop",
+      "memoryTip": "Check adjacent column labels carefully (Q4 = 180, Q3 = 130) before subtracting."
     },
     {
       "id": "apt-u-157",
@@ -4175,9 +4331,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Average = (110 + 140 + 130 + 180) / 4 = 560 / 4 = 140.",
+      "explanation": "Total orders across 4 quarters = 110 + 140 + 130 + 180 = 560. Average per quarter = 560 / 4 = 140 orders.",
       "image": "/images/aptitude/setc-data-table.png",
-      "imageCaption": "Quarterly Orders Received by a Shop"
+      "imageCaption": "Quarterly Orders Received by a Shop",
+      "memoryTip": "Assumed-mean check at 140: deviations are (−30) + 0 + (−10) + (+40) = 0, proving average = 140 instantly."
     },
     {
       "id": "apt-u-158",
@@ -4203,9 +4360,10 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 1,
-      "explanation": "Ratio Q2 : Q3 = 140 : 130 = 14 : 13.",
+      "explanation": "From the table, Q2 = 140 and Q3 = 130. Dividing both by 10 gives the ratio Q2 : Q3 = 140 : 130 = 14 : 13.",
       "image": "/images/aptitude/setc-data-table.png",
-      "imageCaption": "Quarterly Orders Received by a Shop"
+      "imageCaption": "Quarterly Orders Received by a Shop",
+      "memoryTip": "Verify the exact order asked (\"Q2 to Q3\" ⇒ 14:13, NOT 13:14) — option A is the classic reversed-ratio trap!"
     },
     {
       "id": "apt-u-159",
@@ -4231,9 +4389,39 @@ export const aptitudeData: SubjectData = {
         }
       ],
       "correctIndex": 2,
-      "explanation": "Q4 (180) − Q1 (110) = 70 orders.",
+      "explanation": "From the table, Q4 = 180 orders and Q1 = 110 orders. Excess = 180 − 110 = 70 orders.",
       "image": "/images/aptitude/setc-data-table.png",
-      "imageCaption": "Quarterly Orders Received by a Shop"
+      "imageCaption": "Quarterly Orders Received by a Shop",
+      "memoryTip": "\"How many more than\" = direct subtraction (Q4 − Q1 = 70), matching the exact unit (orders)."
+    },
+    {
+      "id": "apt-u-160",
+      "number": 160,
+      "topic": "Section B – Data Interpretation (41–45)",
+      "question": "What was the average annual production of the factory over the four years?",
+      "options": [
+        {
+          "label": "A",
+          "text": "50 thousand units"
+        },
+        {
+          "label": "B",
+          "text": "52.5 thousand units"
+        },
+        {
+          "label": "C",
+          "text": "53.75 thousand units"
+        },
+        {
+          "label": "D",
+          "text": "55 thousand units"
+        }
+      ],
+      "correctIndex": 2,
+      "explanation": "From the \"Annual Production of a Factory\" line chart: 2021 = 40, 2022 = 55, 2023 = 50, 2024 = 70 thousand units. Average = (40 + 55 + 50 + 70) / 4 = 215 / 4 = 53.75 thousand units.",
+      "image": "/images/aptitude/setc-line-chart.png",
+      "imageCaption": "Annual Production of a Factory",
+      "memoryTip": "Group friendly pairs first (40 + 70 = 110; 55 + 50 = 105; sum = 215), then divide 215 ÷ 4 = 53 remainder 3 ⇒ 53.75."
     }
   ],
   "threeMarks": [],
@@ -4274,7 +4462,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Net change = x + y + xy/100 = +20 − 20 + (20×−20)/100 = −4% (4% decrease)."
+              "explanation": "Apply the successive percentage formula x + y + (xy)/100 with x = +20 and y = −20: 20 − 20 + (20 × −20)/100 = −4%, which is a 4% decrease.",
+              "memoryTip": "Equal +r% then −r% ALWAYS gives a net decrease of (r²/100)% — never \"no change\" (here 20²/100 = 4% decrease)."
             },
             {
               "id": "apt-set-1-q2",
@@ -4300,7 +4489,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Total parts = 7 + 5 = 12. Girls = 48 × (5/12) = 20."
+              "explanation": "Total ratio parts = 7 + 5 = 12, so 1 part = 48 / 12 = 4 students. Girls = 5 parts = 5 × 4 = 20.",
+              "memoryTip": "Divide total by sum of ratio parts to get 1 unit, then multiply by the target part: Target = Total × (part / sum)."
             },
             {
               "id": "apt-set-1-q3",
@@ -4326,7 +4516,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Cost of 1 notebook = 450 / 15 = ₹30. Cost of 8 = 8 × 30 = ₹240."
+              "explanation": "Unit price = ₹450 / 15 = ₹30 per notebook. Therefore, 8 notebooks cost 8 × ₹30 = ₹240.",
+              "memoryTip": "Unitary method: Cost of n items = (Total cost / given qty) × n; always find the 1-unit price first."
             },
             {
               "id": "apt-set-1-q4",
@@ -4352,7 +4543,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Sum of 6 numbers = 6 × 18 = 108. Remaining sum = 108 − 28 = 80. New average = 80 / 5 = 16."
+              "explanation": "Sum of 6 numbers = 6 × 18 = 108. After removing 28, remaining sum = 108 − 28 = 80, so new average = 80 / 5 = 16.",
+              "memoryTip": "Shortcut: Removed number is +10 above the old average (28 − 18), so the remaining 5 drop by 10/5 = 2 ⇒ 18 − 2 = 16."
             },
             {
               "id": "apt-set-1-q5",
@@ -4378,7 +4570,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "A = P(1 + rt/100) ⇒ 1265 = P × 1.10 ⇒ P = 1265 / 1.10 = ₹1,150."
+              "explanation": "For simple interest, Amount A = P(1 + RT/100). Here 1,265 = P(1 + 5×2/100) = 1.10P ⇒ P = 1,265 / 1.10 = ₹1,150.",
+              "memoryTip": "SI amount is always (100 + R×T)% of Principal: here 110% = ₹1,265 ⇒ 10% = ₹115 ⇒ 100% = ₹1,150."
             },
             {
               "id": "apt-set-1-q6",
@@ -4404,7 +4597,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Combined 1-day work = 1/15 + 1/10 = 5/30 = 1/6. Total time = 6 days."
+              "explanation": "Combined 1-day work = 1/15 + 1/10 = (2 + 3)/30 = 5/30 = 1/6 of the task. Thus together they finish in 6 days.",
+              "memoryTip": "Two workers together take ab / (a + b) days: (15 × 10) / (15 + 10) = 150 / 25 = 6 days."
             },
             {
               "id": "apt-set-1-q7",
@@ -4430,7 +4624,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Speed = 180 / 12 = 15 m/s. In km/h = 15 × (18/5) = 54 km/h."
+              "explanation": "Crossing a pole covers the train’s own length: Speed = 180 m / 12 s = 15 m/s. Converting to km/h: 15 × (18/5) = 54 km/h.",
+              "memoryTip": "Memorize m/s ↔ km/h: multiply by 18/5 to get km/h, and by 5/18 to get m/s (5 m/s = 18 km/h, 15 m/s = 54 km/h)."
             },
             {
               "id": "apt-set-1-q8",
@@ -4456,7 +4651,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Remaining fraction = 1 − 3/5 = 2/5. If (2/5) × Total = 24, Total = 24 × 5 / 2 = 60 km."
+              "explanation": "Remaining fraction after 3/5 by bus = 1 − 3/5 = 2/5, which equals 24 km. Total journey = 24 × (5/2) = 60 km.",
+              "memoryTip": "Invert the remaining fraction to get the whole: if a/b of total = D, then Total = D × (b/a)."
             },
             {
               "id": "apt-set-1-q9",
@@ -4482,7 +4678,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "P(white) = 4 / (4 + 6) = 4/10 = 2/5."
+              "explanation": "Total counters = 4 white + 6 black = 10. Probability of picking white = Favourable / Total = 4/10 = 2/5.",
+              "memoryTip": "Basic probability: P(E) = Favourable outcomes / Total outcomes; always reduce the fraction to lowest terms."
             },
             {
               "id": "apt-set-1-q10",
@@ -4508,7 +4705,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Pairs with sum 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6 out of 36 ⇒ 6/36 = 1/6."
+              "explanation": "Two dice give 6 × 6 = 36 equally likely pairs. Pairs summing to 7 are (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 pairs ⇒ P = 6/36 = 1/6.",
+              "memoryTip": "Two-dice sum counts peak at 7 (6 ways) and drop by 1 for each step away from 7: ways(S) = 6 − |S − 7|."
             },
             {
               "id": "apt-set-1-q11",
@@ -4534,7 +4732,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Conclusion I restates the first premise; II is uncertain (no direct link between architects and musicians)."
+              "explanation": "Premise 1 directly guarantees Conclusion I (\"All architects are creative\"). Conclusion II does not follow because \"Some creative people are musicians\" allows musicians to lie completely outside the architects subset.",
+              "memoryTip": "In \"All A are B; Some B are C\", middle term B is undistributed — no definite link between A and C follows."
             },
             {
               "id": "apt-set-1-q12",
@@ -4560,7 +4759,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Opening one hour later implies it will open tomorrow (I follows); II contradicts the statement."
+              "explanation": "Opening \"one hour later tomorrow\" presupposes that the canteen will indeed open tomorrow (Conclusion I follows). Conclusion II (\"permanently closed\") directly contradicts the statement.",
+              "memoryTip": "A valid conclusion must strictly follow from the given statement alone — immediately eliminate any option that contradicts it."
             },
             {
               "id": "apt-set-1-q13",
@@ -4586,7 +4786,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "All laptops are electronic devices and none of those are edible ⇒ no laptop is edible (I follows)."
+              "explanation": "Since Laptops ⊂ Electronic devices and Electronic devices ∩ Edible = ∅, no laptop can be edible (Conclusion I follows). Conclusion II directly contradicts Conclusion I and fails.",
+              "memoryTip": "Syllogism rule: \"All A are B\" + \"No B is C\" ALWAYS yields \"No A is C\" (universal negative)."
             },
             {
               "id": "apt-set-1-q14",
@@ -4612,7 +4813,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Some dancers are singers and all singers are performers ⇒ those dancers are performers (I follows)."
+              "explanation": "The dancers who are singers must also be performers (since all singers are performers), so Conclusion I follows. Conclusion II (\"All performers are singers\") fails because \"All A are B\" never implies \"All B are A\".",
+              "memoryTip": "Syllogism rule: \"Some A are B\" + \"All B are C\" ⇒ \"Some A are C\"; never reverse an \"All\" statement into its converse."
             },
             {
               "id": "apt-set-1-q15",
@@ -4638,7 +4840,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Each letter shifts +1: T→U, R→S, A→B, I→J, N→O ⇒ USBJO."
+              "explanation": "Compare CLOUD → DMPVE: each letter shifts +1 (C→D, L→M, O→P, U→V, D→E). Applying +1 to TRAIN gives T→U, R→S, A→B, I→J, N→O ⇒ USBJO.",
+              "memoryTip": "Check the first and last letters first (T→U, N→O) to eliminate wrong options in 3 seconds, then verify the middle."
             },
             {
               "id": "apt-set-1-q16",
@@ -4664,7 +4867,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Each letter shifts +1: M→N, A→B, R→S, K→L, E→F, T→U ⇒ NBSLFU."
+              "explanation": "Replacing each letter of MARKET with the next alphabet letter (+1): M→N, A→B, R→S, K→L, E→F, T→U ⇒ NBSLFU.",
+              "memoryTip": "For uniform +1 shifts, scan option diffs (e.g., 3rd letter R→S) to avoid reading every option letter-by-letter."
             },
             {
               "id": "apt-set-1-q17",
@@ -4690,7 +4894,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "West + 90° clockwise = North; North + 180° anticlockwise = South."
+              "explanation": "Starting at West, turning 90° clockwise faces North; turning 180° anticlockwise from North faces South.",
+              "memoryTip": "Combine turns first: +90° CW − 180° ACW = −90° (one 90° anticlockwise turn from West → South)."
             },
             {
               "id": "apt-set-1-q18",
@@ -4716,7 +4921,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "7 m north and 7 m south cancel out vertically; net distance = 9 m west."
+              "explanation": "Walking 7 m north and 7 m south cancels vertical displacement (7 − 7 = 0 m), leaving a net displacement of 9 m west from the start.",
+              "memoryTip": "Pair opposite axes directly: Net N–S = |N − S|, Net E–W = |E − W|; shortest distance = √(ΔN–S² + ΔE–W²)."
             },
             {
               "id": "apt-set-1-q19",
@@ -4742,7 +4948,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Karan is the brother of Dev's mother Meera, so Karan is Dev's maternal uncle."
+              "explanation": "Meera is Dev’s mother and Karan is Meera’s brother. A mother’s brother is a maternal uncle, so Karan is Dev’s Uncle.",
+              "memoryTip": "Sketch a 2-level tree (↑ parent, ↔ sibling): Karan ↔ Meera ↓ Dev makes \"mother’s brother = Uncle\" instant."
             },
             {
               "id": "apt-set-1-q20",
@@ -4768,7 +4975,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Only daughter of Nisha's mother = Nisha herself. Since the man's sister is Nisha, he is Nisha's brother."
+              "explanation": "Spoken by Nisha, \"the only daughter of my mother\" refers to Nisha herself. Since the man’s sister is Nisha, the man is Nisha’s Brother.",
+              "memoryTip": "In \"pointing to\" puzzles, decode backwards from \"my\": \"only daughter of my mother\" = speaker herself (if female)."
             },
             {
               "id": "apt-set-1-q21",
@@ -4794,7 +5002,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Q's 7 parts = ₹630 ⇒ 1 part = ₹90. Total (4 + 7 = 11 parts) = 11 × 90 = ₹990."
+              "explanation": "In ratio P:Q = 4:7, Q’s 7 parts = ₹630 ⇒ 1 part = 630 / 7 = ₹90. Total sum = (4 + 7) = 11 parts = 11 × ₹90 = ₹990.",
+              "memoryTip": "Find 1-part value from the known share, then multiply by total parts: Total = Known × (Sum of parts / Known part)."
             },
             {
               "id": "apt-set-1-q22",
@@ -4820,7 +5029,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "SP = 2400 × 0.90 × 0.95 = 2160 × 0.95 = ₹2,052."
+              "explanation": "After a 10% discount: ₹2,400 × 0.90 = ₹2,160. After a further 5% discount: ₹2,160 × 0.95 = ₹2,052.",
+              "memoryTip": "Never add successive discounts (10% + 5% ≠ 15%); multiply remaining fractions: SP = MP × (1 − d₁)(1 − d₂)."
             },
             {
               "id": "apt-set-1-q23",
@@ -4846,7 +5056,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Side = 68 / 4 = 17 cm. Area = 17² = 289 cm²."
+              "explanation": "Perimeter of a square = 4 × side = 68 cm ⇒ side = 68 / 4 = 17 cm. Area = side² = 17² = 289 cm².",
+              "memoryTip": "Square shortcut: Area = (Perimeter / 4)²; memorizing squares up to 25² (17² = 289) saves precious exam seconds."
             },
             {
               "id": "apt-set-1-q24",
@@ -4872,7 +5083,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Net rate = 1/8 − 1/24 = 2/24 = 1/12 tank/hr ⇒ 12 hours."
+              "explanation": "Filling rate = +1/8 tank/hr and leak rate = −1/24 tank/hr. Net rate = 1/8 − 1/24 = (3 − 1)/24 = 2/24 = 1/12 tank/hr ⇒ 12 hours.",
+              "memoryTip": "Inlet + leak net fill time = (a × b) / (b − a) = (8 × 24) / (24 − 8) = 192 / 16 = 12 hours."
             },
             {
               "id": "apt-set-1-q25",
@@ -4898,7 +5110,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "40 min = 40/60 = 2/3 hr. Distance = 18 × (2/3) = 12 km."
+              "explanation": "Convert time to hours: 40 min = 40/60 = 2/3 hr. Distance = Speed × Time = 18 × (2/3) = 12 km.",
+              "memoryTip": "Always match speed and time units before multiplying: minutes ÷ 60 = hours (40 min = 2/3 hr, 45 min = 3/4 hr)."
             },
             {
               "id": "apt-set-1-q26",
@@ -4924,7 +5137,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "From 9:20 a.m. to 12:20 p.m. is 3 h; 12:05 p.m. is 15 min earlier ⇒ 2 h 45 min."
+              "explanation": "From 9:20 a.m. to 11:20 a.m. is 2 hours; from 11:20 a.m. to 12:05 p.m. is 45 minutes. Total journey = 2 h 45 min.",
+              "memoryTip": "Jump to the same minute mark first (9:20 → 12:20 = 3 h), then adjust the difference (−15 min = 2 h 45 min)."
             },
             {
               "id": "apt-set-1-q27",
@@ -4950,7 +5164,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Sum = 19 × 4 = 76. x = 76 − (14 + 18 + 21) = 76 − 53 = 23."
+              "explanation": "Mean of 4 values is 19 ⇒ Total sum = 4 × 19 = 76. Sum of known values = 14 + 18 + 21 = 53 ⇒ x = 76 − 53 = 23.",
+              "memoryTip": "Deviation trick: sum of deviations from mean 19 must be 0 ⇒ (−5) + (−1) + (+2) + (x − 19) = 0 ⇒ x = 19 + 4 = 23."
             },
             {
               "id": "apt-set-1-q28",
@@ -4976,7 +5191,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "12 face cards (J, Q, K of 4 suits) out of 52 ⇒ 12/52 = 3/13."
+              "explanation": "A standard 52-card deck has 12 face cards (Jack, Queen, King across 4 suits). Probability = 12/52 = 3/13.",
+              "memoryTip": "Every suit has identical composition (3 face cards out of 13), so P(face card) = 3/13 without even multiplying by 4."
             },
             {
               "id": "apt-set-1-q29",
@@ -5002,7 +5218,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Some writers are poets and no poet is careless ⇒ some writers are not careless (I follows)."
+              "explanation": "Those writers who are poets cannot be careless (since no poet is careless), so Conclusion I (\"Some writers are not careless\") follows. Conclusion II (\"All writers are poets\") overgeneralizes from \"some\" and does not follow.",
+              "memoryTip": "Syllogism rule: \"Some A are B\" + \"No B is C\" ⇒ \"Some A are not C\"; \"Some\" never implies \"All\"."
             },
             {
               "id": "apt-set-1-q30",
@@ -5028,7 +5245,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Each letter shifts +2: B→D, I→K, R→T, D→F ⇒ DKTF."
+              "explanation": "Compare FISH → HKUJ: each letter shifts +2 (F→H, I→K, S→U, H→J). Applying +2 to BIRD gives B→D, I→K, R→T, D→F ⇒ DKTF.",
+              "memoryTip": "Use EJOTY (5-10-15-20-25) letter positions to spot shifts fast: F(6)→H(8) means +2, so D(4)→F(6) confirms DKTF."
             },
             {
               "id": "apt-set-1-q31",
@@ -5054,7 +5272,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "A is father of B and D (siblings), and C is A's wife ⇒ C is D's mother."
+              "explanation": "A is the father of B, and D is B’s brother, so A is D’s father as well. Since C is A’s wife, C is D’s Mother.",
+              "memoryTip": "Siblings share the same parents: once A is father of B and B ↔ D, A’s wife C is automatically mother of both."
             },
             {
               "id": "apt-set-1-q32",
@@ -5080,7 +5299,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shortest distance = √(4² + 3²) = √25 = 5 km."
+              "explanation": "Moving 4 km east and 3 km north forms a right-angled triangle. Shortest distance = √(4² + 3²) = √(16 + 9) = √25 = 5 km.",
+              "memoryTip": "Recognize classic Pythagorean triples instantly: (3,4,5), (5,12,13), (8,15,17) — no square-root arithmetic needed."
             },
             {
               "id": "apt-set-1-q33",
@@ -5106,7 +5326,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "35% of 240 = (35/100) × 240 = 84."
+              "explanation": "Items sold on Saturday = 35% of 240 = (35/100) × 240 = 0.35 × 240 = 84 items.",
+              "memoryTip": "Split percentages mentally: 35% of 240 = 30% (72) + 5% (12) = 84."
             },
             {
               "id": "apt-set-1-q34",
@@ -5132,7 +5353,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Increase = 19,800 − 18,000 = 1,800. % increase = (1,800 / 18,000) × 100 = 10%."
+              "explanation": "Salary increase = ₹19,800 − ₹18,000 = ₹1,800. Percentage increase = (1,800 / 18,000) × 100 = 10%.",
+              "memoryTip": "Always divide by the ORIGINAL (base) value: % change = [(New − Old) / Old] × 100."
             },
             {
               "id": "apt-set-1-q35",
@@ -5158,7 +5380,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Ratio A:B = 6000:8000 = 3:4. B's share = 7000 × (4/7) = ₹4,000."
+              "explanation": "Investment ratio A:B = 6,000:8,000 = 3:4 (total 7 parts). B’s share = (4/7) × ₹7,000 = ₹4,000.",
+              "memoryTip": "For equal investment durations, profit splits in the exact capital ratio; cancel common zeros first (6:8 → 3:4)."
             },
             {
               "id": "apt-set-1-q36",
@@ -5184,7 +5407,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Downstream speed = Distance / Time = 30 / 2 = 15 km/h."
+              "explanation": "Downstream speed = Distance / Time = 30 km / 2 hours = 15 km/h.",
+              "memoryTip": "Downstream speed = still-water speed + stream speed (u + v), and whenever total distance & time are given, just use D/T."
             },
             {
               "id": "apt-set-1-q37",
@@ -5210,7 +5434,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Men × Days = constant ⇒ 8 × 15 = N × 10 ⇒ N = 120 / 10 = 12 people."
+              "explanation": "Total work (People × Days) stays constant: 8 × 15 = N × 10 ⇒ 120 = 10N ⇒ N = 12 people.",
+              "memoryTip": "Inverse proportion rule (M₁D₁ = M₂D₂): cutting days to 2/3 requires 3/2 as many workers (8 × 3/2 = 12)."
             },
             {
               "id": "apt-set-1-q38",
@@ -5236,7 +5461,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "Non-blue balls = 3 + 5 = 8 out of 10 ⇒ 8/10 = 4/5."
+              "explanation": "Total balls = 3 + 5 + 2 = 10. Non-blue balls = 3 yellow + 5 green = 8, so P(not blue) = 8/10 = 4/5.",
+              "memoryTip": "Complement rule: P(not E) = 1 − P(E) = 1 − 2/10 = 8/10 = 4/5."
             },
             {
               "id": "apt-set-1-q39",
@@ -5262,7 +5488,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Conclusion I restates the first premise; II is not guaranteed from 'some'."
+              "explanation": "Premise 1 directly guarantees Conclusion I (\"All rivers are water bodies\"). Conclusion II (\"Some rivers are polluted\") does not follow because the polluted water bodies could all be lakes or seas outside rivers.",
+              "memoryTip": "Beware the undistributed middle term (\"water bodies\"): \"All A are B; Some B are C\" never guarantees \"Some A are C\"."
             },
             {
               "id": "apt-set-1-q40",
@@ -5288,7 +5515,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Each letter shifts +1: S→T, O→P, U→V, T→U, H→I ⇒ TPVUI."
+              "explanation": "Compare NORTH → OPSUI: every letter shifts +1 (N→O, O→P, R→S, T→U, H→I). Applying +1 to SOUTH gives S→T, O→P, U→V, T→U, H→I ⇒ TPVUI.",
+              "memoryTip": "NORTH and SOUTH share their last 3 letters (-RTH vs -UTH); checking just S→T and U→V narrows the answer immediately."
             }
           ]
         },
@@ -5320,9 +5548,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "From the line chart: 2021=32, 2022=46, 2023=42, 2024=62. Highest is 2024.",
+              "explanation": "From the \"Year-wise Production\" line chart: 2021 = 32, 2022 = 46, 2023 = 42, and 2024 = 62 thousand units. The highest peak is in 2024.",
               "image": "/images/aptitude/set-a-line-chart.png",
-              "imageCaption": "Year-wise Production"
+              "imageCaption": "Year-wise Production",
+              "memoryTip": "For highest/lowest line-chart questions, scan the vertical peak directly and double-check its printed data label."
             },
             {
               "id": "apt-set-1-q42",
@@ -5348,9 +5577,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "2021 (32) + 2023 (42) = 74 thousand units.",
+              "explanation": "From the line chart, 2021 = 32 thousand units and 2023 = 42 thousand units. Combined total = 32 + 42 = 74 thousand.",
               "image": "/images/aptitude/set-a-line-chart.png",
-              "imageCaption": "Year-wise Production"
+              "imageCaption": "Year-wise Production",
+              "memoryTip": "Always check the Y-axis unit label (\"thousand units\") before matching your sum to the options."
             },
             {
               "id": "apt-set-1-q43",
@@ -5376,9 +5606,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Average = (32 + 46 + 42 + 62) / 4 = 182 / 4 = 45.5 thousand.",
+              "explanation": "From the \"Year-wise Production\" line chart, values are 32, 46, 42, and 62 thousand. Average = (32 + 46 + 42 + 62) / 4 = 182 / 4 = 45.5 thousand.",
               "image": "/images/aptitude/set-a-line-chart.png",
-              "imageCaption": "Year-wise Production"
+              "imageCaption": "Year-wise Production",
+              "memoryTip": "Group friendly pairs first (32 + 62 = 94; 46 + 42 = 88; 94 + 88 = 182) and halve twice to divide by 4 cleanly."
             },
             {
               "id": "apt-set-1-q44",
@@ -5404,9 +5635,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "% increase = ((62 − 32) / 32) × 100 = (30 / 32) × 100 = 93.75%.",
+              "explanation": "Production rose from 32 (2021) to 62 (2024), an increase of 30. % increase = (30 / 32) × 100 = (15 / 16) × 100 = 93.75%.",
               "image": "/images/aptitude/set-a-line-chart.png",
-              "imageCaption": "Year-wise Production"
+              "imageCaption": "Year-wise Production",
+              "memoryTip": "Use fraction complements: 30/32 = 1 − 2/32 = 1 − 1/16 = 100% − 6.25% = 93.75% (no long division needed!)."
             },
             {
               "id": "apt-set-1-q45",
@@ -5432,9 +5664,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Production dropped from 46 (2022) to 42 (2023) in 2023.",
+              "explanation": "Year-to-year changes: 2021→2022 rose (32→46), 2022→2023 fell (46→42), and 2023→2024 rose (42→62). Only 2023 recorded a fall.",
               "image": "/images/aptitude/set-a-line-chart.png",
-              "imageCaption": "Year-wise Production"
+              "imageCaption": "Year-wise Production",
+              "memoryTip": "On a line chart, any downward-sloping segment marks a year-over-year decrease at its right endpoint."
             }
           ],
           "image": "/images/aptitude/set-a-line-chart.png",
@@ -5468,9 +5701,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "From the bar chart: P=28, Q=35, R=22, S=40, T=25. Highest is S (40).",
+              "explanation": "From the \"Units Processed by Teams\" bar chart: P = 28, Q = 35, R = 22, S = 40, T = 25. Team S processed the greatest number (40 units).",
               "image": "/images/aptitude/set-a-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Read the tallest bar and verify its exact numeric label on top to avoid visual parallax errors."
             },
             {
               "id": "apt-set-1-q47",
@@ -5496,9 +5730,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "P + T = 28 + 25 = 53 units.",
+              "explanation": "From the bar chart, Team P = 28 units and Team T = 25 units. Combined total = 28 + 25 = 53 units.",
               "image": "/images/aptitude/set-a-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Double-check team letters along the X-axis (P is 1st, T is 5th) before adding bar heights."
             },
             {
               "id": "apt-set-1-q48",
@@ -5524,9 +5759,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "S − R = 40 − 22 = 18 units.",
+              "explanation": "From the bar chart, Team S = 40 units and Team R = 22 units. Difference = 40 − 22 = 18 units.",
               "image": "/images/aptitude/set-a-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Bar-chart difference questions simply subtract the two exact bar labels: always verify you picked the right letters."
             },
             {
               "id": "apt-set-1-q49",
@@ -5552,9 +5788,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Average = (28 + 35 + 22 + 40 + 25) / 5 = 150 / 5 = 30.",
+              "explanation": "Total across all 5 teams = 28 + 35 + 22 + 40 + 25 = 150 units. Average = 150 / 5 = 30 units.",
               "image": "/images/aptitude/set-a-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Pair complementary digits (28+22=50, 35+25=60, +40=150) — dividing by 5 is just doubling and dropping a zero."
             },
             {
               "id": "apt-set-1-q50",
@@ -5580,9 +5817,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "P + 7 = 28 + 7 = 35, which is Team Q.",
+              "explanation": "Team P processed 28 units, so 7 units more is 28 + 7 = 35 units, which matches Team Q on the bar chart.",
               "image": "/images/aptitude/set-a-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Compute the target value first (28 + 7 = 35), then scan the bar tops for that exact number."
             }
           ],
           "image": "/images/aptitude/set-a-bar-chart.png",
@@ -5616,9 +5854,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Transport = 35%, Food = 30%, Books = 20%, Other = 15%. Largest is Transport.",
+              "explanation": "From the \"Monthly Spending Distribution\" pie chart: Transport = 35%, Food = 30%, Books = 20%, Other = 15%. Transport has the largest share (35%).",
               "image": "/images/aptitude/set-a-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "Always verify the pie slices sum to 100% (35 + 30 + 20 + 15 = 100%) and trust printed % labels over visual slice size."
             },
             {
               "id": "apt-set-1-q52",
@@ -5644,9 +5883,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Food = 30% of ₹24,000 = ₹7,200.",
+              "explanation": "From the pie chart, Food accounts for 30%. Food spending = 30% of ₹24,000 = 0.30 × 24,000 = ₹7,200.",
               "image": "/images/aptitude/set-a-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "Find 10% first (drop one zero: ₹2,400), then multiply by 3 for 30% ⇒ ₹7,200 in 2 seconds."
             },
             {
               "id": "apt-set-1-q53",
@@ -5672,9 +5912,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Books (20%) + Other (15%) = 35%.",
+              "explanation": "From the pie chart, Books = 20% and Other = 15%. Combined share = 20% + 15% = 35%.",
               "image": "/images/aptitude/set-a-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "Combined pie-chart percentages add directly — no need to convert to rupee amounts unless asked."
             },
             {
               "id": "apt-set-1-q54",
@@ -5700,9 +5941,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Transport angle = 35% of 360° = 0.35 × 360° = 126°.",
+              "explanation": "From the pie chart, Transport = 35%. Central angle = 35% of 360° = (35/100) × 360° = 35 × 3.6° = 126°.",
               "image": "/images/aptitude/set-a-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "Pie-chart golden rule: 1% = 3.6° (and 5% = 18°, 10% = 36°), so 35% = 7 × 18° = 126°."
             },
             {
               "id": "apt-set-1-q55",
@@ -5728,9 +5970,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Books (20%) = ₹4,800 ⇒ Total = 4800 × 5 = ₹24,000.",
+              "explanation": "From the pie chart, Books = 20% = 1/5 of total spending. Since 20% = ₹4,800, Total = ₹4,800 × 5 = ₹24,000.",
               "image": "/images/aptitude/set-a-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "To recover 100% from a slice, multiply by (100 / slice%): 20% ⇒ ×5, 25% ⇒ ×4, 10% ⇒ ×10."
             }
           ],
           "image": "/images/aptitude/set-a-pie-chart.png",
@@ -5764,7 +6007,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "From table: Q1=140, Q2=160, Q3=150, Q4=190. Most in Q4."
+              "explanation": "From the table: Q1 = 140, Q2 = 160, Q3 = 150, Q4 = 190. The highest number of orders was recorded in Q4 (190).",
+              "memoryTip": "Scan the full row left-to-right before locking in the max so you don’t miss a higher value in the final column."
             },
             {
               "id": "apt-set-1-q57",
@@ -5790,7 +6034,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Q1 + Q3 = 140 + 150 = 290."
+              "explanation": "From the table, Q1 = 140 orders and Q3 = 150 orders. Together: 140 + 150 = 290 orders.",
+              "memoryTip": "Watch non-adjacent columns (Q1 and Q3) carefully so you don’t accidentally add Q1 and Q2."
             },
             {
               "id": "apt-set-1-q58",
@@ -5816,7 +6061,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Average = (140 + 160 + 150 + 190) / 4 = 640 / 4 = 160."
+              "explanation": "Sum of all 4 quarters = 140 + 160 + 150 + 190 = 640 orders. Average per quarter = 640 / 4 = 160 orders.",
+              "memoryTip": "Assumed-mean shortcut around 160: deviations are (−20) + 0 + (−10) + (+30) = 0, proving average = 160 instantly."
             },
             {
               "id": "apt-set-1-q59",
@@ -5842,7 +6088,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Q4 − Q2 = 190 − 160 = 30."
+              "explanation": "From the table, Q4 = 190 orders and Q2 = 160 orders. Excess = 190 − 160 = 30 orders.",
+              "memoryTip": "\"By how many did A exceed B\" means absolute difference (A − B), NOT percentage difference."
             },
             {
               "id": "apt-set-1-q60",
@@ -5868,7 +6115,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "From the table, Q1 = 140 and Q4 = 190 ⇒ ratio = 140:190 = 14:19."
+              "explanation": "From the table, Q1 = 140 and Q4 = 190. Dividing both by 10 gives the simplified ratio 140 : 190 = 14 : 19.",
+              "memoryTip": "Preserve the exact order asked (\"Q1 to Q4\" = Q1 : Q4) and divide by the GCD (here 10; 19 is prime so 14:19 is lowest)."
             }
           ],
           "tableMarkdown": "| Period | Q1 | Q2 | Q3 | Q4 |\n|---|---:|---:|---:|---:|\n| Orders / Visitors | 140 | 160 | 150 | 190 |"
@@ -5909,7 +6157,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "8% of 750 = 60. New price = 750 − 60 = ₹690."
+              "explanation": "Discount = 8% of ₹750 = (8/100) × 750 = ₹60. New price = ₹750 − ₹60 = ₹690.",
+              "memoryTip": "Percentage symmetry trick: 8% of 750 = 750% of 8 = 7.5 × 8 = 60, then subtract from 750 ⇒ ₹690."
             },
             {
               "id": "apt-set-2-q2",
@@ -5935,7 +6184,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Total parts = 3 + 8 = 11. Red flags = 55 × (3/11) = 15."
+              "explanation": "Total ratio parts = 3 + 8 = 11, so 1 part = 55 / 11 = 5 flags. Red flags = 3 parts = 3 × 5 = 15.",
+              "memoryTip": "Red = Total × [red / (red + blue)] = 55 × (3/11) = 15; check that 15 + 40 = 55."
             },
             {
               "id": "apt-set-2-q3",
@@ -5961,7 +6211,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "12 eggs = ₹72 ⇒ 1 egg = ₹6 ⇒ 20 eggs = 20 × 6 = ₹120."
+              "explanation": "1 dozen = 12 eggs costing ₹72 ⇒ 1 egg = 72 / 12 = ₹6. Therefore, 20 eggs cost 20 × ₹6 = ₹120.",
+              "memoryTip": "Remember 1 dozen = 12 (1 score = 20, 1 gross = 144); find unit cost first, then scale by the new quantity."
             },
             {
               "id": "apt-set-2-q4",
@@ -5987,7 +6238,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Change in sum = 16 − 30 = −14. Change in average = −14 / 7 = −2. New avg = 24 − 2 = 22."
+              "explanation": "Replacing 30 with 16 changes the sum by 16 − 30 = −14. Across 7 values, average shifts by −14 / 7 = −2 ⇒ 24 − 2 = 22.",
+              "memoryTip": "Replacement shortcut: New Avg = Old Avg + (New Value − Old Value) / n — never waste time computing the full sum."
             },
             {
               "id": "apt-set-2-q5",
@@ -6013,7 +6265,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "SI = (3600 × 7.5 × 2) / 100 = ₹540."
+              "explanation": "Simple Interest SI = (P × R × T) / 100 = (3,600 × 7.5 × 2) / 100 = 36 × 15 = ₹540.",
+              "memoryTip": "Multiply R × T first (7.5 × 2 = 15%): 15% of 3,600 = 10% (360) + 5% (180) = ₹540."
             },
             {
               "id": "apt-set-2-q6",
@@ -6039,7 +6292,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Combined rate = 1/6 + 1/12 = 3/12 = 1/4 ⇒ 4 hours."
+              "explanation": "Combined 1-hour fill rate = 1/6 + 1/12 = (2 + 1)/12 = 3/12 = 1/4 of the reservoir. Time together = 4 hours.",
+              "memoryTip": "When one pipe takes twice as long as another (a and 2a), together they always take (2/3)a: (2/3) × 6 = 4 hours."
             },
             {
               "id": "apt-set-2-q7",
@@ -6065,7 +6319,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Speed = 240 / 16 = 15 m/s = 15 × (18/5) = 54 km/h."
+              "explanation": "Speed = Distance / Time = 240 m / 16 s = 15 m/s. Converting to km/h: 15 × (18/5) = 54 km/h.",
+              "memoryTip": "A signal post has negligible width, so distance = train length; multiply m/s by 18/5 to get km/h."
             },
             {
               "id": "apt-set-2-q8",
@@ -6091,7 +6346,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "1 hr 36 min = 1.6 hr. Speed = 96 / 1.6 = 60 km/h."
+              "explanation": "Convert time to hours: 1 hr 36 min = 1 + 36/60 = 1.6 hours (8/5 hr). Average speed = 96 / 1.6 = 60 km/h.",
+              "memoryTip": "36 min = 36/60 = 0.6 hr (every 6 min = 0.1 hr), so 1 h 36 m = 1.6 hr = 8/5 hr ⇒ 96 × 5/8 = 60 km/h."
             },
             {
               "id": "apt-set-2-q9",
@@ -6117,7 +6373,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Total outcomes = 2³ = 8. Only TTT has 3 tails ⇒ 1/8."
+              "explanation": "Tossing a fair coin 3 times yields 2³ = 8 equally likely outcomes. Only 1 outcome (TTT) has three tails ⇒ P = 1/8.",
+              "memoryTip": "Independent tosses multiply: P(T, T, T) = (1/2) × (1/2) × (1/2) = (1/2)³ = 1/8."
             },
             {
               "id": "apt-set-2-q10",
@@ -6143,7 +6400,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Primes from 1 to 10: {2, 3, 5, 7} (4 numbers). Probability = 4/10 = 2/5."
+              "explanation": "Prime numbers from 1 to 10 are {2, 3, 5, 7} (4 primes; note 1 is neither prime nor composite). Probability = 4/10 = 2/5.",
+              "memoryTip": "Classic exam trap: 1 is NOT prime and 2 IS the only even prime — always count {2, 3, 5, 7} carefully."
             },
             {
               "id": "apt-set-2-q11",
@@ -6169,7 +6427,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Conclusion I restates the first premise; II is uncertain."
+              "explanation": "Premise 1 directly guarantees Conclusion I (\"All nurses are trained\"). Conclusion II (\"Some nurses are volunteers\") does not follow because the trained volunteers need not overlap with nurses.",
+              "memoryTip": "Draw two separate circles (Nurses, Volunteers) inside Trained — if a valid Venn diagram disproves a conclusion, it fails."
             },
             {
               "id": "apt-set-2-q12",
@@ -6195,7 +6454,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Closing at 10:00 a.m. implies candidates should arrive before 10:00 a.m. (I follows)."
+              "explanation": "Because the exam hall doors close at 10:00 a.m., candidates must arrive before 10:00 a.m. to enter (Conclusion I follows). Conclusion II (\"cancelled\") contradicts the statement.",
+              "memoryTip": "In Statement–Conclusion questions, test if the conclusion is a direct practical consequence (I) vs an unsupported contradiction (II)."
             },
             {
               "id": "apt-set-2-q13",
@@ -6221,7 +6481,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Some books are novels and all novels are fiction ⇒ some books are fiction (I follows)."
+              "explanation": "Books that are novels must also be fiction (since all novels are fiction), so Conclusion I (\"Some books are fiction\") follows. Conclusion II (\"All books are fiction\") fails because non-novel books can be non-fiction.",
+              "memoryTip": "\"Some A are B\" + \"All B are C\" guarantees ONLY \"Some A are C\" — never upgrade \"Some\" to \"All\"."
             },
             {
               "id": "apt-set-2-q14",
@@ -6247,7 +6508,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "All glass is transparent and no metal is transparent ⇒ no glass object is metal (I follows)."
+              "explanation": "All glass objects lie inside Transparent, while Metal is completely disjoint from Transparent ⇒ Glass and Metal cannot overlap, so Conclusion I (\"No glass object is metal\") follows and II fails.",
+              "memoryTip": "Re-order premises into a chain: \"All Glass are Transparent\" + \"No Transparent is Metal\" ⇒ \"No Glass is Metal\"."
             },
             {
               "id": "apt-set-2-q15",
@@ -6273,7 +6535,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shift +1 each letter: P→Q, L→M, A→B, N→O, E→F ⇒ QMBOF."
+              "explanation": "Shifting each letter of PLANE forward by +1 gives: P→Q, L→M, A→B, N→O, E→F ⇒ QMBOF.",
+              "memoryTip": "Write the target word vertically and step +1 letter by letter; cross-check the middle letters (L→M, N→O) against distractors."
             },
             {
               "id": "apt-set-2-q16",
@@ -6299,7 +6562,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shift +2 each letter: H→J, O→Q, U→W, S→U, E→G ⇒ JQWUG."
+              "explanation": "Shifting each letter of HOUSE forward by +2 gives: H→J, O→Q, U→W, S→U, E→G ⇒ JQWUG.",
+              "memoryTip": "Count +2 cleanly (skip one letter in between: H[i]J, O[p]Q, U[v]W, S[t]U, E[f]G) to avoid off-by-one slips."
             },
             {
               "id": "apt-set-2-q17",
@@ -6325,7 +6589,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "South → left (East) → right (South) → right (West)."
+              "explanation": "Starting at South: 1st turn Left → East; 2nd turn Right → South; 3rd turn Right → West.",
+              "memoryTip": "Cancel opposite turns first! One Left + one Right = 0, leaving a single Right turn (90° CW) from South → West."
             },
             {
               "id": "apt-set-2-q18",
@@ -6351,7 +6616,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "11 m west and 11 m east cancel out; net distance = 5 m south."
+              "explanation": "Moving 11 m west and then 11 m east cancels out horizontal movement (11 − 11 = 0 m), leaving a net displacement of 5 m south from the start.",
+              "memoryTip": "Equal opposite moves (11 m W and 11 m E) cancel completely — the answer is simply the remaining perpendicular leg (5 m)."
             },
             {
               "id": "apt-set-2-q19",
@@ -6377,7 +6643,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Kavita is the mother of Pooja's father Ramesh ⇒ Kavita is Pooja's grandmother."
+              "explanation": "Ramesh is Pooja’s father, and Ramesh is Kavita’s son ⇒ Kavita is the mother of Pooja’s father, making Kavita Pooja’s Grandmother.",
+              "memoryTip": "Count generations: Pooja (0) ↑ Ramesh (+1, father) ↑ Kavita (+2, female parent) ⇒ paternal Grandmother."
             },
             {
               "id": "apt-set-2-q20",
@@ -6403,7 +6670,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Arun's father's mother is Arun's grandmother."
+              "explanation": "Arun’s father’s mother is the female parent of Arun’s father — two generations above Arun on the paternal side — so she is Arun’s Grandmother.",
+              "memoryTip": "Break possessive chains right-to-left: \"my father’s mother\" = parent of father = paternal Grandmother."
             },
             {
               "id": "apt-set-2-q21",
@@ -6429,7 +6697,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Largest share (5 parts) = ₹450 ⇒ 1 part = ₹90. Total (2+3+5 = 10 parts) = ₹900."
+              "explanation": "In ratio 2:3:5, the largest share is 5 parts = ₹450 ⇒ 1 part = 450 / 5 = ₹90. Total amount = (2 + 3 + 5) = 10 parts = 10 × ₹90 = ₹900.",
+              "memoryTip": "Notice 5 is exactly half of (2 + 3 + 5 = 10), so the largest share is 50% of the total ⇒ Total = 2 × ₹450 = ₹900."
             },
             {
               "id": "apt-set-2-q22",
@@ -6455,7 +6724,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "SP = 1500 × (1 − 0.12) = 1500 × 0.88 = ₹1,320."
+              "explanation": "Loss = 12% of ₹1,500 = ₹180. Selling Price SP = CP × (1 − 0.12) = 1,500 × 0.88 = ₹1,320.",
+              "memoryTip": "Compute 10% (150) + 2% (30) = 180 and subtract from CP (1,500 − 180 = ₹1,320) to avoid long decimal multiplication."
             },
             {
               "id": "apt-set-2-q23",
@@ -6481,7 +6751,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Diagonal = √(15² + 8²) = √(225 + 64) = √289 = 17 cm."
+              "explanation": "By Pythagoras’ theorem, Diagonal = √(l² + b²) = √(15² + 8²) = √(225 + 64) = √289 = 17 cm.",
+              "memoryTip": "Spot the standard (8, 15, 17) Pythagorean triple immediately — diagonal = 17 cm with zero calculation."
             },
             {
               "id": "apt-set-2-q24",
@@ -6507,7 +6778,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Work done = 5/20 = 1/4. Remaining = 1 − 1/4 = 3/4."
+              "explanation": "In 5 days, A completes 5/20 = 1/4 of the task. Remaining fraction = 1 − 1/4 = 3/4.",
+              "memoryTip": "Read carefully whether the question asks for work DONE (t/T = 1/4) or work REMAINING (1 − t/T = 3/4)."
             },
             {
               "id": "apt-set-2-q25",
@@ -6533,7 +6805,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Time = Distance / Speed = 210 / 70 = 3 hours."
+              "explanation": "Time = Distance / Speed = 210 km / 70 km/h = 3 hours.",
+              "memoryTip": "Use the DST triangle (D = S × T): check that units match (km and km/h → hours), then divide 210 ÷ 70 = 3."
             },
             {
               "id": "apt-set-2-q26",
@@ -6559,7 +6832,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Average speed for equal distances = 2ab/(a+b) = (2×30×60)/(30+60) = 3600/90 = 40 km/h."
+              "explanation": "For two equal distances at speeds a = 30 and b = 60 km/h, Average Speed = 2ab/(a + b) = (2 × 30 × 60)/(30 + 60) = 3,600 / 90 = 40 km/h.",
+              "memoryTip": "NEVER take the arithmetic mean (45 km/h) for equal distances! Always use the harmonic mean 2ab/(a + b), which is always smaller."
             },
             {
               "id": "apt-set-2-q27",
@@ -6585,7 +6859,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Middle (3rd) of 5 consecutive even numbers is 26 ⇒ numbers are 22, 24, 26, 28, 30. Largest = 30."
+              "explanation": "For an odd count (5) of consecutive even numbers, the average equals the middle (3rd) number = 26. The sequence is 22, 24, 26, 28, 30 ⇒ largest = 30.",
+              "memoryTip": "For n consecutive even/odd numbers with average M, Largest = M + (n − 1) and Smallest = M − (n − 1) ⇒ 26 + 4 = 30."
             },
             {
               "id": "apt-set-2-q28",
@@ -6611,7 +6886,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "P(purple) = 5 / (7 + 5) = 5/12."
+              "explanation": "Total balls = 7 orange + 5 purple = 12. Probability of selecting a purple ball = 5/12.",
+              "memoryTip": "Always sum ALL categories for the denominator first (7 + 5 = 12), not just the other colour."
             },
             {
               "id": "apt-set-2-q29",
@@ -6637,7 +6913,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Some students are athletes and all athletes exercise daily ⇒ some students exercise daily (I follows)."
+              "explanation": "Students who are athletes must exercise daily (since all athletes do), so Conclusion I (\"Some students exercise daily\") follows. Conclusion II (\"All students exercise daily\") fails because non-athlete students are not covered.",
+              "memoryTip": "\"Some A are B\" + \"All B are C\" ALWAYS implies \"Some A are C\" — never \"All A are C\"."
             },
             {
               "id": "apt-set-2-q30",
@@ -6663,7 +6940,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shift +1 each letter: W→X, I→J, N→O, D→E ⇒ XJOE."
+              "explanation": "Compare RAIN → SBJO: every letter shifts +1 (R→S, A→B, I→J, N→O). Applying +1 to WIND gives W→X, I→J, N→O, D→E ⇒ XJOE.",
+              "memoryTip": "Verify the shift on the first and last letters (R→S, N→O ⇒ +1), then encode W→X and D→E to lock onto XJOE fast."
             },
             {
               "id": "apt-set-2-q31",
@@ -6689,7 +6967,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "M is sister of N and N is son of T ⇒ M is T's daughter."
+              "explanation": "N is T’s son and M is N’s sister (female sibling), so M is also T’s child — specifically, T’s Daughter.",
+              "memoryTip": "Gender of T does not matter here: regardless of whether T is father or mother, the sister of T’s son is T’s Daughter."
             },
             {
               "id": "apt-set-2-q32",
@@ -6715,7 +6994,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "6 km north and 6 km south cancel; person ends up 8 km east of start."
+              "explanation": "6 km north and 6 km south cancel vertically (0 km N–S), leaving the person 8 km due East of the starting point.",
+              "memoryTip": "Watch the question phrasing: \"from the starting point\" asks where the person IS relative to start (East), not which way they face."
             },
             {
               "id": "apt-set-2-q33",
@@ -6741,7 +7021,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "15% of 2,400 = 0.15 × 2400 = 360 households."
+              "explanation": "Solar households = 15% of 2,400 = (15/100) × 2,400 = 15 × 24 = 360 households.",
+              "memoryTip": "Split 15% into 10% + 5%: 10% of 2,400 = 240, half of that (5%) = 120 ⇒ 240 + 120 = 360."
             },
             {
               "id": "apt-set-2-q34",
@@ -6767,7 +7048,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "SP = 40 × 18 = ₹720. Profit = 720 − 600 = ₹120."
+              "explanation": "Total Cost Price CP = ₹600. Total Selling Price SP = 40 × ₹18 = ₹720. Total Profit = SP − CP = 720 − 600 = ₹120.",
+              "memoryTip": "Or use per-unit profit: CP per pen = 600/40 = ₹15, profit/pen = 18 − 15 = ₹3 ⇒ 40 × 3 = ₹120."
             },
             {
               "id": "apt-set-2-q35",
@@ -6793,7 +7075,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Rate = (SI × 100) / (P × T) = (375 × 100) / (2500 × 3) = 37500 / 7500 = 5%."
+              "explanation": "From SI = (P × R × T)/100, Rate R = (SI × 100)/(P × T) = (375 × 100)/(2,500 × 3) = 37,500 / 7,500 = 5% per annum.",
+              "memoryTip": "Find 1-year interest first: 375 / 3 = ₹125/yr, then express as % of ₹2,500 ⇒ (125 / 2,500) × 100 = 5%."
             },
             {
               "id": "apt-set-2-q36",
@@ -6819,7 +7102,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Upstream speed = Still water − Stream = 12 − 3 = 9 km/h."
+              "explanation": "Upstream speed = Speed in still water − Speed of stream = 12 − 3 = 9 km/h.",
+              "memoryTip": "Upstream fights the current (u − v); Downstream rides the current (u + v). Watch out for the 15 km/h distractor!"
             },
             {
               "id": "apt-set-2-q37",
@@ -6845,7 +7129,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Per machine = 450 / 9 = 50 units. For 12 machines = 12 × 50 = 600 units."
+              "explanation": "Output per machine = 450 / 9 = 50 units/day. For 12 similar machines: 12 × 50 = 600 units.",
+              "memoryTip": "Direct proportion shortcut: machines scale by 12/9 = 4/3, so output = 450 × 4/3 = 600 units."
             },
             {
               "id": "apt-set-2-q38",
@@ -6871,7 +7156,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Multiples of 4 in 1..12: {4, 8, 12} = 3 numbers. Probability = 3/12 = 1/4."
+              "explanation": "Multiples of 4 between 1 and 12 are {4, 8, 12} (3 numbers out of 12). Probability = 3/12 = 1/4.",
+              "memoryTip": "Count multiples of k in 1..N quickly via floor(N / k) = floor(12 / 4) = 3, then divide by N ⇒ 3/12 = 1/4."
             },
             {
               "id": "apt-set-2-q39",
@@ -6897,7 +7183,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "All roses are plants and no plant is plastic ⇒ no rose is made of plastic (I follows)."
+              "explanation": "Since Roses ⊂ Plants and Plants ∩ Plastic = ∅, no rose can be made of plastic (Conclusion I follows). Conclusion II directly contradicts Conclusion I and fails.",
+              "memoryTip": "\"All A are B\" + \"No B is C\" ALWAYS yields \"No A is C\" — any positive overlap (\"Some C are A\") is automatically false."
             },
             {
               "id": "apt-set-2-q40",
@@ -6923,7 +7210,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shift −1 each letter: M→L, A→Z, N→M, G→F, O→N ⇒ LZMFN."
+              "explanation": "Shifting each letter of MANGO backward by −1 (with cyclic wrap A→Z): M→L, A→Z, N→M, G→F, O→N ⇒ LZMFN.",
+              "memoryTip": "Remember cyclic wrap-around in alphabet coding: previous letter of A is Z, and next letter of Z is A."
             }
           ]
         },
@@ -6955,9 +7243,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "From line chart: 2021=45, 2022=54, 2023=48, 2024=72. Greatest is 2024.",
+              "explanation": "From the \"Year-wise Revenue\" line chart: 2021 = ₹45, 2022 = ₹54, 2023 = ₹48, 2024 = ₹72 lakh. Revenue peaked in 2024.",
               "image": "/images/aptitude/set-b-line-chart.png",
-              "imageCaption": "Year-wise Revenue"
+              "imageCaption": "Year-wise Revenue",
+              "memoryTip": "Locate the highest point visually and confirm its printed label (72) directly above the marker."
             },
             {
               "id": "apt-set-2-q42",
@@ -6983,9 +7272,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Increase from 2021 to 2022 = 54 − 45 = ₹9 lakh.",
+              "explanation": "From the line chart, 2021 revenue = ₹45 lakh and 2022 revenue = ₹54 lakh. Increase = 54 − 45 = ₹9 lakh.",
               "image": "/images/aptitude/set-b-line-chart.png",
-              "imageCaption": "Year-wise Revenue"
+              "imageCaption": "Year-wise Revenue",
+              "memoryTip": "Absolute increase = Later − Earlier (₹9 lakh); only divide by 45 if the question explicitly asks for \"% increase\"."
             },
             {
               "id": "apt-set-2-q43",
@@ -7011,9 +7301,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Average = (45 + 54 + 48 + 72) / 4 = 219 / 4 = ₹54.75 lakh.",
+              "explanation": "Sum of all 4 years = 45 + 54 + 48 + 72 = ₹219 lakh. Average = 219 / 4 = ₹54.75 lakh.",
               "image": "/images/aptitude/set-b-line-chart.png",
-              "imageCaption": "Year-wise Revenue"
+              "imageCaption": "Year-wise Revenue",
+              "memoryTip": "Divide 219 by 4 cleanly as 200/4 (50) + 16/4 (4) + 3/4 (0.75) = 54.75 — never confuse 3/4 with 0.5."
             },
             {
               "id": "apt-set-2-q44",
@@ -7039,9 +7330,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "% rise 2023→2024 = ((72 − 48) / 48) × 100 = (24 / 48) × 100 = 50%.",
+              "explanation": "Revenue rose from ₹48 lakh (2023) to ₹72 lakh (2024), an increase of 24. % rise = (24 / 48) × 100 = 50%.",
               "image": "/images/aptitude/set-b-line-chart.png",
-              "imageCaption": "Year-wise Revenue"
+              "imageCaption": "Year-wise Revenue",
+              "memoryTip": "Always use the STARTING year (2023 = 48) as the denominator: 24 is exactly half of 48 ⇒ 50%."
             },
             {
               "id": "apt-set-2-q45",
@@ -7067,9 +7359,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Revenue dropped from 54 (2022) to 48 (2023) in 2023.",
+              "explanation": "Comparing consecutive years: 2021→2022 rose (45→54), 2022→2023 fell (54→48), and 2023→2024 rose (48→72). Only 2023 recorded a fall.",
               "image": "/images/aptitude/set-b-line-chart.png",
-              "imageCaption": "Year-wise Revenue"
+              "imageCaption": "Year-wise Revenue",
+              "memoryTip": "Follow the line left-to-right: a downward slope always signals a drop in the year at the lower right end."
             }
           ],
           "image": "/images/aptitude/set-b-line-chart.png",
@@ -7103,9 +7396,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "From bar chart: A=32, B=24, C=40, D=28, E=36. Maximum is Team C (40).",
+              "explanation": "From the \"Units Processed by Teams\" bar chart: A = 32, B = 24, C = 40, D = 28, E = 36. Maximum is Team C (40 units).",
               "image": "/images/aptitude/set-b-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Verify both the tallest bar and the exact team label beneath it on the X-axis (Team C = 40)."
             },
             {
               "id": "apt-set-2-q47",
@@ -7131,9 +7425,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Team B (24) + Team E (36) = 60 units.",
+              "explanation": "From the bar chart, Team B = 24 units and Team E = 36 units. Combined total = 24 + 36 = 60 units.",
               "image": "/images/aptitude/set-b-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Double-check non-adjacent bars (B = 24, E = 36); their units digits 4 + 6 = 10 make the sum an exact round 60."
             },
             {
               "id": "apt-set-2-q48",
@@ -7159,9 +7454,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Highest (40) − Lowest (24) = 16 units.",
+              "explanation": "From the bar chart, highest output = Team C (40) and lowest output = Team B (24). Range (difference) = 40 − 24 = 16 units.",
               "image": "/images/aptitude/set-b-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Difference between highest and lowest is the Range = Max − Min; scan all 5 bars so you don’t miss a lower bar."
             },
             {
               "id": "apt-set-2-q49",
@@ -7187,9 +7483,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Average = (32 + 24 + 40 + 28 + 36) / 5 = 160 / 5 = 32.",
+              "explanation": "Total output across 5 teams = 32 + 24 + 40 + 28 + 36 = 160 units. Average = 160 / 5 = 32 units.",
               "image": "/images/aptitude/set-b-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "Notice the sorted values 24, 28, 32, 36, 40 form an arithmetic progression (step +4) — the middle value (32) IS the exact average!"
             },
             {
               "id": "apt-set-2-q50",
@@ -7215,9 +7512,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Team E (36) − Team B (24) = 12 units.",
+              "explanation": "From the bar chart, Team E = 36 units and Team B = 24 units. Difference = 36 − 24 = 12 units.",
               "image": "/images/aptitude/set-b-bar-chart.png",
-              "imageCaption": "Units Processed by Teams"
+              "imageCaption": "Units Processed by Teams",
+              "memoryTip": "\"How many more than\" means plain subtraction (E − B = 12), whereas \"what % more\" would divide by B."
             }
           ],
           "image": "/images/aptitude/set-b-bar-chart.png",
@@ -7251,9 +7549,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "One-fourth = 25%. Both Food (25%) and Travel (25%) individually represent 25% of total.",
+              "explanation": "One-fourth equals 25%. On the pie chart, Rent = 30%, Food = 25%, Travel = 25%, Other = 20% — both Food and Travel individually represent 25% (one-fourth), so \"Food and travel\" is the complete answer.",
               "image": "/images/aptitude/set-b-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "Always scan ALL slices before choosing an \"only\" option — two equal 25% slices eliminate both \"Food only\" and \"Travel only\"."
             },
             {
               "id": "apt-set-2-q52",
@@ -7279,9 +7578,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Rent = 30% of ₹32,000 = ₹9,600.",
+              "explanation": "From the pie chart, Rent = 30%. Rent amount = 30% of ₹32,000 = 0.30 × 32,000 = ₹9,600.",
               "image": "/images/aptitude/set-b-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "Compute 10% (₹3,200) × 3 = ₹9,600 mentally in 2 seconds."
             },
             {
               "id": "apt-set-2-q53",
@@ -7307,9 +7607,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Food (25%) + Travel (25%) = 50%.",
+              "explanation": "From the pie chart, Food = 25% and Travel = 25%. Combined share = 25% + 25% = 50%.",
               "image": "/images/aptitude/set-b-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "Two quarter-slices (25% + 25%) immediately equal half the pie (50% = 180°)."
             },
             {
               "id": "apt-set-2-q54",
@@ -7335,9 +7636,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Other = 20% of 360° = 0.20 × 360° = 72°.",
+              "explanation": "From the pie chart, Other = 20%. Central angle = 20% of 360° = (1/5) × 360° = 72°.",
               "image": "/images/aptitude/set-b-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "Use fraction equivalents on 360°: 25% = 90°, 20% = 72°, 10% = 36°, 5% = 18°, 1% = 3.6°."
             },
             {
               "id": "apt-set-2-q55",
@@ -7363,9 +7665,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Travel (25%) = ₹8,000 ⇒ Total = 8000 × 4 = ₹32,000.",
+              "explanation": "From the pie chart, Travel = 25% = 1/4 of total spending. Since 25% = ₹8,000, Total spending = ₹8,000 × 4 = ₹32,000.",
               "image": "/images/aptitude/set-b-pie-chart.png",
-              "imageCaption": "Monthly Spending Distribution"
+              "imageCaption": "Monthly Spending Distribution",
+              "memoryTip": "When a 25% (quarter) slice is given, simply multiply by 4 to recover the 100% total."
             }
           ],
           "image": "/images/aptitude/set-b-pie-chart.png",
@@ -7399,7 +7702,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 3,
-              "explanation": "From table: Mon=85, Tue=110, Wed=95, Thu=130. Most on Thursday."
+              "explanation": "From the table: Monday = 85, Tuesday = 110, Wednesday = 95, Thursday = 130. The highest visitor count was on Thursday (130).",
+              "memoryTip": "Compare all entries in the row quickly; Thursday (130) clearly beats Tuesday (110)."
             },
             {
               "id": "apt-set-2-q57",
@@ -7425,7 +7729,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Mon (85) + Wed (95) = 180 visitors."
+              "explanation": "From the table, Monday = 85 and Wednesday = 95 visitors. Together: 85 + 95 = 180 visitors.",
+              "memoryTip": "Combine friendly endings first: (80 + 90) + (5 + 5) = 170 + 10 = 180."
             },
             {
               "id": "apt-set-2-q58",
@@ -7451,7 +7756,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Average = (85 + 110 + 95 + 130) / 4 = 420 / 4 = 105."
+              "explanation": "Total over 4 days = 85 + 110 + 95 + 130 = 420 visitors. Average daily count = 420 / 4 = 105 visitors.",
+              "memoryTip": "Pair sums to round hundreds: (85 + 95 = 180) + (110 + 130 = 240) = 420, then divide by 4 ⇒ 105."
             },
             {
               "id": "apt-set-2-q59",
@@ -7477,7 +7783,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Thursday (130) − Monday (85) = 45 visitors."
+              "explanation": "From the table, Thursday = 130 and Monday = 85 visitors. Excess = 130 − 85 = 45 visitors.",
+              "memoryTip": "Count up from 85 to 100 (+15) and 100 to 130 (+30) ⇒ 15 + 30 = 45 with zero borrowing mistakes."
             },
             {
               "id": "apt-set-2-q60",
@@ -7503,7 +7810,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Ratio Tue:Thu = 110:130 = 11:13."
+              "explanation": "From the table, Tuesday = 110 and Thursday = 130. Dividing both by 10 gives the ratio 110 : 130 = 11 : 13.",
+              "memoryTip": "Keep the exact order (\"Tuesday to Thursday\" = 11:13, NOT 13:11) — reversed ratios are classic exam traps."
             }
           ],
           "tableMarkdown": "| Period | Monday | Tuesday | Wednesday | Thursday |\n|---|---:|---:|---:|---:|\n| Orders / Visitors | 85 | 110 | 95 | 130 |"
@@ -7544,7 +7852,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Net change = +10 − 10 − (10×10)/100 = −1% (1% decrease)."
+              "explanation": "Using successive % change x + y + xy/100 with x = +10 and y = −10: 10 − 10 + (10 × −10)/100 = −1%, i.e., a 1% decrease.",
+              "memoryTip": "Equal +r% then −r% ALWAYS loses (r²/100)%: for 10%, 10²/100 = 1% decrease."
             },
             {
               "id": "apt-set-3-q2",
@@ -7570,7 +7879,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Girls = 64 × 3 / (5 + 3) = 64 × 3/8 = 24."
+              "explanation": "Total ratio parts = 5 + 3 = 8, so 1 part = 64 / 8 = 8 students. Girls = 3 parts = 3 × 8 = 24.",
+              "memoryTip": "Check which group is asked (\"girls\" = 3 parts = 24, not \"boys\" = 5 parts = 40, which is also an option!)."
             },
             {
               "id": "apt-set-3-q3",
@@ -7596,7 +7906,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "1 pen = 180 / 12 = ₹15 ⇒ 10 pens = ₹150."
+              "explanation": "Price of 1 pen = ₹180 / 12 = ₹15. Therefore, 10 pens cost 10 × ₹15 = ₹150.",
+              "memoryTip": "Find the single-unit rate (180 ÷ 12 = 15) first, then multiply by the target count (×10 = ₹150)."
             },
             {
               "id": "apt-set-3-q4",
@@ -7622,7 +7933,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Sum of 5 = 80. After removing 20, sum = 60. Average = 60 / 4 = 15."
+              "explanation": "Sum of 5 numbers = 5 × 16 = 80. After removing 20, remaining sum = 80 − 20 = 60; new average = 60 / 4 = 15.",
+              "memoryTip": "Deviation shortcut: removed value 20 is +4 above average 16, so each of the 4 remaining numbers drops by 4/4 = 1 ⇒ 15."
             },
             {
               "id": "apt-set-3-q5",
@@ -7648,7 +7960,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "SI = (1500 × 8 × 2)/100 = ₹240. Total = 1500 + 240 = ₹1,740."
+              "explanation": "Simple Interest SI = (1,500 × 8 × 2)/100 = ₹240. Total Amount = Principal + SI = 1,500 + 240 = ₹1,740.",
+              "memoryTip": "Read carefully whether \"interest\" (₹240) or \"total amount\" (P + SI = ₹1,740) is asked; total = P × (1 + RT/100) = 1.16 × 1,500."
             },
             {
               "id": "apt-set-3-q6",
@@ -7674,7 +7987,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "1/12 + 1/18 = 5/36 ⇒ Time = 36/5 = 7.2 days."
+              "explanation": "Combined 1-day work = 1/12 + 1/18 = (3 + 2)/36 = 5/36. Time taken together = 36 / 5 = 7.2 days.",
+              "memoryTip": "Two-worker shortcut: Time = ab/(a + b) = (12 × 18)/(12 + 18) = 216/30 = 7.2 days."
             },
             {
               "id": "apt-set-3-q7",
@@ -7700,7 +8014,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "150 / 10 = 15 m/s = 15 × 18/5 = 54 km/h."
+              "explanation": "Speed = 150 m / 10 s = 15 m/s. Converting to km/h: 15 × (18/5) = 54 km/h.",
+              "memoryTip": "Memorize the benchmark 15 m/s = 54 km/h (and 5 m/s = 18 km/h) — it appears repeatedly in train problems."
             },
             {
               "id": "apt-set-3-q8",
@@ -7726,7 +8041,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Remaining 1/3 = 30 km ⇒ Total = 90 km."
+              "explanation": "After covering 2/3 by bus, the remaining fraction is 1 − 2/3 = 1/3, which equals 30 km. Total journey = 30 × 3 = 90 km.",
+              "memoryTip": "Translate \"two-thirds covered ⇒ one-third left\": if 1/3 = 30 km, simply multiply by 3 ⇒ 90 km."
             },
             {
               "id": "apt-set-3-q9",
@@ -7752,7 +8068,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "4 / (4 + 6) = 4/10 = 2/5."
+              "explanation": "Total balls = 4 red + 6 blue = 10. Probability of selecting a red ball = 4/10 = 2/5.",
+              "memoryTip": "Probability = Favourable / Total (never Favourable / Unfavourable, which would be odds 4:6)."
             },
             {
               "id": "apt-set-3-q10",
@@ -7778,7 +8095,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Pairs with sum 8: (2,6),(3,5),(4,4),(5,3),(6,2) = 5/36."
+              "explanation": "Two dice have 6 × 6 = 36 total outcomes. Pairs summing to 8 are (2,6), (3,5), (4,4), (5,3), (6,2) = 5 pairs ⇒ P = 5/36.",
+              "memoryTip": "Two-dice sum shortcut: ways(S) = 6 − |S − 7|, so for S = 8 ⇒ 6 − |8 − 7| = 5 ways ⇒ 5/36."
             },
             {
               "id": "apt-set-3-q11",
@@ -7804,7 +8122,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "All doctors ⊂ graduates ⊂ educated ⇒ All doctors are educated (Only I follows)."
+              "explanation": "By transitivity, Doctors ⊂ Graduates ⊂ Educated ⇒ all doctors are educated (Conclusion I follows). Conclusion II (\"All educated people are doctors\") is the invalid converse and does not follow.",
+              "memoryTip": "Chain rule: \"All A are B\" + \"All B are C\" ⇒ \"All A are C\" (valid), never \"All C are A\" (converse fallacy)."
             },
             {
               "id": "apt-set-3-q12",
@@ -7830,7 +8149,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "If the library is closed on Sunday, students cannot borrow books on Sunday."
+              "explanation": "If the library is completely closed on Sunday, no lending service operates that day, so students cannot borrow books on Sunday — the conclusion directly follows.",
+              "memoryTip": "Accept the given statement as 100% true and check whether the conclusion is an unavoidable consequence of it."
             },
             {
               "id": "apt-set-3-q13",
@@ -7856,7 +8176,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Some athletes are students and all students are disciplined ⇒ I follows."
+              "explanation": "The athletes who are students must be disciplined (since all students are disciplined), so Conclusion I (\"Some athletes are disciplined\") follows. Conclusion II (\"All athletes are disciplined\") fails because non-student athletes may not be disciplined.",
+              "memoryTip": "\"Some A are B\" + \"All B are C\" guarantees ONLY \"Some A are C\" — never \"All A are C\"."
             },
             {
               "id": "apt-set-3-q14",
@@ -7882,7 +8203,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Order from left to right: A, C, B, D, E ⇒ Middle is B."
+              "explanation": "Placing positions 1–5 left to right (facing north): Pos 1 = A (extreme left), Pos 2 = C (right of A), Pos 5 = E (extreme right). The remaining two spots (3, 4) with B immediately left of D must be Pos 3 = B, Pos 4 = D. Order: A–C–B–D–E ⇒ middle (Pos 3) is B.",
+              "memoryTip": "Draw 5 numbered slots [1][2][3][4][5] and lock fixed extremes first (A at 1, E at 5) before fitting adjacent pairs like (B, D)."
             },
             {
               "id": "apt-set-3-q15",
@@ -7908,7 +8230,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shift +1 each letter: TRAIN → USBJO."
+              "explanation": "Shifting every letter of TRAIN forward by +1 gives: T→U, R→S, A→B, I→J, N→O ⇒ USBJO.",
+              "memoryTip": "Check the second letter (R→S) and first letter (T→U) to distinguish USBJO from UQBJO and TSBJO immediately."
             },
             {
               "id": "apt-set-3-q16",
@@ -7934,7 +8257,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shift −1 each letter: HOUSE → GNTRD."
+              "explanation": "Shifting every letter of HOUSE backward by −1 gives: H→G, O→N, U→T, S→R, E→D ⇒ GNTRD.",
+              "memoryTip": "Double-check whether the prompt says \"next\" (+1, IPVTF) or \"previous\" (−1, GNTRD) — the opposite shift is always a trap option!"
             },
             {
               "id": "apt-set-3-q17",
@@ -7960,7 +8284,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "West + 90° clockwise = North; North + 180° anticlockwise = South."
+              "explanation": "Starting at West, turning 90° clockwise leads to North, and turning 180° anticlockwise from North reverses direction to South.",
+              "memoryTip": "Net angle = +90° CW − 180° ACW = 90° ACW; one quarter-turn anticlockwise from West lands directly on South."
             },
             {
               "id": "apt-set-3-q18",
@@ -7986,7 +8311,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "8 m north and 8 m south cancel out ⇒ 6 m west of start."
+              "explanation": "Walking 8 m north and 8 m south cancels vertical displacement (8 − 8 = 0 m), leaving a net displacement of 6 m west from the starting point.",
+              "memoryTip": "Equal north and south legs always cancel — shortest distance equals the remaining east/west leg (6 m)."
             },
             {
               "id": "apt-set-3-q19",
@@ -8012,7 +8338,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Karan is brother of Dev's mother Meera ⇒ Uncle."
+              "explanation": "Meera is Dev’s mother and Karan is Meera’s brother. A mother’s brother is a maternal uncle, so Karan is Dev’s Uncle.",
+              "memoryTip": "Sketch a 2-level tree (↑ parent, ↔ sibling): Karan ↔ Meera ↓ Dev makes \"mother’s brother = Uncle\" instant."
             },
             {
               "id": "apt-set-3-q20",
@@ -8038,7 +8365,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Only daughter of Nisha's mother = Nisha ⇒ man is Nisha's Brother."
+              "explanation": "Spoken by Nisha, \"the only daughter of my mother\" refers to Nisha herself. Since the man’s sister is Nisha, the man is Nisha’s Brother.",
+              "memoryTip": "In \"pointing to\" puzzles, decode backwards from \"my\": \"only daughter of my mother\" = speaker herself (if female)."
             },
             {
               "id": "apt-set-3-q21",
@@ -8064,7 +8392,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Largest share (5 parts) = ₹450 ⇒ 1 part = ₹90. Total (2+3+5 = 10 parts) = ₹900."
+              "explanation": "In ratio 2:3:5, the largest share is 5 parts = ₹450 ⇒ 1 part = 450 / 5 = ₹90. Total = (2 + 3 + 5) = 10 parts = 10 × ₹90 = ₹900.",
+              "memoryTip": "Total parts (10) is double the largest share (5), so Total = 2 × ₹450 = ₹900 in one mental step."
             },
             {
               "id": "apt-set-3-q22",
@@ -8090,7 +8419,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "SP = 1500 × (1 − 0.12) = 1500 × 0.88 = ₹1,320."
+              "explanation": "Loss = 12% of ₹1,500 = ₹180. Selling Price SP = CP × (1 − 0.12) = 1,500 × 0.88 = ₹1,320.",
+              "memoryTip": "Compute 10% (150) + 2% (30) = 180 and subtract from CP (1,500 − 180 = ₹1,320) to avoid long decimal multiplication."
             },
             {
               "id": "apt-set-3-q23",
@@ -8116,7 +8446,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Diagonal = √(15² + 8²) = √(225 + 64) = √289 = 17 cm."
+              "explanation": "By Pythagoras’ theorem, Diagonal = √(l² + b²) = √(15² + 8²) = √(225 + 64) = √289 = 17 cm.",
+              "memoryTip": "Spot the standard (8, 15, 17) Pythagorean triple immediately — diagonal = 17 cm with zero calculation."
             },
             {
               "id": "apt-set-3-q24",
@@ -8142,7 +8473,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Work done = 5/20 = 1/4. Remaining = 1 − 1/4 = 3/4."
+              "explanation": "In 5 days, A completes 5/20 = 1/4 of the task. Remaining fraction = 1 − 1/4 = 3/4.",
+              "memoryTip": "Read carefully whether the question asks for work DONE (t/T = 1/4) or work REMAINING (1 − t/T = 3/4)."
             },
             {
               "id": "apt-set-3-q25",
@@ -8168,7 +8500,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Time = Distance / Speed = 210 / 70 = 3 hours."
+              "explanation": "Time = Distance / Speed = 210 km / 70 km/h = 3 hours.",
+              "memoryTip": "Use the DST triangle (D = S × T): check that units match (km and km/h → hours), then divide 210 ÷ 70 = 3."
             },
             {
               "id": "apt-set-3-q26",
@@ -8194,7 +8527,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Average speed for equal distances = 2ab/(a+b) = (2×30×60)/(30+60) = 3600/90 = 40 km/h."
+              "explanation": "For two equal distances at speeds a = 30 and b = 60 km/h, Average Speed = 2ab/(a + b) = (2 × 30 × 60)/(30 + 60) = 3,600 / 90 = 40 km/h.",
+              "memoryTip": "NEVER take the arithmetic mean (45 km/h) for equal distances! Always use the harmonic mean 2ab/(a + b), which is always smaller."
             },
             {
               "id": "apt-set-3-q27",
@@ -8220,7 +8554,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Middle (3rd) of 5 consecutive even numbers is 26 ⇒ numbers are 22, 24, 26, 28, 30. Largest = 30."
+              "explanation": "For 5 consecutive even numbers, the average (26) is the middle (3rd) number. The five numbers are 22, 24, 26, 28, 30 ⇒ largest = 30.",
+              "memoryTip": "For n consecutive even/odd integers, Average = Median, and Largest = Average + (n − 1) ⇒ 26 + 4 = 30."
             },
             {
               "id": "apt-set-3-q28",
@@ -8246,7 +8581,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "P(purple) = 5 / (7 + 5) = 5/12."
+              "explanation": "Total balls = 7 orange + 5 purple = 12. Probability of selecting a purple ball = 5/12.",
+              "memoryTip": "Always sum ALL categories for the denominator first (7 + 5 = 12), not just the other colour."
             },
             {
               "id": "apt-set-3-q29",
@@ -8256,23 +8592,24 @@ export const aptitudeData: SubjectData = {
               "options": [
                 {
                   "label": "A",
-                  "text": "Only conclusion I follows"
+                  "text": "Only I follows"
                 },
                 {
                   "label": "B",
-                  "text": "Only conclusion II follows"
+                  "text": "Only II follows"
                 },
                 {
                   "label": "C",
-                  "text": "Both conclusions follow"
+                  "text": "Both follow"
                 },
                 {
                   "label": "D",
-                  "text": "Neither conclusion follows"
+                  "text": "Neither follows"
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Some students are athletes and all athletes exercise daily ⇒ some students exercise daily (I follows)."
+              "explanation": "Students who are athletes must exercise daily (since all athletes do), so Conclusion I (\"Some students exercise daily\") follows. Conclusion II (\"All students exercise daily\") fails because non-athlete students are not covered.",
+              "memoryTip": "\"Some A are B\" + \"All B are C\" ALWAYS implies \"Some A are C\" — never \"All A are C\"."
             },
             {
               "id": "apt-set-3-q30",
@@ -8298,7 +8635,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shift +1 each letter: W→X, I→J, N→O, D→E ⇒ XJOE."
+              "explanation": "Compare RAIN → SBJO: every letter shifts +1 (R→S, A→B, I→J, N→O). Applying +1 to WIND gives W→X, I→J, N→O, D→E ⇒ XJOE.",
+              "memoryTip": "Verify the shift on the first and last letters (R→S, N→O ⇒ +1), then encode W→X and D→E to lock onto XJOE fast."
             },
             {
               "id": "apt-set-3-q31",
@@ -8324,7 +8662,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "M is sister of N and N is son of T ⇒ M is T's daughter."
+              "explanation": "N is T’s son and M is N’s sister (female sibling), so M is also T’s child — specifically, T’s Daughter.",
+              "memoryTip": "Gender of T does not matter here: regardless of whether T is father or mother, the sister of T’s son is T’s Daughter."
             },
             {
               "id": "apt-set-3-q32",
@@ -8350,7 +8689,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "6 km north and 6 km south cancel; person ends up 8 km east of start."
+              "explanation": "6 km north and 6 km south cancel vertically (0 km N–S), leaving the person 8 km due East of the starting point.",
+              "memoryTip": "Watch the question phrasing: \"from the starting point\" asks where the person IS relative to start (East), not which way they face."
             },
             {
               "id": "apt-set-3-q33",
@@ -8376,7 +8716,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "15% of 2,400 = 0.15 × 2400 = 360 households."
+              "explanation": "Solar households = 15% of 2,400 = (15/100) × 2,400 = 15 × 24 = 360 households.",
+              "memoryTip": "Split 15% into 10% + 5%: 10% of 2,400 = 240, half of that (5%) = 120 ⇒ 240 + 120 = 360."
             },
             {
               "id": "apt-set-3-q34",
@@ -8402,7 +8743,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "SP = 40 × 18 = ₹720. Profit = 720 − 600 = ₹120."
+              "explanation": "Total Cost Price CP = ₹600. Total Selling Price SP = 40 × ₹18 = ₹720. Total Profit = SP − CP = 720 − 600 = ₹120.",
+              "memoryTip": "Or use per-unit profit: CP per pen = 600/40 = ₹15, profit/pen = 18 − 15 = ₹3 ⇒ 40 × 3 = ₹120."
             },
             {
               "id": "apt-set-3-q35",
@@ -8428,7 +8770,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Rate = (SI × 100) / (P × T) = (375 × 100) / (2500 × 3) = 37500 / 7500 = 5%."
+              "explanation": "From SI = (P × R × T)/100, Rate R = (SI × 100)/(P × T) = (375 × 100)/(2,500 × 3) = 37,500 / 7,500 = 5% per annum.",
+              "memoryTip": "Find 1-year interest first: 375 / 3 = ₹125/yr, then express as % of ₹2,500 ⇒ (125 / 2,500) × 100 = 5%."
             },
             {
               "id": "apt-set-3-q36",
@@ -8454,7 +8797,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Upstream speed = Still water − Stream = 12 − 3 = 9 km/h."
+              "explanation": "Upstream speed = Speed in still water − Speed of stream = 12 − 3 = 9 km/h.",
+              "memoryTip": "Upstream fights the current (u − v); Downstream rides the current (u + v). Watch out for the 15 km/h distractor!"
             },
             {
               "id": "apt-set-3-q37",
@@ -8480,7 +8824,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Per machine = 450 / 9 = 50 units. For 12 machines = 12 × 50 = 600 units."
+              "explanation": "Output per machine = 450 / 9 = 50 units/day. For 12 similar machines: 12 × 50 = 600 units.",
+              "memoryTip": "Direct proportion shortcut: machines scale by 12/9 = 4/3, so output = 450 × 4/3 = 600 units."
             },
             {
               "id": "apt-set-3-q38",
@@ -8506,7 +8851,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Multiples of 4 in 1..12: {4, 8, 12} = 3 numbers. Probability = 3/12 = 1/4."
+              "explanation": "Multiples of 4 between 1 and 12 are {4, 8, 12} (3 numbers out of 12). Probability = 3/12 = 1/4.",
+              "memoryTip": "Count multiples of k in 1..N quickly via floor(N / k) = floor(12 / 4) = 3, then divide by N ⇒ 3/12 = 1/4."
             },
             {
               "id": "apt-set-3-q39",
@@ -8516,23 +8862,24 @@ export const aptitudeData: SubjectData = {
               "options": [
                 {
                   "label": "A",
-                  "text": "Only conclusion I follows"
+                  "text": "Only I follows"
                 },
                 {
                   "label": "B",
-                  "text": "Only conclusion II follows"
+                  "text": "Only II follows"
                 },
                 {
                   "label": "C",
-                  "text": "Both conclusions follow"
+                  "text": "Both follow"
                 },
                 {
                   "label": "D",
-                  "text": "Neither conclusion follows"
+                  "text": "Neither follows"
                 }
               ],
               "correctIndex": 0,
-              "explanation": "All roses are plants and no plant is plastic ⇒ no rose is made of plastic (I follows)."
+              "explanation": "Since Roses ⊂ Plants and Plants ∩ Plastic = ∅, no rose can be made of plastic (Conclusion I follows). Conclusion II directly contradicts Conclusion I and fails.",
+              "memoryTip": "\"All A are B\" + \"No B is C\" ALWAYS yields \"No A is C\" — any positive overlap (\"Some C are A\") is automatically false."
             },
             {
               "id": "apt-set-3-q40",
@@ -8558,7 +8905,8 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 0,
-              "explanation": "Shift −1 each letter: M→L, A→Z, N→M, G→F, O→N ⇒ LZMFN."
+              "explanation": "Shifting each letter of MANGO backward by −1 (with cyclic wrap A→Z): M→L, A→Z, N→M, G→F, O→N ⇒ LZMFN.",
+              "memoryTip": "Remember cyclic wrap-around in alphabet coding: previous letter of A is Z, and next letter of Z is A."
             }
           ]
         },
@@ -8590,9 +8938,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "2021=40, 2022=55 ⇒ Increase = 55 − 40 = 15 thousand units.",
+              "explanation": "From the \"Annual Production of a Factory\" line chart: 2021 = 40 and 2022 = 55 thousand units. Increase = 55 − 40 = 15 thousand units.",
               "image": "/images/aptitude/setc-line-chart.png",
-              "imageCaption": "Annual Production of a Factory"
+              "imageCaption": "Annual Production of a Factory",
+              "memoryTip": "Read exact printed markers (40 and 55) rather than estimating from gridlines, and keep the Y-axis scale (\"thousand units\")."
             },
             {
               "id": "apt-set-3-q42",
@@ -8618,15 +8967,16 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "2022 (55) + 2023 (50) = 105 thousand units.",
+              "explanation": "From the line chart, 2022 = 55 thousand units and 2023 = 50 thousand units. Combined production = 55 + 50 = 105 thousand units.",
               "image": "/images/aptitude/setc-line-chart.png",
-              "imageCaption": "Annual Production of a Factory"
+              "imageCaption": "Annual Production of a Factory",
+              "memoryTip": "Verify the exact two years requested (2022 & 2023, not 2021 & 2022) before summing their printed labels."
             },
             {
               "id": "apt-set-3-q43",
               "number": 43,
               "topic": "Section B – Data Interpretation (41–45)",
-              "question": "What was the average production over the four years?",
+              "question": "What was the average annual production of the factory over the four years?",
               "options": [
                 {
                   "label": "A",
@@ -8646,9 +8996,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Average = (40 + 55 + 50 + 70) / 4 = 215 / 4 = 53.75 thousand units.",
+              "explanation": "From the \"Annual Production of a Factory\" line chart: 2021 = 40, 2022 = 55, 2023 = 50, 2024 = 70 thousand units. Average = (40 + 55 + 50 + 70) / 4 = 215 / 4 = 53.75 thousand units.",
               "image": "/images/aptitude/setc-line-chart.png",
-              "imageCaption": "Annual Production of a Factory"
+              "imageCaption": "Annual Production of a Factory",
+              "memoryTip": "Group friendly pairs first (40 + 70 = 110; 55 + 50 = 105; sum = 215), then divide 215 ÷ 4 = 53 remainder 3 ⇒ 53.75."
             },
             {
               "id": "apt-set-3-q44",
@@ -8674,9 +9025,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Ratio 2021 : 2024 = 40 : 70 = 4 : 7.",
+              "explanation": "From the line chart, 2021 = 40 thousand units and 2024 = 70 thousand units. Ratio 2021 : 2024 = 40 : 70 = 4 : 7.",
               "image": "/images/aptitude/setc-line-chart.png",
-              "imageCaption": "Annual Production of a Factory"
+              "imageCaption": "Annual Production of a Factory",
+              "memoryTip": "Keep the stated order (\"2021 to 2024\" ⇒ 4:7, not 7:4); common unit (\"thousand units\") cancels automatically in ratios."
             },
             {
               "id": "apt-set-3-q45",
@@ -8702,9 +9054,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Production decreased from 55 (2022) to 50 (2023) in 2023.",
+              "explanation": "Year-to-year production: 2021→2022 rose (40→55), 2022→2023 fell (55→50), and 2023→2024 rose (50→70). Only 2023 recorded a decrease.",
               "image": "/images/aptitude/setc-line-chart.png",
-              "imageCaption": "Annual Production of a Factory"
+              "imageCaption": "Annual Production of a Factory",
+              "memoryTip": "Look for the downward-sloping segment on the line chart; the year at its right end (2023) is the year of decrease."
             }
           ],
           "image": "/images/aptitude/setc-line-chart.png",
@@ -8738,9 +9091,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Teams: A=24, B=30, C=18, D=36, E=27. Second-highest = Team B (30).",
+              "explanation": "From the \"Units Processed by Five Teams\" bar chart: A = 24, B = 30, C = 18, D = 36, E = 27. Ranking descending: D (36), B (30), E (27), A (24), C (18) ⇒ second-highest is Team B.",
               "image": "/images/aptitude/setc-bar-chart.png",
-              "imageCaption": "Units Processed by Five Teams"
+              "imageCaption": "Units Processed by Five Teams",
+              "memoryTip": "Watch keywords like \"second-highest\" — Team D (36) is highest, so Team B (30) is the right answer."
             },
             {
               "id": "apt-set-3-q47",
@@ -8766,9 +9120,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Team A (24) + Team C (18) = 42 units.",
+              "explanation": "From the bar chart, Team A = 24 units and Team C = 18 units. Together: 24 + 18 = 42 units.",
               "image": "/images/aptitude/setc-bar-chart.png",
-              "imageCaption": "Units Processed by Five Teams"
+              "imageCaption": "Units Processed by Five Teams",
+              "memoryTip": "Add friendly parts mentally: 24 + 18 = (24 + 16) + 2 = 42."
             },
             {
               "id": "apt-set-3-q48",
@@ -8794,9 +9149,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Total = 24 + 30 + 18 + 36 + 27 = 135 units.",
+              "explanation": "Summing all five bars: A (24) + B (30) + C (18) + D (36) + E (27) = 135 units.",
               "image": "/images/aptitude/setc-bar-chart.png",
-              "imageCaption": "Units Processed by Five Teams"
+              "imageCaption": "Units Processed by Five Teams",
+              "memoryTip": "Group multiples of 10 or 30 first: (24 + 36 = 60) + 30 + (18 + 27 = 45) = 135 to prevent addition slips."
             },
             {
               "id": "apt-set-3-q49",
@@ -8822,9 +9178,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Highest (36) − Lowest (18) = 18 units.",
+              "explanation": "From the bar chart, highest output = Team D (36) and lowest output = Team C (18). Difference = 36 − 18 = 18 units.",
               "image": "/images/aptitude/setc-bar-chart.png",
-              "imageCaption": "Units Processed by Five Teams"
+              "imageCaption": "Units Processed by Five Teams",
+              "memoryTip": "Range = Max − Min; check every bar top so you pick C (18) as the true minimum, not A (24)."
             },
             {
               "id": "apt-set-3-q50",
@@ -8850,9 +9207,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Team D (36) − Team E (27) = 9 units.",
+              "explanation": "From the bar chart, Team D = 36 units and Team E = 27 units. Difference = 36 − 27 = 9 units.",
               "image": "/images/aptitude/setc-bar-chart.png",
-              "imageCaption": "Units Processed by Five Teams"
+              "imageCaption": "Units Processed by Five Teams",
+              "memoryTip": "All five bar heights here are multiples of 3 (24, 30, 18, 36, 27), so any difference must also be a multiple of 3."
             }
           ],
           "image": "/images/aptitude/setc-bar-chart.png",
@@ -8886,9 +9244,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Rent (25%) + Education (10%) = 35%.",
+              "explanation": "From the \"Monthly Expenses of a Student\" pie chart: Food = 35%, Rent = 25%, Travel = 20%, Education = 10%, Others = 10%. Rent + Education = 25% + 10% = 35%.",
               "image": "/images/aptitude/setc-pie-chart.png",
-              "imageCaption": "Monthly Expenses of a Student"
+              "imageCaption": "Monthly Expenses of a Student",
+              "memoryTip": "Add slice percentages directly when the answer is asked as a percentage of the same total pie."
             },
             {
               "id": "apt-set-3-q52",
@@ -8914,9 +9273,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Travel = 20% of ₹24,000 = ₹4,800.",
+              "explanation": "From the pie chart, Travel = 20%. Travel spending = 20% of ₹24,000 = (1/5) × 24,000 = ₹4,800.",
               "image": "/images/aptitude/setc-pie-chart.png",
-              "imageCaption": "Monthly Expenses of a Student"
+              "imageCaption": "Monthly Expenses of a Student",
+              "memoryTip": "Compute 10% (₹2,400) × 2 = ₹4,800 (or divide by 5 since 20% = 1/5)."
             },
             {
               "id": "apt-set-3-q53",
@@ -8942,9 +9302,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Food (35%) − Travel (20%) = 15 percentage points.",
+              "explanation": "From the pie chart, Food = 35% and Travel = 20%. Difference = 35% − 20% = 15 percentage points.",
               "image": "/images/aptitude/setc-pie-chart.png",
-              "imageCaption": "Monthly Expenses of a Student"
+              "imageCaption": "Monthly Expenses of a Student",
+              "memoryTip": "\"Difference between percentages\" = plain subtraction (percentage points), NOT relative % more ((35−20)/20 = 75%)."
             },
             {
               "id": "apt-set-3-q54",
@@ -8970,9 +9331,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Rent = 25% of 360° = 90°.",
+              "explanation": "From the pie chart, Rent = 25% = 1/4 of the circle. Central angle = 25% of 360° = 360° / 4 = 90°.",
               "image": "/images/aptitude/setc-pie-chart.png",
-              "imageCaption": "Monthly Expenses of a Student"
+              "imageCaption": "Monthly Expenses of a Student",
+              "memoryTip": "Anchor angles on a pie chart: 25% = 90° (right angle), 50% = 180°, 10% = 36°, 1% = 3.6°."
             },
             {
               "id": "apt-set-3-q55",
@@ -8998,9 +9360,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Education (10%) + Others (10%) = 20%.",
+              "explanation": "From the pie chart, Education = 10% and Others = 10%. Combined share = 10% + 10% = 20%.",
               "image": "/images/aptitude/setc-pie-chart.png",
-              "imageCaption": "Monthly Expenses of a Student"
+              "imageCaption": "Monthly Expenses of a Student",
+              "memoryTip": "Quick sanity check: remaining slices are Food (35%) + Rent (25%) + Travel (20%) = 80%, confirming 100% − 80% = 20%."
             }
           ],
           "image": "/images/aptitude/setc-pie-chart.png",
@@ -9034,9 +9397,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Q2 (140) + Q4 (180) = 320 orders.",
+              "explanation": "From the \"Quarterly Orders Received by a Shop\" table: Q1 = 110, Q2 = 140, Q3 = 130, Q4 = 180. Q2 + Q4 = 140 + 180 = 320 orders.",
               "image": "/images/aptitude/setc-data-table.png",
-              "imageCaption": "Quarterly Orders Received by a Shop"
+              "imageCaption": "Quarterly Orders Received by a Shop",
+              "memoryTip": "Add tens cleanly (14 + 18 = 32) and re-attach the zero ⇒ 320."
             },
             {
               "id": "apt-set-3-q57",
@@ -9062,9 +9426,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Q4 (180) − Q3 (130) = 50 orders.",
+              "explanation": "From the table, Q4 = 180 orders and Q3 = 130 orders. Difference = 180 − 130 = 50 orders.",
               "image": "/images/aptitude/setc-data-table.png",
-              "imageCaption": "Quarterly Orders Received by a Shop"
+              "imageCaption": "Quarterly Orders Received by a Shop",
+              "memoryTip": "Check adjacent column labels carefully (Q4 = 180, Q3 = 130) before subtracting."
             },
             {
               "id": "apt-set-3-q58",
@@ -9090,9 +9455,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Average = (110 + 140 + 130 + 180) / 4 = 560 / 4 = 140.",
+              "explanation": "Total orders across 4 quarters = 110 + 140 + 130 + 180 = 560. Average per quarter = 560 / 4 = 140 orders.",
               "image": "/images/aptitude/setc-data-table.png",
-              "imageCaption": "Quarterly Orders Received by a Shop"
+              "imageCaption": "Quarterly Orders Received by a Shop",
+              "memoryTip": "Assumed-mean check at 140: deviations are (−30) + 0 + (−10) + (+40) = 0, proving average = 140 instantly."
             },
             {
               "id": "apt-set-3-q59",
@@ -9118,9 +9484,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 1,
-              "explanation": "Ratio Q2 : Q3 = 140 : 130 = 14 : 13.",
+              "explanation": "From the table, Q2 = 140 and Q3 = 130. Dividing both by 10 gives the ratio Q2 : Q3 = 140 : 130 = 14 : 13.",
               "image": "/images/aptitude/setc-data-table.png",
-              "imageCaption": "Quarterly Orders Received by a Shop"
+              "imageCaption": "Quarterly Orders Received by a Shop",
+              "memoryTip": "Verify the exact order asked (\"Q2 to Q3\" ⇒ 14:13, NOT 13:14) — option A is the classic reversed-ratio trap!"
             },
             {
               "id": "apt-set-3-q60",
@@ -9146,9 +9513,10 @@ export const aptitudeData: SubjectData = {
                 }
               ],
               "correctIndex": 2,
-              "explanation": "Q4 (180) − Q1 (110) = 70 orders.",
+              "explanation": "From the table, Q4 = 180 orders and Q1 = 110 orders. Excess = 180 − 110 = 70 orders.",
               "image": "/images/aptitude/setc-data-table.png",
-              "imageCaption": "Quarterly Orders Received by a Shop"
+              "imageCaption": "Quarterly Orders Received by a Shop",
+              "memoryTip": "\"How many more than\" = direct subtraction (Q4 − Q1 = 70), matching the exact unit (orders)."
             }
           ],
           "image": "/images/aptitude/setc-data-table.png",

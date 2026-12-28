@@ -1,17 +1,25 @@
-import { ArrowUp, ChevronLeft, Menu, Moon, RefreshCw, Search, Sun, X } from 'lucide-react';
-import { useLenis } from 'lenis/react';
-import { AnimatePresence, motion, MotionConfig, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
+import {
+  ArrowUp,
+  ChevronLeft,
+  Menu,
+  RefreshCw,
+  Search,
+  X,
+} from 'lucide-react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { AptitudeSection } from './components/AptitudeSection';
-import { GlobalSearchModal } from './components/GlobalSearchModal';
+import { GlobalSearchModal, type SearchTargetTab } from './components/GlobalSearchModal';
+import { HomeDashboard } from './components/HomeDashboard';
 import { MarkdownContent } from './components/MarkdownContent';
 import { McqSection } from './components/McqSection';
 import { SamplePaperSection } from './components/SamplePaperSection';
-import { SubjectStage3D } from './components/SubjectStage3D';
+import { ThemeSwitcher } from './components/ThemeSwitcher';
 import { TheorySection } from './components/TheorySection';
 import { SUBJECTS, SUBJECT_DATA } from './data';
 import { loadCachedSync, syncWithGitHub, type SyncStatus } from './lib/githubSync';
-import type { SubjectData, SubjectId } from './types/exam';
+import { applyTheme, getInitialTheme } from './lib/theme';
+import type { SubjectData, SubjectId, ThemeId } from './types/exam';
 
 type SubjectTab = '3m' | '6m' | 'mcqs' | 'papers' | 'sets' | 'syllabus';
 
@@ -42,6 +50,9 @@ export function App() {
   const [focusQuestionId, setFocusQuestionId] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  const [theme, setTheme] = useState<ThemeId>(() => getInitialTheme());
 
   const [subjectDataMap, setSubjectDataMap] = useState<Record<SubjectId, SubjectData>>(
     () => loadCachedSync()?.data ?? SUBJECT_DATA
@@ -50,6 +61,10 @@ export function App() {
   const [syncSha, setSyncSha] = useState<string | undefined>(
     () => loadCachedSync()?.commitSha
   );
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
     let cancelled = false;
@@ -77,20 +92,14 @@ export function App() {
     }
   };
 
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('exam_dark_mode') !== 'false';
-    } catch {
-      return true;
-    }
-  });
-  const lenis = useLenis();
-  const [showBackToTop, setShowBackToTop] = useState(false);
-  const { scrollY, scrollYProgress: pageScroll } = useScroll();
-  const pageScaleX = useSpring(pageScroll, { stiffness: 200, damping: 32, restDelta: 0.001 });
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    setShowBackToTop((prev) => (prev === latest > 420 ? prev : latest > 420));
-  });
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 420;
+      setShowBackToTop((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const [revisedIds, setRevisedIds] = useState<Record<string, boolean>>(() => {
     try {
@@ -100,15 +109,6 @@ export function App() {
       return {};
     }
   });
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode);
-    try {
-      localStorage.setItem('exam_dark_mode', String(darkMode));
-    } catch {
-      // ignore storage errors
-    }
-  }, [darkMode]);
 
   useEffect(() => {
     try {
@@ -129,30 +129,23 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  useEffect(() => {
-    if (searchOpen) lenis?.stop();
-    else lenis?.start();
-  }, [searchOpen, lenis]);
-
   const toggleRevised = (id: string) => {
     setRevisedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const openSubject = (id: SubjectId, tab?: SubjectTab, qId?: string) => {
+  const openSubject = (id: SubjectId, tab?: SubjectTab | SearchTargetTab, qId?: string) => {
     setSelectedSubject(id);
     setActiveTab(tab ?? getDefaultTab(id));
     setFocusQuestionId(qId ?? null);
     setMobileMenuOpen(false);
-    lenis?.reset();
-    window.scrollTo(0, 0);
+    if (!qId) window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const goHome = () => {
     setSelectedSubject('home');
     setFocusQuestionId(null);
     setMobileMenuOpen(false);
-    lenis?.reset();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const overallStats = useMemo(() => {
@@ -203,33 +196,24 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#FAF8F4] dark:bg-[#09090B] text-[#141413] dark:text-zinc-100 overflow-x-clip">
-        {/* Studio Architectural Grid & Subtle Warm Ember Glow */}
+      <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)] overflow-x-clip">
+        {/* Subtle Editorial Grid Backdrop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 studio-grid"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed -top-40 -right-24 z-0 h-[520px] w-[520px] rounded-full bg-orange-500/10 blur-[130px] dark:bg-orange-500/14"
+          className="pointer-events-none fixed inset-0 z-0 study-grid"
         />
 
-        {/* Clean Single Floating Navbar matching Reference Studio */}
-        <header className="sticky top-0 z-30 border-b border-stone-200/70 dark:border-white/10 bg-[#FAF8F4]/80 dark:bg-[#09090B]/75 backdrop-blur-xl">
-          <motion.div
-            aria-hidden="true"
-            style={{ scaleX: pageScaleX, transformOrigin: 'left center' }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-orange-500/85"
-          />
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Single Clean Sticky Header */}
+        <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-xl">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={goHome}
-              className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-stone-900 dark:text-white hover:opacity-80 transition-opacity shrink-0"
+              className="flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--fg)] hover:opacity-80 transition-opacity shrink-0"
             >
               <svg
                 viewBox="0 0 24 24"
-                className="w-5 h-5 text-stone-900 dark:text-white"
+                className="w-5 h-5 text-[var(--accent)]"
                 fill="currentColor"
                 aria-hidden="true"
               >
@@ -246,24 +230,17 @@ export function App() {
               <span>Sem 3</span>
             </button>
 
-            <nav className="hidden md:flex items-center gap-1">
+            <nav aria-label="Subjects" className="hidden md:flex items-center gap-1">
               <button
                 type="button"
                 onClick={goHome}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                   selectedSubject === 'home'
-                    ? 'text-stone-900 dark:text-white'
-                    : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]'
+                    : 'text-[var(--fg-muted)] hover:text-[var(--fg)] border border-transparent'
                 }`}
               >
-                {selectedSubject === 'home' && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                    className="absolute inset-0 rounded-full border border-stone-300 dark:border-white/20 bg-stone-200/70 dark:bg-white/10"
-                  />
-                )}
-                <span className="relative z-10">Overview</span>
+                Overview
               </button>
 
               {SUBJECTS.map((s) => {
@@ -273,48 +250,41 @@ export function App() {
                     key={s.id}
                     type="button"
                     onClick={() => openSubject(s.id)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                       isActive
-                        ? 'text-stone-900 dark:text-white'
-                        : 'text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white'
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]'
+                        : 'text-[var(--fg-muted)] hover:text-[var(--fg)] border border-transparent'
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-pill"
-                        transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                        className="absolute inset-0 rounded-full border border-stone-300 dark:border-white/20 bg-stone-200/70 dark:bg-white/10"
-                      />
-                    )}
-                    <span className="relative z-10">{s.shortName}</span>
+                    {s.shortName}
                   </button>
                 );
               })}
             </nav>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={handleManualSync}
-                className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs text-stone-600 dark:text-zinc-300 hover:border-stone-400 dark:hover:border-white/30 transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)] transition-colors"
                 title={
                   syncSha
-                    ? `Auto-synced with GitHub (${syncSha.slice(0, 7)}). Click to refresh.`
-                    : 'Sync latest changes from GitHub'
+                    ? `Synced with GitHub (${syncSha.slice(0, 7)}) while preserving local verified answers. Click to check updates.`
+                    : 'Check GitHub for newly added questions'
                 }
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${
-                    syncStatus === 'checking' ? 'animate-spin text-orange-500' : ''
+                    syncStatus === 'checking' ? 'animate-spin text-[var(--accent)]' : ''
                   }`}
                 />
-                <span className="hidden sm:inline">
+                <span className="hidden lg:inline">
                   {syncStatus === 'checking'
                     ? 'Syncing'
                     : syncStatus === 'updated'
                       ? 'Updated'
                       : syncStatus === 'error'
-                        ? 'Cached'
+                        ? 'Local'
                         : 'Synced'}
                 </span>
               </button>
@@ -322,271 +292,223 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-stone-900 text-white dark:bg-white dark:text-zinc-950 px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] text-[var(--bg)] px-3 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
+                aria-label="Search questions"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Search</span>
                 <kbd className="hidden lg:inline font-mono text-[10px] opacity-65">⌘K</kbd>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setDarkMode((d) => !d)}
-                className="rounded-full border border-stone-300 dark:border-white/15 bg-white/80 dark:bg-white/5 p-1.5 text-stone-600 dark:text-zinc-300 hover:border-stone-400 dark:hover:border-white/30 transition-colors"
-                aria-label="Toggle theme"
-              >
-                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
+              <ThemeSwitcher theme={theme} onChange={setTheme} variant="popover" />
 
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((v) => !v)}
-                className="md:hidden rounded-full border border-stone-300 dark:border-white/15 bg-white/80 dark:bg-white/5 p-1.5 text-stone-600 dark:text-zinc-300"
-                aria-label="Toggle menu"
+                className="md:hidden rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] p-1.5 text-[var(--fg-secondary)]"
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
             </div>
           </div>
 
-          {/* Clean Responsive Mobile Menu */}
-          {mobileMenuOpen && (
-            <div className="md:hidden border-t border-stone-200 dark:border-white/10 bg-white/95 dark:bg-[#0D0D10]/95 backdrop-blur-xl px-4 py-3 space-y-1">
-              <button
-                type="button"
-                onClick={goHome}
-                className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
-                  selectedSubject === 'home'
-                    ? 'bg-stone-100 dark:bg-white/10 text-stone-900 dark:text-white'
-                    : 'text-stone-600 dark:text-zinc-400'
-                }`}
-              >
-                <span>Overview — All 6 Subjects</span>
-              </button>
-              {SUBJECTS.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => openSubject(s.id)}
-                  className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-sm ${
-                    selectedSubject === s.id
-                      ? 'bg-stone-900 text-white dark:bg-white dark:text-zinc-950 font-medium'
-                      : 'text-stone-700 dark:text-zinc-300'
-                  }`}
-                >
-                  <span>
-                    {s.shortName} — {s.name}
-                  </span>
-                  <span className="font-mono text-xs opacity-70">{s.examDateDisplay}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </header>
-
-        {/* Main Content */}
-        <main
-          className={`relative z-10 max-w-6xl mx-auto px-4 sm:px-6 ${
-            selectedSubject === 'home' ? 'pt-0 pb-12' : 'py-8 sm:py-12'
-          }`}
-        >
-          <AnimatePresence mode="wait">
-            {selectedSubject === 'home' ? (
+          {/* Responsive Mobile Drawer */}
+          <AnimatePresence>
+            {mobileMenuOpen && (
               <motion.div
-                key="home"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                className="md:hidden overflow-hidden border-t border-[var(--border)] bg-[var(--bg-elevated)]"
               >
-                <SubjectStage3D
-                  subjectDataMap={subjectDataMap}
-                  revisedIds={revisedIds}
-                  overallRevised={overallStats.totalRevised}
-                  overallTotal={overallStats.totalTheory}
-                  nextExam={nextExam}
-                  getDaysLeft={getDaysLeft}
-                  onOpenSubject={(id) => openSubject(id)}
-                  onOpenSearch={() => setSearchOpen(true)}
-                />
-              </motion.div>
-            ) : (
-              currentMeta &&
-              currentData && (
-                <motion.div
-                  key={currentMeta.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                  className="max-w-4xl mx-auto space-y-6"
-                >
-                  {/* Subject Header */}
-                  <div className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl p-5 sm:p-6">
+                <div className="px-4 py-3 space-y-3">
+                  <div className="space-y-1">
                     <button
                       type="button"
                       onClick={goHome}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-white/10 px-3 py-1 text-xs font-medium text-stone-600 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-white hover:border-stone-300 dark:hover:border-white/25 transition-colors mb-4"
+                      className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium ${
+                        selectedSubject === 'home'
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                          : 'text-[var(--fg-secondary)]'
+                      }`}
                     >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                      Overview
+                      <span>Overview — All 6 Subjects</span>
                     </button>
+                    {SUBJECTS.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => openSubject(s.id)}
+                        className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-sm ${
+                          selectedSubject === s.id
+                            ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-semibold'
+                            : 'text-[var(--fg-secondary)]'
+                        }`}
+                      >
+                        <span className="truncate pr-2">
+                          {s.shortName} — {s.name}
+                        </span>
+                        <span className="font-mono text-xs opacity-75 shrink-0">
+                          {s.examDateDisplay}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
 
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                      <div>
-                        <div className="font-mono text-xs text-orange-600 dark:text-orange-400">
-                          {currentMeta.paperCode} · {currentMeta.shortName}
-                        </div>
-                        <h1 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-stone-900 dark:text-zinc-100 mt-0.5">
-                          {currentMeta.name}
-                        </h1>
+                  <div className="pt-2 border-t border-[var(--border)]">
+                    <ThemeSwitcher theme={theme} onChange={setTheme} variant="inline" />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </header>
+
+        {/* Main Content */}
+        <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-9">
+          {selectedSubject === 'home' ? (
+            <HomeDashboard
+              subjectDataMap={subjectDataMap}
+              revisedIds={revisedIds}
+              overallRevised={overallStats.totalRevised}
+              overallTotal={overallStats.totalTheory}
+              nextExam={nextExam}
+              getDaysLeft={getDaysLeft}
+              onOpenSubject={(id) => openSubject(id)}
+              onOpenSearch={() => setSearchOpen(true)}
+            />
+          ) : (
+            currentMeta &&
+            currentData && (
+              <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
+                {/* Subject Header */}
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 sm:p-6 shadow-[var(--shadow-card)]">
+                  <button
+                    type="button"
+                    onClick={goHome}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-inset)] px-3 py-1 text-xs font-medium text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors mb-3.5"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    Overview
+                  </button>
+
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+                    <div className="min-w-0">
+                      <div className="font-mono text-xs text-[var(--accent)]">
+                        {currentMeta.paperCode} · {currentMeta.shortName}
                       </div>
-                      <div className="font-mono text-xs text-stone-500 dark:text-zinc-400 sm:text-right">
-                        <div className="text-stone-900 dark:text-zinc-200 font-semibold">
-                          {currentMeta.examDateDisplay}
-                        </div>
-                        <div>{currentMeta.examTime}</div>
-                      </div>
+                      <h1 className="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--fg)] mt-0.5 leading-tight">
+                        {currentMeta.name}
+                      </h1>
                     </div>
-
-                    {/* Clean Underline Tabs */}
-                    <div className="mt-5 flex items-center gap-5 border-b border-stone-200 dark:border-white/10 overflow-x-auto">
-                      {subjectTabs.map((tab) => {
-                        const isActive = activeTab === tab.id;
-                        return (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => {
-                              setActiveTab(tab.id);
-                              setFocusQuestionId(null);
-                            }}
-                            className={`relative pb-2.5 text-sm font-medium whitespace-nowrap transition-colors ${
-                              isActive
-                                ? 'text-stone-900 dark:text-white'
-                                : 'text-stone-500 dark:text-zinc-400 hover:text-stone-800 dark:hover:text-zinc-200'
-                            }`}
-                          >
-                            {tab.label}
-                            {isActive && (
-                              <motion.span
-                                layoutId="subject-tab-underline"
-                                transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-                                className="absolute inset-x-0 bottom-0 h-0.5 bg-orange-600 dark:bg-orange-500"
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
+                    <div className="font-mono text-xs text-[var(--fg-muted)] sm:text-right shrink-0">
+                      <div className="text-[var(--fg)] font-semibold">
+                        {currentMeta.examDateDisplay}
+                      </div>
+                      <div>{currentMeta.examTime}</div>
                     </div>
                   </div>
 
-                  {/* Active Tab View */}
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${selectedSubject}-${activeTab}`}
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.14 }}
-                    >
-                      {activeTab === '3m' && (
-                        <TheorySection
-                          key={`${selectedSubject}-3m-${focusQuestionId ?? ''}`}
-                          questions={currentData.threeMarks}
-                          marksLabel="3-Mark"
-                          revisedIds={revisedIds}
-                          onToggleRevised={toggleRevised}
-                          focusQuestionId={focusQuestionId}
-                        />
-                      )}
+                  {/* Clean Responsive Underline Tabs (no visible ugly scrollbar) */}
+                  <div className="mt-4 flex items-center gap-4 sm:gap-5 border-b border-[var(--border)] overflow-x-auto no-scrollbar">
+                    {subjectTabs.map((tab) => {
+                      const isActive = activeTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveTab(tab.id);
+                            setFocusQuestionId(null);
+                          }}
+                          className={`relative pb-2.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors shrink-0 ${
+                            isActive
+                              ? 'text-[var(--fg)]'
+                              : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
+                          }`}
+                        >
+                          {tab.label}
+                          {isActive && (
+                            <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[var(--accent)]" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-                      {activeTab === '6m' && (
-                        <TheorySection
-                          key={`${selectedSubject}-6m-${focusQuestionId ?? ''}`}
-                          questions={currentData.sixMarks}
-                          marksLabel="6-Mark"
-                          revisedIds={revisedIds}
-                          onToggleRevised={toggleRevised}
-                          focusQuestionId={focusQuestionId}
-                        />
-                      )}
+                {/* Active Tab View */}
+                <div>
+                  {activeTab === '3m' && (
+                    <TheorySection
+                      key={`${selectedSubject}-3m-${focusQuestionId ?? ''}`}
+                      questions={currentData.threeMarks}
+                      marksLabel="3-Mark"
+                      revisedIds={revisedIds}
+                      onToggleRevised={toggleRevised}
+                      focusQuestionId={focusQuestionId}
+                    />
+                  )}
 
-                      {activeTab === 'mcqs' && (
-                        <McqSection
-                          key={`${selectedSubject}-mcqs-${focusQuestionId ?? ''}`}
-                          mcqs={currentData.mcqs}
-                          focusQuestionId={focusQuestionId}
-                        />
-                      )}
+                  {activeTab === '6m' && (
+                    <TheorySection
+                      key={`${selectedSubject}-6m-${focusQuestionId ?? ''}`}
+                      questions={currentData.sixMarks}
+                      marksLabel="6-Mark"
+                      revisedIds={revisedIds}
+                      onToggleRevised={toggleRevised}
+                      focusQuestionId={focusQuestionId}
+                    />
+                  )}
 
-                      {activeTab === 'papers' && (
-                        <SamplePaperSection
-                          key={`${selectedSubject}-papers`}
-                          papers={currentData.samplePapers}
-                        />
-                      )}
+                  {activeTab === 'mcqs' && (
+                    <McqSection
+                      key={`${selectedSubject}-mcqs-${focusQuestionId ?? ''}`}
+                      mcqs={currentData.mcqs}
+                      focusQuestionId={focusQuestionId}
+                    />
+                  )}
 
-                      {activeTab === 'sets' && currentData.aptitudeSets && (
-                        <AptitudeSection sets={currentData.aptitudeSets} />
-                      )}
+                  {activeTab === 'papers' && (
+                    <SamplePaperSection
+                      key={`${selectedSubject}-papers-${focusQuestionId ?? ''}`}
+                      papers={currentData.samplePapers}
+                      focusQuestionId={focusQuestionId}
+                    />
+                  )}
 
-                      {activeTab === 'syllabus' && currentData.syllabusMarkdown && (
-                        <div className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl p-5 sm:p-6">
-                          <MarkdownContent content={currentData.syllabusMarkdown} />
-                        </div>
-                      )}
-                    </motion.div>
-                  </AnimatePresence>
-                </motion.div>
-              )
-            )}
-          </AnimatePresence>
+                  {activeTab === 'sets' && currentData.aptitudeSets && (
+                    <AptitudeSection sets={currentData.aptitudeSets} />
+                  )}
+
+                  {activeTab === 'syllabus' && currentData.syllabusMarkdown && (
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 sm:p-6 shadow-[var(--shadow-card)]">
+                      <MarkdownContent content={currentData.syllabusMarkdown} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            )
+          )}
         </main>
 
+        {/* Subtle Back-to-Top Floating Button */}
         <AnimatePresence>
           {showBackToTop && (
             <motion.button
               type="button"
-              initial={{ opacity: 0, y: 16, scale: 0.85 }}
+              initial={{ opacity: 0, y: 12, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.85 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.94 }}
-              onClick={() => {
-                if (lenis) lenis.scrollTo(0, { duration: 0.8 });
-                else window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              exit={{ opacity: 0, y: 12, scale: 0.9 }}
+              transition={{ duration: 0.16 }}
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Scroll back to top"
-              className="fixed bottom-6 right-6 z-40 h-12 w-12 rounded-full bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl text-stone-900 dark:text-white shadow-xl flex items-center justify-center hover:text-orange-500 transition-colors"
+              className="fixed bottom-5 right-5 z-40 h-10 w-10 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg)] shadow-lg flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
-              <svg
-                viewBox="0 0 48 48"
-                className="pointer-events-none absolute inset-0 w-full h-full -rotate-90"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="24"
-                  cy="24"
-                  r="21"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeOpacity="0.16"
-                  strokeWidth="2"
-                />
-                <motion.circle
-                  cx="24"
-                  cy="24"
-                  r="21"
-                  fill="none"
-                  stroke="#f97316"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  style={{ pathLength: pageScaleX }}
-                />
-              </svg>
-              <ArrowUp className="relative z-10 w-4 h-4" />
+              <ArrowUp className="w-4 h-4" />
             </motion.button>
           )}
         </AnimatePresence>
